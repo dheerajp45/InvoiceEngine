@@ -19,6 +19,7 @@ export const siteConfig = {
     "PDF invoice",
     "business invoice",
     "invoice management",
+    "dheeraj panyam",
   ],
   creator: {
     name: "Dheeraj Panyam",
