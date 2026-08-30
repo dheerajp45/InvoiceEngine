@@ -27,6 +27,25 @@ export type BusinessDisplayData = {
   logoUrl?: string | null;
 };
 
+/** ASCII-safe prefixes for PDF (Helvetica lacks ₹, €, etc.) */
+const PDF_CURRENCY_PREFIX: Record<string, string> = {
+  INR: "Rs.",
+  USD: "$",
+  EUR: "EUR",
+  GBP: "GBP",
+  AUD: "AUD",
+  CAD: "CAD",
+  SGD: "SGD",
+  AED: "AED",
+};
+
+function formatAmount(amount: number) {
+  return roundMoney(amount).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
 export function formatCurrency(amount: number, currency?: string | null) {
   const rounded = roundMoney(amount);
 
@@ -43,10 +62,20 @@ export function formatCurrency(amount: number, currency?: string | null) {
     }
   }
 
-  return rounded.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+  return formatAmount(amount);
+}
+
+/** Use in @react-pdf/renderer — avoids broken glyphs for ₹ and other symbols */
+export function formatPdfCurrency(amount: number, currency?: string | null) {
+  const code = currency?.toUpperCase() ?? "INR";
+  const amountStr = formatAmount(amount);
+  const prefix = PDF_CURRENCY_PREFIX[code] ?? code;
+
+  if (prefix === "$") {
+    return `$${amountStr}`;
+  }
+
+  return `${prefix} ${amountStr}`;
 }
 
 export function hasBusinessDetails(business?: BusinessDisplayData | null) {

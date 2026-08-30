@@ -7,8 +7,8 @@ import {
   View,
 } from "@react-pdf/renderer";
 import {
-  formatCurrency,
   formatDisplayDate,
+  formatPdfCurrency,
   hasBusinessDetails,
   type BusinessDisplayData,
   type InvoiceDisplayData,
@@ -202,10 +202,10 @@ export function InvoicePDF({
               <Text style={styles.colItem}>{item.name || "—"}</Text>
               <Text style={styles.colQty}>{item.quantity}</Text>
               <Text style={styles.colPrice}>
-                {formatCurrency(item.price, currency)}
+                {formatPdfCurrency(item.price, currency)}
               </Text>
               <Text style={styles.colTotal}>
-                {formatCurrency(
+                {formatPdfCurrency(
                   roundMoney(item.quantity * item.price),
                   currency
                 )}
@@ -217,19 +217,19 @@ export function InvoicePDF({
         <View style={styles.totals}>
           <View style={styles.totalRow}>
             <Text>Subtotal</Text>
-            <Text>{formatCurrency(subtotal, currency)}</Text>
+            <Text>{formatPdfCurrency(subtotal, currency)}</Text>
           </View>
           <View style={styles.totalRow}>
             <Text>Tax ({invoice.tax}%)</Text>
-            <Text>{formatCurrency(taxAmt, currency)}</Text>
+            <Text>{formatPdfCurrency(taxAmt, currency)}</Text>
           </View>
           <View style={styles.totalRow}>
             <Text>Discount ({invoice.discount}%)</Text>
-            <Text>-{formatCurrency(discountAmt, currency)}</Text>
+            <Text>-{formatPdfCurrency(discountAmt, currency)}</Text>
           </View>
           <View style={styles.grandTotal}>
             <Text>Total</Text>
-            <Text>{formatCurrency(total, currency)}</Text>
+            <Text>{formatPdfCurrency(total, currency)}</Text>
           </View>
         </View>
 
