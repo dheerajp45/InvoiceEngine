@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { deleteInvoice, duplicateInvoice } from "@/app/actions/invoice";
+import DeleteInvoiceButton from "@/app/components/DeleteInvoiceButton";
+import PendingActionButton from "@/app/components/PendingActionButton";
 import {
   formatCurrency,
   formatDisplayDate,
@@ -53,18 +55,14 @@ function RowActions({ id }: { id: string }) {
       <Link href={`/invoice/${id}/edit`} className="btn-ghost text-gray-900">
         Edit
       </Link>
-      <form action={duplicateInvoiceAction}>
-        <input type="hidden" name="id" value={id} />
-        <button type="submit" className="btn-ghost text-gray-900">
-          Duplicate
-        </button>
-      </form>
-      <form action={deleteInvoiceAction}>
-        <input type="hidden" name="id" value={id} />
-        <button type="submit" className="btn-danger">
-          Delete
-        </button>
-      </form>
+      <PendingActionButton
+        invoiceId={id}
+        action={duplicateInvoiceAction}
+        label="Duplicate"
+        pendingLabel="..."
+        className="btn-ghost text-gray-900"
+      />
+      <DeleteInvoiceButton invoiceId={id} action={deleteInvoiceAction} />
     </div>
   );
 }

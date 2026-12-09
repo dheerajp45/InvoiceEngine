@@ -21,13 +21,16 @@ export const metadata: Metadata = {
   title: "Dashboard",
 };
 
+const PAGE_SIZE = 10;
+
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; page?: string }>;
 }) {
-  const { q } = await searchParams;
+  const { q, page: pageParam } = await searchParams;
   const searchQuery = q?.trim() ?? "";
+  const page = Math.max(1, Number(pageParam) || 1);
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -40,24 +43,34 @@ export default async function DashboardPage({
   const currency = business.currency ?? "INR";
   const firstName = session.user.name?.split(" ")[0] ?? "there";
 
-  const [invoices, totalCount, thisMonthCount, latestInvoice] =
+  const where = {
+    userId,
+    ...(searchQuery
+      ? {
+          OR: [
+            { invoiceName: { contains: searchQuery, mode: "insensitive" as const } },
+            { customerName: { contains: searchQuery, mode: "insensitive" as const } },
+            {
+              invoiceNumber: {
+                contains: searchQuery,
+                mode: "insensitive" as const,
+              },
+            },
+          ],
+        }
+      : {}),
+  };
+
+  const [invoices, filteredCount, totalCount, thisMonthCount, latestInvoice] =
     await Promise.all([
       prisma.invoice.findMany({
-        where: {
-          userId,
-          ...(searchQuery
-            ? {
-                OR: [
-                  { invoiceName: { contains: searchQuery, mode: "insensitive" } },
-                  { customerName: { contains: searchQuery, mode: "insensitive" } },
-                  { invoiceNumber: { contains: searchQuery, mode: "insensitive" } },
-                ],
-              }
-            : {}),
-        },
+        where,
         include: { items: true },
         orderBy: { updatedAt: "desc" },
+        skip: (page - 1) * PAGE_SIZE,
+        take: PAGE_SIZE,
       }),
+      prisma.invoice.count({ where }),
       prisma.invoice.count({ where: { userId } }),
       prisma.invoice.count({
         where: {
@@ -72,6 +85,9 @@ export default async function DashboardPage({
       }),
     ]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+
   const rows: DashboardInvoiceRow[] = invoices.map((inv) => ({
     id: inv.id,
     invoiceName: inv.invoiceName,
@@ -81,6 +97,14 @@ export default async function DashboardPage({
     total: calculateInvoiceTotal(inv),
   }));
 
+  function pageHref(targetPage: number) {
+    const params = new URLSearchParams();
+    if (searchQuery) params.set("q", searchQuery);
+    if (targetPage > 1) params.set("page", String(targetPage));
+    const qs = params.toString();
+    return qs ? `/dashboard?${qs}` : "/dashboard";
+  }
+
   return (
     <div className="page-shell">
       <BusinessProfileBanner business={business} />
@@ -88,7 +112,8 @@ export default async function DashboardPage({
       <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-sm text-gray-600">
-            Welcome back, <span className="font-medium text-gray-900">{firstName}</span>
+            Welcome back,{" "}
+            <span className="font-medium text-gray-900">{firstName}</span>
           </p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-gray-900">
             Dashboard
@@ -113,7 +138,10 @@ export default async function DashboardPage({
         />
       </div>
 
-      <form method="GET" className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center">
+      <form
+        method="GET"
+        className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center"
+      >
         <input
           type="text"
           name="q"
@@ -136,7 +164,35 @@ export default async function DashboardPage({
       {rows.length === 0 ? (
         <DashboardEmptyState searchQuery={searchQuery || undefined} />
       ) : (
-        <DashboardInvoiceList invoices={rows} currency={currency} />
+        <>
+          <DashboardInvoiceList invoices={rows} currency={currency} />
+
+          {totalPages > 1 ? (
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-gray-600">
+                Page {safePage} of {totalPages} · {filteredCount} invoices
+              </p>
+              <div className="flex gap-2">
+                {safePage > 1 ? (
+                  <Link
+                    href={pageHref(safePage - 1)}
+                    className="btn-secondary"
+                  >
+                    Previous
+                  </Link>
+                ) : null}
+                {safePage < totalPages ? (
+                  <Link
+                    href={pageHref(safePage + 1)}
+                    className="btn-secondary"
+                  >
+                    Next
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+          ) : null}
+        </>
       )}
     </div>
   );

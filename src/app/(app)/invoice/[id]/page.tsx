@@ -4,10 +4,10 @@ import { ensureBusinessSettings } from "../../../../../lib/business";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { deleteInvoice, duplicateInvoice } from "@/app/actions/invoice";
-import Link from "next/link";
 import InvoiceDocument from "@/app/components/InvoiceDocument";
-import CopyShareLink from "@/app/components/CopyShareLink";
+import InvoiceActionsMenu from "@/app/components/InvoiceActionsMenu";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
+import SendInvoiceEmailForm from "@/app/components/SendInvoiceEmailForm";
 import { sendInvoiceEmail } from "@/app/actions/email";
 
 export default async function InvoiceDetailPage({
@@ -38,7 +38,6 @@ export default async function InvoiceDetailPage({
   }
 
   const business = await ensureBusinessSettings(session.user.id);
-
   const appUrl = process.env.APP_URL;
 
   async function duplicatePresentInvoice(formData: FormData) {
@@ -75,7 +74,7 @@ export default async function InvoiceDetailPage({
     <div className="page-shell">
       {emailStatus === "sent" && (
         <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-          Email sent successfully!
+          Email sent successfully with PDF attached!
         </div>
       )}
       {emailStatus === "error" && (
@@ -95,38 +94,13 @@ export default async function InvoiceDetailPage({
             {invoice.invoiceNumber} · {invoice.customerName}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href="/dashboard" className="btn-secondary">
-            Back
-          </Link>
-          <Link href={`/invoice/${id}/edit`} className="btn-secondary">
-            Edit
-          </Link>
-          <form action={duplicatePresentInvoice}>
-            <input type="hidden" name="id" value={id} />
-            <button type="submit" className="btn-secondary">
-              Duplicate
-            </button>
-          </form>
-          <a href={`/api/invoice/${id}/pdf`} className="btn-secondary">
-            Download PDF
-          </a>
-          <CopyShareLink publicId={invoice.publicId} appUrl={appUrl} />
-          <Link
-            href={`/share/${invoice.publicId}`}
-            className="btn-secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Preview public page
-          </Link>
-          <form action={deletePresentInvoice}>
-            <input type="hidden" name="id" value={id} />
-            <button type="submit" className="btn-danger">
-              Delete
-            </button>
-          </form>
-        </div>
+        <InvoiceActionsMenu
+          id={id}
+          publicId={invoice.publicId}
+          appUrl={appUrl}
+          duplicateAction={duplicatePresentInvoice}
+          deleteAction={deletePresentInvoice}
+        />
       </div>
 
       <InvoiceDocument
@@ -143,6 +117,7 @@ export default async function InvoiceDetailPage({
           items: invoice.items.map((item) => ({
             name: item.name,
             quantity: item.quantity,
+            unit: item.unit,
             price: item.price,
           })),
         }}
@@ -151,25 +126,14 @@ export default async function InvoiceDetailPage({
 
       <div className="card mt-6">
         <h2 className="section-title">Send to client</h2>
-        <form action={sendInvoiceEmailAction} className="flex flex-wrap items-end gap-3">
-          <div className="min-w-[220px] flex-1">
-            <label htmlFor="toEmail" className="field-label">
-              Client email
-            </label>
-            <input
-              id="toEmail"
-              type="email"
-              name="toEmail"
-              defaultValue={invoice.customerEmail ?? ""}
-              required
-              className="input"
-              placeholder="client@example.com"
-            />
-          </div>
-          <button type="submit" className="btn-primary">
-            Send invoice link
-          </button>
-        </form>
+        <p className="mb-4 text-sm text-gray-600">
+          Sends an email with the invoice PDF attached, plus an online view
+          link.
+        </p>
+        <SendInvoiceEmailForm
+          action={sendInvoiceEmailAction}
+          defaultEmail={invoice.customerEmail ?? ""}
+        />
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../lib/business";
+import { getNextInvoiceNumber } from "@/app/actions/invoice";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import CreateInvoiceForm from "./CreateInvoiceForm";
 
@@ -20,9 +21,10 @@ export default async function CreateInvoicePage() {
   }
 
   const business = await ensureBusinessSettings(session.user.id);
+  const suggestedNumber = await getNextInvoiceNumber(session.user.id);
 
   return (
-    <div className="page-shell">
+    <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <div className="mb-8">
         <h1 className="text-3xl font-bold tracking-tight text-gray-900">
           Create invoice
@@ -35,7 +37,16 @@ export default async function CreateInvoicePage() {
 
       <BusinessProfileBanner business={business} variant="create" />
 
-      <CreateInvoiceForm />
+      <CreateInvoiceForm
+        suggestedNumber={suggestedNumber}
+        business={{
+          businessName: business.businessName,
+          address: business.address,
+          taxInfo: business.taxInfo,
+          currency: business.currency ?? "INR",
+          logoUrl: business.logoUrl,
+        }}
+      />
     </div>
   );
 }

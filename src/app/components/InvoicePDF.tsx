@@ -1,5 +1,6 @@
 import {
   Document,
+  Font,
   Page,
   renderToBuffer,
   StyleSheet,
@@ -15,11 +16,25 @@ import {
 } from "@/app/components/InvoiceDocument";
 import { calculateInvoiceTotals, roundMoney } from "../../../lib/invoice";
 
+Font.register({
+  family: "NotoSans",
+  fonts: [
+    {
+      src: "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+      fontWeight: "normal",
+    },
+    {
+      src: "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSans/NotoSans-Bold.ttf",
+      fontWeight: "bold",
+    },
+  ],
+});
+
 const styles = StyleSheet.create({
   page: {
     padding: 40,
     fontSize: 10,
-    fontFamily: "Helvetica",
+    fontFamily: "NotoSans",
     color: "#111827",
   },
   header: {
@@ -92,9 +107,10 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   colItem: { flex: 3 },
-  colQty: { flex: 1, textAlign: "right" },
-  colPrice: { flex: 1, textAlign: "right" },
-  colTotal: { flex: 1, textAlign: "right" },
+  colQty: { flex: 0.8, textAlign: "right" },
+  colUnit: { flex: 0.7, textAlign: "right" },
+  colPrice: { flex: 1.1, textAlign: "right" },
+  colTotal: { flex: 1.1, textAlign: "right" },
   th: {
     fontSize: 8,
     textTransform: "uppercase",
@@ -194,6 +210,7 @@ export function InvoicePDF({
           <View style={styles.tableHeader}>
             <Text style={[styles.th, styles.colItem]}>Item</Text>
             <Text style={[styles.th, styles.colQty]}>Qty</Text>
+            <Text style={[styles.th, styles.colUnit]}>Unit</Text>
             <Text style={[styles.th, styles.colPrice]}>Price</Text>
             <Text style={[styles.th, styles.colTotal]}>Total</Text>
           </View>
@@ -201,6 +218,7 @@ export function InvoicePDF({
             <View key={index} style={styles.tableRow}>
               <Text style={styles.colItem}>{item.name || "—"}</Text>
               <Text style={styles.colQty}>{item.quantity}</Text>
+              <Text style={styles.colUnit}>{item.unit || "pcs"}</Text>
               <Text style={styles.colPrice}>
                 {formatPdfCurrency(item.price, currency)}
               </Text>

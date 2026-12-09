@@ -3,6 +3,7 @@ import { calculateInvoiceTotals, roundMoney } from "../../../lib/invoice";
 export type InvoiceDisplayItem = {
   name: string;
   quantity: number;
+  unit?: string | null;
   price: number;
 };
 
@@ -25,18 +26,6 @@ export type BusinessDisplayData = {
   taxInfo?: string | null;
   currency: string;
   logoUrl?: string | null;
-};
-
-/** ASCII-safe prefixes for PDF (Helvetica lacks ₹, €, etc.) */
-const PDF_CURRENCY_PREFIX: Record<string, string> = {
-  INR: "Rs.",
-  USD: "$",
-  EUR: "EUR",
-  GBP: "GBP",
-  AUD: "AUD",
-  CAD: "CAD",
-  SGD: "SGD",
-  AED: "AED",
 };
 
 function formatAmount(amount: number) {
@@ -65,17 +54,21 @@ export function formatCurrency(amount: number, currency?: string | null) {
   return formatAmount(amount);
 }
 
-/** Use in @react-pdf/renderer — avoids broken glyphs for ₹ and other symbols */
+/** PDF currency — uses real symbols when Noto Sans is registered in InvoicePDF */
 export function formatPdfCurrency(amount: number, currency?: string | null) {
+  const rounded = roundMoney(amount);
   const code = currency?.toUpperCase() ?? "INR";
-  const amountStr = formatAmount(amount);
-  const prefix = PDF_CURRENCY_PREFIX[code] ?? code;
 
-  if (prefix === "$") {
-    return `$${amountStr}`;
+  try {
+    return rounded.toLocaleString("en-IN", {
+      style: "currency",
+      currency: code,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  } catch {
+    return `${code} ${formatAmount(amount)}`;
   }
-
-  return `${prefix} ${amountStr}`;
 }
 
 export function hasBusinessDetails(business?: BusinessDisplayData | null) {
@@ -178,6 +171,7 @@ export default function InvoiceDocument({
             <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
               <th className="pb-3 pr-4 font-medium">Item</th>
               <th className="pb-3 pr-4 text-right font-medium">Qty</th>
+              <th className="pb-3 pr-4 text-right font-medium">Unit</th>
               <th className="pb-3 pr-4 text-right font-medium">Price</th>
               <th className="pb-3 text-right font-medium">Total</th>
             </tr>
@@ -190,6 +184,9 @@ export default function InvoiceDocument({
                 </td>
                 <td className="py-4 pr-4 text-right text-gray-600">
                   {item.quantity}
+                </td>
+                <td className="py-4 pr-4 text-right text-gray-600">
+                  {item.unit || "pcs"}
                 </td>
                 <td className="py-4 pr-4 text-right text-gray-600">
                   {formatCurrency(item.price, currency)}

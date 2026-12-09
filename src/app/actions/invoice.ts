@@ -1,22 +1,22 @@
-"use server"
+"use server";
 
-import { headers } from "next/headers"
-import { auth } from "../../../lib/auth"
-import { prisma } from "../../../lib/prisma"
-import { roundMoney } from "../../../lib/invoice"
+import { headers } from "next/headers";
+import { auth } from "../../../lib/auth";
+import { prisma } from "../../../lib/prisma";
+import { roundMoney } from "../../../lib/invoice";
 
 export type CreateInvoiceInput = {
-  invoiceName: string
-  invoiceNumber: string
-  invoiceDate: string
-  customerName: string
-  customerEmail?: string
-  customerPhone?: string
-  tax: number
-  discount: number
-  note?: string
-  items: { name: string; quantity: number; price: number }[]
-}
+  invoiceName: string;
+  invoiceNumber?: string;
+  invoiceDate: string;
+  customerName: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  tax: number;
+  discount: number;
+  note?: string;
+  items: { name: string; quantity: number; unit?: string; price: number }[];
+};
 
 function normalizeInvoiceInput(data: CreateInvoiceInput): CreateInvoiceInput {
   return {
@@ -25,76 +25,87 @@ function normalizeInvoiceInput(data: CreateInvoiceInput): CreateInvoiceInput {
     discount: roundMoney(data.discount),
     items: data.items.map((item) => ({
       ...item,
+      unit: (item.unit || "pcs").trim() || "pcs",
+      quantity: Number(item.quantity),
       price: roundMoney(item.price),
     })),
+  };
+}
+
+export async function getNextInvoiceNumber(userId: string) {
+  const year = new Date().getFullYear();
+  const startOfYear = new Date(year, 0, 1);
+
+  const count = await prisma.invoice.count({
+    where: {
+      userId,
+      createdAt: { gte: startOfYear },
+    },
+  });
+
+  return `INV-${year}-${String(count + 1).padStart(4, "0")}`;
+}
+
+function validateInvoiceInput(data: CreateInvoiceInput) {
+  if (!data.invoiceName.trim()) {
+    throw new Error("Invoice name is required");
+  }
+
+  if (!data.invoiceDate) {
+    throw new Error("Invoice date is required");
+  }
+
+  if (!data.customerName.trim()) {
+    throw new Error("Customer name is required");
+  }
+
+  if (data.tax < 0) {
+    throw new Error("Tax cannot be negative");
+  }
+
+  if (data.discount < 0) {
+    throw new Error("Discount cannot be negative");
+  }
+
+  if (data.items.length === 0) {
+    throw new Error("At least one invoice item is required");
+  }
+
+  for (const item of data.items) {
+    if (!item.name.trim()) {
+      throw new Error("Item name is required");
+    }
+
+    if (item.quantity <= 0) {
+      throw new Error("Item quantity must be greater than 0");
+    }
+
+    if (item.price < 0) {
+      throw new Error("Item price cannot be negative");
+    }
   }
 }
 
 export async function createInvoice(data: CreateInvoiceInput) {
   const session = await auth.api.getSession({
     headers: await headers(),
-  })
+  });
 
   if (!session?.user) {
-    throw new Error("Unauthorized")
+    throw new Error("Unauthorized");
   }
 
-  data = normalizeInvoiceInput(data)
+  data = normalizeInvoiceInput(data);
+  validateInvoiceInput(data);
 
-// Invoice Name
-if (!data.invoiceName.trim()) {
-    throw new Error("Invoice name is required")
-  }
-  
-  // Invoice Number
-  if (!data.invoiceNumber.trim()) {
-    throw new Error("Invoice number is required")
-  }
-  
-  // Invoice Date
-  if (!data.invoiceDate) {
-    throw new Error("Invoice date is required")
-  }
-  
-  // Customer Name
-  if (!data.customerName.trim()) {
-    throw new Error("Customer name is required")
-  }
-  
-  // Tax
-  if (data.tax < 0) {
-    throw new Error("Tax cannot be negative")
-  }
-  
-  // Discount
-  if (data.discount < 0) {
-    throw new Error("Discount cannot be negative")
-  }
-  
-  // Items
-  if (data.items.length === 0) {
-    throw new Error("At least one invoice item is required")
-  }
-  
-  // Validate every item
-  for (const item of data.items) {
-    if (!item.name.trim()) {
-      throw new Error("Item name is required")
-    }
-  
-    if (item.quantity <= 0) {
-      throw new Error("Item quantity must be greater than 0")
-    }
-  
-    if (item.price < 0) {
-      throw new Error("Item price cannot be negative")
-    }
-  }
+  const invoiceNumber =
+    data.invoiceNumber?.trim() ||
+    (await getNextInvoiceNumber(session.user.id));
 
   const invoice = await prisma.invoice.create({
     data: {
       invoiceName: data.invoiceName,
-      invoiceNumber: data.invoiceNumber,
+      invoiceNumber,
       invoiceDate: new Date(data.invoiceDate),
       customerName: data.customerName,
       customerEmail: data.customerEmail || null,
@@ -107,148 +118,102 @@ if (!data.invoiceName.trim()) {
         create: data.items.map((item) => ({
           name: item.name,
           quantity: item.quantity,
+          unit: item.unit || "pcs",
           price: item.price,
         })),
       },
     },
-  })
+  });
 
-  return invoice
+  return invoice;
 }
 
-
-export async function deleteInvoice(id:string) {
+export async function deleteInvoice(id: string) {
   const session = await auth.api.getSession({
     headers: await headers(),
-  })
+  });
 
   if (!session?.user) {
-    throw new Error("Unauthorized")
+    throw new Error("Unauthorized");
   }
 
   const invoice = await prisma.invoice.findFirst({
-    where:{
-      id:id,
-      userId:session.user.id
-    }
+    where: {
+      id,
+      userId: session.user.id,
+    },
   });
-  if(invoice){
+
+  if (invoice) {
     await prisma.invoice.delete({
-      where:{
-        id:invoice.id
-      }
-    })
-    return{
-      ok:true
-    }
+      where: {
+        id: invoice.id,
+      },
+    });
+    return { ok: true };
   }
-  else{
-    return {
-      ok:false
-    }
-  } 
+
+  return { ok: false };
 }
 
-
-export async function updateInvoice (id:string , receivedData: CreateInvoiceInput) {
+export async function updateInvoice(
+  id: string,
+  receivedData: CreateInvoiceInput
+) {
   const session = await auth.api.getSession({
     headers: await headers(),
-  })
+  });
 
   if (!session?.user) {
-    throw new Error("Unauthorized")
+    throw new Error("Unauthorized");
   }
+
   const foundInvoice = await prisma.invoice.findFirst({
-    where:{
-      id:id,
-      userId:session.user.id
-    }
+    where: {
+      id,
+      userId: session.user.id,
+    },
   });
-  if(!foundInvoice){
-    throw new Error("invoice not found")
+
+  if (!foundInvoice) {
+    throw new Error("invoice not found");
   }
 
-  receivedData = normalizeInvoiceInput(receivedData)
+  receivedData = normalizeInvoiceInput(receivedData);
+  validateInvoiceInput(receivedData);
 
-  // Invoice Name
-if (!receivedData.invoiceName.trim()) {
-  throw new Error("Invoice name is required")
-}
+  const invoiceNumber =
+    receivedData.invoiceNumber?.trim() || foundInvoice.invoiceNumber;
 
-// Invoice Number
-if (!receivedData.invoiceNumber.trim()) {
-  throw new Error("Invoice number is required")
-}
+  await prisma.invoiceItem.deleteMany({
+    where: { invoiceId: foundInvoice.id },
+  });
 
-// Invoice Date
-if (!receivedData.invoiceDate) {
-  throw new Error("Invoice date is required")
-}
+  const updatedInvoice = await prisma.invoice.update({
+    where: { id: foundInvoice.id },
+    data: {
+      invoiceName: receivedData.invoiceName,
+      invoiceNumber,
+      invoiceDate: new Date(receivedData.invoiceDate),
+      customerName: receivedData.customerName,
+      customerEmail: receivedData.customerEmail || null,
+      customerPhone: receivedData.customerPhone || null,
+      tax: receivedData.tax,
+      discount: receivedData.discount,
+      note: receivedData.note || null,
+      userId: session.user.id,
+      items: {
+        create: receivedData.items.map((item) => ({
+          name: item.name,
+          quantity: item.quantity,
+          unit: item.unit || "pcs",
+          price: item.price,
+        })),
+      },
+    },
+  });
 
-// Customer Name
-if (!receivedData.customerName.trim()) {
-  throw new Error("Customer name is required")
-}
-
-// Tax
-if (receivedData.tax < 0) {
-  throw new Error("Tax cannot be negative")
-}
-
-// Discount
-if (receivedData.discount < 0) {
-  throw new Error("Discount cannot be negative")
-}
-
-// Items
-if (receivedData.items.length === 0) {
-  throw new Error("At least one invoice item is required")
-}
-
-// Validate every item
-for (const item of receivedData.items) {
-  if (!item.name.trim()) {
-    throw new Error("Item name is required")
-  }
-
-  if (item.quantity <= 0) {
-    throw new Error("Item quantity must be greater than 0")
-  }
-
-  if (item.price < 0) {
-    throw new Error("Item price cannot be negative")
-  }
-}
-await prisma.invoiceItem.deleteMany({
-  where:{invoiceId:foundInvoice.id}
-})
-
-
-const updatedInvoice = await prisma.invoice.update({
-  where:{id:foundInvoice.id},
-  data:{
-    invoiceName: receivedData.invoiceName,
-    invoiceNumber: receivedData.invoiceNumber,
-    invoiceDate: new Date(receivedData.invoiceDate),
-    customerName: receivedData.customerName,
-    customerEmail: receivedData.customerEmail || null,
-    customerPhone: receivedData.customerPhone || null,
-    tax: receivedData.tax,
-    discount: receivedData.discount,
-    note: receivedData.note || null,
-    userId: session.user.id,
-    items: {
-      create: receivedData.items.map((item) => ({
-        name: item.name,
-        quantity: item.quantity,
-        price: item.price,
-      })),
-    }
-  }
-  
-})
-
-return updatedInvoice
+  return updatedInvoice;
 }
 
 export async function duplicateInvoice(id: string) {
@@ -272,10 +237,12 @@ export async function duplicateInvoice(id: string) {
     throw new Error("Invoice not found");
   }
 
+  const invoiceNumber = await getNextInvoiceNumber(session.user.id);
+
   const copy = await prisma.invoice.create({
     data: {
       invoiceName: `${source.invoiceName} (Copy)`,
-      invoiceNumber: `${source.invoiceNumber}-COPY`,
+      invoiceNumber,
       invoiceDate: source.invoiceDate,
       customerName: source.customerName,
       customerEmail: source.customerEmail,
@@ -288,6 +255,7 @@ export async function duplicateInvoice(id: string) {
         create: source.items.map((item) => ({
           name: item.name,
           quantity: item.quantity,
+          unit: item.unit,
           price: item.price,
         })),
       },

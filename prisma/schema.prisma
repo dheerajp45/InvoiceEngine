@@ -48,7 +48,8 @@ model User {
 model InvoiceItem {
   id        String  @id @default(cuid())
   name      String
-  quantity  Int
+  quantity  Float
+  unit      String  @default("pcs")
   price     Float
   invoiceId String
   invoice   Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)

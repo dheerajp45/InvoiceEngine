@@ -1,9 +1,8 @@
-import { InvoiceProvider } from "./context/invoice-context";
 import "./globals.css";
 import { Figtree } from "next/font/google";
 import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
+import Analytics from "@/app/components/Analytics";
 import {
   buildOpenGraph,
   buildTwitterCard,
@@ -43,7 +42,7 @@ export default function Layout({
   return (
     <html lang="en" className={cn("font-sans", figtree.variable)}>
       <body className="antialiased">
-        <InvoiceProvider>{children}</InvoiceProvider>
+        {children}
         <Analytics />
       </body>
     </html>

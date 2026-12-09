@@ -4,11 +4,12 @@ import React, { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { updateInvoice } from "@/app/actions/invoice";
 import InvoiceItemForm from "@/app/components/InvoiceItemForm";
-import type { Item } from "@/app/context/invoice-context";
+import type { Item } from "@/app/types/invoice";
 
 type InvoiceItem = {
   name: string;
   quantity: number;
+  unit?: string | null;
   price: number;
 };
 
@@ -39,11 +40,12 @@ import { roundMoney } from "../../../lib/invoice";
 
 function mapItemsToState(items: InvoiceItem[]): Item[] {
   if (items.length === 0) {
-    return [{ name: "", quantity: 1, price: 0 }];
+    return [{ name: "", quantity: 1, unit: "pcs", price: 0 }];
   }
   return items.map((item) => ({
     name: item.name,
     quantity: item.quantity,
+    unit: item.unit || "pcs",
     price: roundMoney(item.price),
   }));
 }
@@ -55,7 +57,16 @@ export default function EditInvoiceForm({ invoice, id }: EditInvoiceFormProps) {
   const [saving, setSaving] = useState(false);
 
   function addItem() {
-    setItems([...items, { name: "", quantity: 1, price: 0 }]);
+    setItems((prev) => [
+      ...prev,
+      { name: "", quantity: 1, unit: "pcs", price: 0 },
+    ]);
+  }
+
+  function removeItem(index: number) {
+    setItems((prev) =>
+      prev.length <= 1 ? prev : prev.filter((_, i) => i !== index)
+    );
   }
 
   function handleItemChange(
@@ -63,8 +74,8 @@ export default function EditInvoiceForm({ invoice, id }: EditInvoiceFormProps) {
     field: string,
     value: string | number
   ) {
-    setItems(
-      items.map((item, i) =>
+    setItems((prev) =>
+      prev.map((item, i) =>
         i === index ? { ...item, [field]: value } : item
       )
     );
@@ -212,18 +223,13 @@ export default function EditInvoiceForm({ invoice, id }: EditInvoiceFormProps) {
         </section>
 
         <section className="card">
-          <div className="mb-4 flex items-center justify-between">
-            <h2 className="section-title mb-0">Line items</h2>
-            <button type="button" onClick={addItem} className="btn-secondary">
-              + Add item
-            </button>
-          </div>
+          <h2 className="section-title">Line items</h2>
 
-          <div className="hidden gap-4 px-1 pb-2 text-xs font-medium uppercase tracking-wide text-zinc-500 sm:grid sm:grid-cols-[1fr_100px_120px]">
-            <span>Item name</span>
-            <span>Qty</span>
-            <span>Price</span>
-          </div>
+          <p className="mb-3 text-sm text-gray-600">
+            Set quantity + unit, then price for{" "}
+            <span className="font-medium">one</span> unit (e.g. 2 dozen × ₹50 per
+            dozen).
+          </p>
 
           <div className="space-y-3">
             {items.map((item, index) => (
@@ -231,10 +237,21 @@ export default function EditInvoiceForm({ invoice, id }: EditInvoiceFormProps) {
                 key={index}
                 item={item}
                 index={index}
+                canRemove={items.length > 1}
                 handleItemChange={handleItemChange}
+                onRemove={removeItem}
               />
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={addItem}
+            className="btn-secondary mt-4"
+            disabled={saving}
+          >
+            + Add item
+          </button>
         </section>
 
         <section className="card">
