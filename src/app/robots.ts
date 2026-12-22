@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "../../lib/seo";
 
+// The log-in pages are not listed: they carry noindex, and a crawler can only
+// obey that if it is allowed to open them.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
@@ -12,11 +14,6 @@ export default function robots(): MetadataRoute.Robots {
         "/settings",
         "/invoice/",
         "/api/",
-        "/signin",
-        "/signup",
-        "/verify-email",
-        "/password-reset",
-        "/password-reset-request",
       ],
     },
     sitemap: `${getSiteUrl()}/sitemap.xml`,

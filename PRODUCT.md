@@ -37,7 +37,7 @@ Growth is expected to come only from organic discovery: search (SEO), answer eng
 
 ## Operating Context
 
-- **Visitor's workflow**: fills in the try-it section on the landing page and downloads the PDF, or picks Save / Share / Email, signs up, and lands on the saved invoice with that action finished.
+- **Visitor's workflow**: fills in the try-it section on the landing page, a generator page, or a template page and downloads the PDF, or picks Save / Share / Email, signs up, and lands on the saved invoice with that action finished.
 - **Owner's workflow**:
   - Set up the business profile once in Settings (name, address, tax info, currency).
   - Create an invoice with a live preview, then save it.
@@ -48,7 +48,9 @@ Growth is expected to come only from organic discovery: search (SEO), answer eng
 - **Discovery surfaces**:
   - The landing page.
   - Five guide pages: free invoice generator, PDF invoice generator, how to create an invoice, invoice generator for freelancers, and invoice vs receipt.
-  - `llms.txt`, the sitemap, and structured data (SoftwareApplication, FAQPage).
+  - Three invoice template pages under `/invoice-templates` (freelance, hourly, product sales), each fillable online and downloadable as Excel or a sample PDF.
+  - About, contact, privacy, and terms pages.
+  - `llms.txt`, the sitemap, and structured data (Organization, WebSite, SoftwareApplication, Article, BreadcrumbList, FAQPage).
 
 ## Capabilities and Constraints
 
@@ -63,7 +65,7 @@ Growth is expected to come only from organic discovery: search (SEO), answer eng
 - **Not built, so never claim it**:
   - Logo upload or logos on invoices.
   - Structured GST fields (GSTIN field, CGST/SGST/IGST split).
-  - Payment processing, invoice status or payment tracking, recurring invoices, and templates.
+  - Payment processing, invoice status or payment tracking, recurring invoices, and visual invoice designs or saved custom templates. (The public template pages are example content in the one standard layout.)
 - **Open decisions**:
   - Paid plans are expected later, but what will be paid is undecided. How a paid tier fits with the "no paywalls on the core" promise is unresolved, so make no pricing claims beyond "free".
   - Whether tax should apply before or after the discount is undecided. Today both are calculated on the subtotal.
@@ -71,7 +73,7 @@ Growth is expected to come only from organic discovery: search (SEO), answer eng
 ## Brand Commitments
 
 - **Name**: Invoice Engine. **Domain**: invoice-engine.app.
-- **Existing assets**: `public/logo.svg`, `public/logo-landing.svg`, `public/logo-icon-landing.svg`, `public/tab-icon.png`, `public/og-image.png`.
+- **Existing assets**: `public/logo.svg`, `public/logo-landing.svg`, `public/logo-icon-landing.svg`, `public/tab-icon.png` (master for `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`), `public/og-image.png`.
 - **Current tagline**: "Invoicing, simplified."
 - **Creator** (in site config and structured data): Dheeraj Panyam.
 

@@ -32,21 +32,22 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               id="hero-cta"
-              href="/signup"
+              href="#try-it"
               className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
             >
-              Create your first invoice
+              Make an invoice, no signup
               <ArrowRightIcon />
             </Link>
-            <a
-              href="#try-it"
+            <Link
+              href="/signup"
               className="inline-flex min-h-11 items-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:border-gray-400 hover:bg-gray-50"
             >
-              Try it now, no signup
-            </a>
+              Create a free account
+            </Link>
           </div>
           <p className="mt-3 text-sm text-gray-500">
-            Free account with email, or Google if you prefer.
+            The PDF needs no account. Saving, share links and email do, and
+            it&apos;s free.
           </p>
         </div>
 

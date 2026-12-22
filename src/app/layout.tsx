@@ -20,18 +20,10 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
   icons: defaultIcons,
   manifest: "/manifest.webmanifest",
   openGraph: buildOpenGraph(),
   twitter: buildTwitterCard(),
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: "/",
-  },
 };
 
 export default function Layout({

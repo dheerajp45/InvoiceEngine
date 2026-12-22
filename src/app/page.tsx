@@ -25,7 +25,6 @@ import {
 export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
-  keywords: [...siteConfig.keywords],
   alternates: {
     canonical: buildCanonical("/"),
   },

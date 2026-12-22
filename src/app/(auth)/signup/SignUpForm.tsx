@@ -103,6 +103,18 @@ export default function SignUpForm({ next = "/dashboard" }: { next?: string }) {
         <button type="submit" disabled={loading} className="btn-primary w-full">
           {loading ? "Creating account..." : "Sign up with email"}
         </button>
+
+        <p className="text-center text-xs leading-relaxed text-gray-500">
+          See our{" "}
+          <Link href="/terms" className="underline underline-offset-2">
+            terms
+          </Link>{" "}
+          and{" "}
+          <Link href="/privacy" className="underline underline-offset-2">
+            privacy policy
+          </Link>
+          .
+        </p>
       </form>
     </AuthPageShell>
   );

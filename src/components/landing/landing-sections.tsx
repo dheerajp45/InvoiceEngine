@@ -3,22 +3,22 @@ import { ArrowRightIcon } from "./landing-icons";
 
 const STEPS = [
   {
-    title: "Sign up free",
-    icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0",
-    description:
-      "Use email or Google, then save your business name, address, tax details and currency once.",
-  },
-  {
     title: "Add your items",
     icon: "M4 6h11M4 12h8M4 18h6M17 14v6M14 17h6",
     description:
       "Enter a quantity, unit and price per unit. Tax, discount and the total update in the live preview as you type.",
   },
   {
-    title: "Send it",
+    title: "Download the PDF",
+    icon: "M12 4v11M7 10l5 5 5-5M5 20h14",
+    description:
+      "Get a clean, print-ready PDF straight away. No account, no email address asked for.",
+  },
+  {
+    title: "Save it or send it",
     icon: "M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z",
     description:
-      "Download the PDF, copy a share link, or email the invoice with the PDF attached and a link to view it online.",
+      "A free account keeps your invoices and details, and lets you copy a share link or email the PDF to your client.",
   },
 ] as const;
 
@@ -104,7 +104,7 @@ export function HowItWorksSection() {
       <SectionHeading
         id="how-it-works-heading"
         title="From sale to sent invoice in about a minute"
-        description="No accounting to learn. Three steps, and the second one is the only one you repeat."
+        description="No accounting to learn, and no signup until you want to save or send."
       />
 
       <ol className="relative mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">

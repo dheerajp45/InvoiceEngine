@@ -6,7 +6,7 @@ Website: https://invoice-engine.app
 
 ## What Invoice Engine Does
 
-- **Try without signing up**: Make an invoice on the home page and download the PDF with no account. Saving, share links and email need a free account, and the draft carries over on sign-up.
+- **Try without signing up**: Make an invoice on the home page, a generator page or a template page and download the PDF with no account. Saving, share links and email need a free account, and the draft carries over on sign-up.
 - **Create and manage invoices**: Add client details, invoice numbers, dates, line items with quantities and any unit (hours, kilos, pieces or your own, or none for a flat fee), taxes, discounts, and notes. Edit, search, and duplicate saved invoices from a private dashboard.
 - **PDF export**: Download clean, client-ready PDF invoices in one click.
 - **Secure public share links**: Share a unique read-only URL with clients so they can view the invoice and download the PDF without creating an account.
@@ -23,8 +23,14 @@ Invoice Engine is a focused invoice document-creation and sharing tool. It does 
 ## Key Public Pages
 
 - [Home](https://invoice-engine.app/) — Product overview, how it works, features, and FAQ
-- [Free Online Invoice Generator](https://invoice-engine.app/free-invoice-generator) — Create and manage invoices online for free
-- [PDF Invoice Generator](https://invoice-engine.app/pdf-invoice-generator) — Export clean, print-ready PDF invoices
+- [Invoice Generator with No Sign-Up](https://invoice-engine.app/free-invoice-generator) — Fill in an invoice and download the PDF without an account
+- [PDF Invoice Generator](https://invoice-engine.app/pdf-invoice-generator) — Make a print-ready PDF invoice on the page, no account
 - [How to Create an Invoice](https://invoice-engine.app/how-to-create-an-invoice) — Step-by-step invoicing guide and checklist
 - [Invoice Generator for Freelancers](https://invoice-engine.app/invoice-generator-for-freelancers) — Invoicing workflow for freelancers and consultants
 - [Invoice vs Receipt](https://invoice-engine.app/invoice-vs-receipt) — Clear explanation of the difference between an invoice and a receipt
+- [Invoice Templates](https://invoice-engine.app/invoice-templates) — Free templates to fill in online or download for Excel or as a sample PDF
+- [Freelance Invoice Template](https://invoice-engine.app/invoice-templates/freelance) — Fixed-price projects with milestones and extras
+- [Hourly Invoice Template](https://invoice-engine.app/invoice-templates/hourly) — Time billed at one or more rates
+- [Product Sales Invoice Template](https://invoice-engine.app/invoice-templates/product-sales) — Goods by weight, piece or box, with tax and discount
+- [About](https://invoice-engine.app/about) — Who builds Invoice Engine and what it does not do
+- [Contact](https://invoice-engine.app/contact), [Privacy](https://invoice-engine.app/privacy), [Terms](https://invoice-engine.app/terms)

@@ -48,6 +48,9 @@ Recurring invoices, OCR, teams/roles, custom templates, invoice status tracking,
 |-------|--------|-------------|
 | `/` | Public | Landing page |
 | `/free-invoice-generator`, `/pdf-invoice-generator`, `/how-to-create-an-invoice`, `/invoice-generator-for-freelancers`, `/invoice-vs-receipt` | Public | SEO guide pages |
+| `/invoice-templates`, `/invoice-templates/[slug]` | Public | Invoice templates, fillable online |
+| `/invoice-templates/[slug]/download/[pdf\|xlsx]` | Public | Template files |
+| `/about`, `/contact`, `/privacy`, `/terms` | Public | Company and policy pages |
 | `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Public | Crawler files |
 | `/signin`, `/signup` | Public | Auth (redirects to dashboard if logged in) |
 | `/verify-email` | Public | Resend verification email |

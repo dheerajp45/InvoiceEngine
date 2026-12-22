@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import InvoiceItemForm, { UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
 import InvoiceDocument from "@/app/components/InvoiceDocument";
@@ -59,10 +59,47 @@ function parsePercent(value: string): number {
   return value.trim() === "" || !Number.isFinite(n) ? 0 : n;
 }
 
-/** Saved draft from this browser, or a fresh one with today's date and a likely currency. */
-function initialState() {
+/** A ready-made starting point: line items, note, tax and discount. */
+export type TryTemplate = {
+  name: string;
+  invoiceName: string;
+  tax: number;
+  discount: number;
+  note: string;
+  items: Item[];
+};
+
+/** True once someone has typed anything they would mind losing. */
+function hasContent({ business, invoice }: TryDraft) {
+  return Boolean(
+    business.businessName.trim() ||
+      invoice.customerName.trim() ||
+      invoice.note.trim() ||
+      invoice.items?.some((item) => item.name?.trim())
+  );
+}
+
+function withTemplate(draft: TryDraft, template: TryTemplate): TryDraft {
+  return {
+    ...draft,
+    invoice: {
+      ...draft.invoice,
+      invoiceName: template.invoiceName,
+      tax: template.tax,
+      discount: template.discount,
+      note: template.note,
+      items: template.items.map((item) => ({ ...item })),
+    },
+  };
+}
+
+/**
+ * Saved draft from this browser, or a fresh one with today's date and a likely
+ * currency. A template only fills an empty draft, never someone's own invoice.
+ */
+function initialState(template?: TryTemplate) {
   const saved = loadDraft();
-  if (saved) {
+  if (saved && (!template || hasContent(saved))) {
     const { pendingAction: _ignored, ...rest } = saved;
     void _ignored;
     return {
@@ -84,6 +121,13 @@ function initialState() {
   draft.invoice.currency = currencyFromLanguages(
     navigator.languages ?? [navigator.language]
   );
+  if (template) {
+    return {
+      draft: withTemplate(draft, template),
+      tax: percentText(template.tax),
+      discount: percentText(template.discount),
+    };
+  }
   return { draft, tax: "", discount: "" };
 }
 
@@ -94,12 +138,21 @@ const ACCOUNT_ACTIONS: { action: DraftAction; label: string }[] = [
 ];
 
 /**
- * No-signup invoice maker on the landing page. Download works right here;
+ * No-signup invoice maker, on the landing page, the generator pages and the
+ * template pages (which pass a template to start from). Download works right here;
  * saving, sharing and emailing go through sign-up and carry the draft along.
  * The page is static HTML, so the editor mounts after hydration, when the
  * saved draft in this browser can be read.
  */
-export function TryItSection() {
+export function TryItSection({
+  heading = "Try it now. No signup.",
+  description = "Fill it in and download the PDF. Want to save it, share a link or email your client? Make a free account and this invoice comes with you, nothing to type again.",
+  template,
+}: {
+  heading?: string;
+  description?: string;
+  template?: TryTemplate;
+}) {
   const hydrated = useHydrated();
 
   return (
@@ -114,17 +167,15 @@ export function TryItSection() {
             id="try-it-heading"
             className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
           >
-            Try it now. No signup.
+            {heading}
           </h2>
           <p className="mt-3 text-base leading-relaxed text-gray-600">
-            Fill it in and download the PDF. Want to save it, share a link or
-            email your client? Make a free account and this invoice comes with
-            you, nothing to type again.
+            {description}
           </p>
         </div>
 
         {hydrated ? (
-          <TryItEditor />
+          <TryItEditor template={template} />
         ) : (
           <div
             aria-hidden
@@ -136,9 +187,9 @@ export function TryItSection() {
   );
 }
 
-function TryItEditor() {
+function TryItEditor({ template }: { template?: TryTemplate }) {
   const router = useRouter();
-  const [initial] = useState(initialState);
+  const [initial] = useState(() => initialState(template));
   const [draft, setDraft] = useState<TryDraft>(initial.draft);
   const [tax, setTax] = useState(initial.tax);
   const [discount, setDiscount] = useState(initial.discount);
@@ -158,10 +209,18 @@ function TryItEditor() {
     [draft, tax, discount]
   );
 
-  // Keep the draft on this device as the visitor types.
+  // Keep the draft on this device once the visitor changes something. Just
+  // opening a page never stores anything, so a template does not follow them.
+  const touched = useRef(false);
   useEffect(() => {
+    const unchanged =
+      draft === initial.draft &&
+      tax === initial.tax &&
+      discount === initial.discount;
+    if (unchanged && !touched.current) return;
+    touched.current = true;
     saveDraft(current);
-  }, [current]);
+  }, [current, draft, tax, discount, initial]);
 
   const { business, invoice } = current;
 
@@ -198,6 +257,21 @@ function TryItEditor() {
       "items",
       draft.invoice.items.filter((_, i) => i !== index)
     );
+  }
+
+  function loadTemplate() {
+    if (!template) return;
+    if (
+      draft !== initial.draft &&
+      hasContent(current) &&
+      !window.confirm("Replace the items and note you have with the example?")
+    ) {
+      return;
+    }
+    setDraft(withTemplate(draft, template));
+    setTax(percentText(template.tax));
+    setDiscount(percentText(template.discount));
+    setProblem(null);
   }
 
   function resetDraft() {
@@ -547,6 +621,18 @@ function TryItEditor() {
             >
               Start over
             </button>
+            {template ? (
+              <>
+                {" or "}
+                <button
+                  type="button"
+                  onClick={loadTemplate}
+                  className="font-medium text-gray-700 underline underline-offset-2 hover:text-gray-900"
+                >
+                  load the {template.name} example
+                </button>
+              </>
+            ) : null}
           </p>
         </div>
       </div>

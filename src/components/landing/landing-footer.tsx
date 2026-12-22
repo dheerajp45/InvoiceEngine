@@ -3,7 +3,7 @@ import BrandLogoLink from "@/app/components/BrandLogoLink";
 import { siteConfig } from "../../../lib/seo";
 
 const GUIDE_LINKS = [
-  { href: "/free-invoice-generator", label: "Free Invoice Generator" },
+  { href: "/free-invoice-generator", label: "No-Signup Invoice Generator" },
   { href: "/pdf-invoice-generator", label: "PDF Invoice Generator" },
   { href: "/how-to-create-an-invoice", label: "How to Create an Invoice" },
   {
@@ -11,12 +11,20 @@ const GUIDE_LINKS = [
     label: "Invoice Generator for Freelancers",
   },
   { href: "/invoice-vs-receipt", label: "Invoice vs Receipt" },
+  { href: "/invoice-templates", label: "Invoice Templates" },
 ] as const;
 
 const PRODUCT_LINKS = [
   { href: "/#faq", label: "FAQ" },
   { href: "/signin", label: "Log in" },
-  { href: "/signup", label: "Create an invoice" },
+  { href: "/signup", label: "Create an account" },
+] as const;
+
+const COMPANY_LINKS = [
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ] as const;
 
 const linkClass =
@@ -30,7 +38,7 @@ export function LandingFooter() {
     <footer className="mt-auto border-t border-gray-200 bg-white">
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <BrandLogoLink />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-600">
               {siteConfig.tagline} A free online invoice generator for
@@ -53,12 +61,27 @@ export function LandingFooter() {
             </ul>
           </nav>
 
-          <nav aria-labelledby="footer-product" className="md:col-span-3">
+          <nav aria-labelledby="footer-product" className="md:col-span-2">
             <p id="footer-product" className={groupLabelClass}>
               Product
             </p>
             <ul className="mt-3 space-y-1 text-sm">
               {PRODUCT_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-labelledby="footer-company" className="md:col-span-2">
+            <p id="footer-company" className={groupLabelClass}>
+              Company
+            </p>
+            <ul className="mt-3 space-y-1 text-sm">
+              {COMPANY_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>
                     {link.label}
@@ -73,7 +96,12 @@ export function LandingFooter() {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
-          <p>Built by Dheeraj</p>
+          <p>
+            Built by{" "}
+            <Link href="/about" className="hover:text-brand">
+              Dheeraj
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

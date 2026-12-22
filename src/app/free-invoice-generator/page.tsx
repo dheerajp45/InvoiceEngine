@@ -7,22 +7,28 @@ import {
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
+import { GuideSection, GuideTable } from "@/components/landing/guide-parts";
+import { TryItSection } from "@/components/landing/try-it-section";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Free Online Invoice Generator",
+  title: "Invoice Generator with No Sign-Up (Free PDF)",
   description:
-    "Create professional invoices online for free with Invoice Engine. Save your business profile, export clean PDF invoices, and share secure read-only links with clients.",
+    "Fill in an invoice on this page and download the PDF. No sign-up, no email address, no cost. Any unit and 150+ currencies, with tax and discount worked out.",
   path: "/free-invoice-generator",
-  keywords: [
-    "free invoice generator",
-    "free online invoice generator",
-    "online invoice maker",
-    "create invoice online free",
-  ],
 });
 
 const FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    question: "Can I really download the PDF without signing up?",
+    answer:
+      "Yes. Fill in the form on this page and press Download PDF. The file is made in your browser, and we do not ask for an email address.",
+  },
+  {
+    question: "Where is my invoice kept if I have no account?",
+    answer:
+      "In this browser, on this device. It is still there when you come back, but clearing your browser data removes it, and it does not appear on your other devices. A free account stores it for you.",
+  },
   {
     question: "Is this online invoice generator completely free?",
     answer:
@@ -31,17 +37,17 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Can I save my business details for future invoices?",
     answer:
-      "Yes, your business settings store your business name, address, tax ID, and preferred currency. Every new invoice automatically pulls those details so you never have to retype them.",
+      "With a free account, yes. Your business settings store your business name, address, tax ID, and preferred currency. Every new invoice automatically pulls those details so you never have to retype them.",
   },
   {
     question: "How do clients receive my invoice?",
     answer:
-      "You can download a PDF to attach manually, copy a unique read-only share link, or email the invoice from Invoice Engine with the PDF attached and a link to view it online.",
+      "Without an account, download the PDF and send it however you like. With a free account you can also copy a read-only share link, or email the invoice from Invoice Engine with the PDF attached.",
   },
   {
     question: "Does Invoice Engine work for international clients?",
     answer:
-      "Yes, you can configure your preferred currency and tax rate in business settings and send clean, universally readable invoices to clients anywhere in the world.",
+      "Yes, you choose from 150+ currencies on each invoice, and amounts are written the way that currency is normally read.",
   },
 ];
 
@@ -61,39 +67,38 @@ const RELATED_GUIDES = [
 ] as const;
 
 const INCLUDED_FEATURES = [
-  "Reusable business profile with your name, address, currency, and tax details",
   "Line items with descriptions, quantities, units, rates, taxes, and discounts",
   "Automatic subtotal and grand total calculation with clean formatting",
-  "One-click PDF export for emailing or archiving",
-  "Unique read-only share links so clients can view and download without signing in",
-  "Searchable dashboard with quick duplicate actions for repeat billing",
+  "150+ currencies, chosen per invoice",
+  "A live preview that shows the invoice as you type",
+  "A print-ready PDF, with no account and no cost",
+  "A draft that waits in your browser until you come back",
 ] as const;
 
 export default function FreeInvoiceGeneratorPage() {
   return (
     <MarketingPageShell>
-      <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+      <article>
+        <div className="mx-auto w-full max-w-4xl px-4 pb-12 pt-10 sm:px-6 sm:pt-14">
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-          Online Invoice Maker
+          No account needed
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-          Free Online Invoice Generator
+          Invoice generator with no sign-up
         </h1>
 
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
-          A free online invoice generator lets you create itemized,
-          client-ready bills in your browser without spreadsheets or paid
-          accounting software. Invoice Engine is a free online invoice generator
-          designed for freelancers, consultants, and small businesses who want
-          fast PDF exports, saved workspaces, and secure shareable links.
+          Fill in the invoice below and download it as a PDF. You don’t need an
+          account, and we don’t ask for your email address. The totals, tax and
+          discount are worked out as you type.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
           <Link
-            href="/signup"
+            href="#try-it"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
-            Create a Free Invoice
+            Make my invoice
             <ArrowRightIcon />
           </Link>
           <Link
@@ -103,14 +108,17 @@ export default function FreeInvoiceGeneratorPage() {
             Read the step-by-step guide
           </Link>
         </div>
+        </div>
 
+        <TryItSection heading="Make your invoice" />
+
+        <div className="mx-auto w-full max-w-4xl px-4 pb-8 sm:px-6">
         <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-            What you can do with Invoice Engine
+            What you get without an account
           </h2>
           <p className="mt-2 text-base leading-relaxed text-gray-600">
-            Instead of fighting document margins or rebuilding a template each
-            month, keep every invoice structured in one private workspace.
+            Everything needed to make one correct invoice and send it yourself.
           </p>
           <ul className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {INCLUDED_FEATURES.map((item) => (
@@ -134,10 +142,10 @@ export default function FreeInvoiceGeneratorPage() {
           <ol className="space-y-4 text-base leading-relaxed text-gray-600">
             <li>
               <strong className="font-semibold text-gray-900">
-                1. Set up your business profile once.
+                1. Say who it is from.
               </strong>{" "}
-              Add your business name, address, currency, and tax details
-              in settings so every document starts pre-filled.
+              Add your business or own name, and your address and tax ID if you
+              need them on the invoice.
             </li>
             <li>
               <strong className="font-semibold text-gray-900">
@@ -154,14 +162,28 @@ export default function FreeInvoiceGeneratorPage() {
             </li>
             <li>
               <strong className="font-semibold text-gray-900">
-                4. Export PDF or send a share link.
+                4. Download the PDF.
               </strong>{" "}
-              Download the PDF immediately, copy a secure read-only link, or
-              email it from the invoice page with the PDF attached and a link
-              to view it online.
+              Send it by email, message or post. If you would rather share a
+              link or email it from here, a free account does that and your
+              invoice comes with you.
             </li>
           </ol>
         </section>
+
+        <GuideSection title="With and without an account">
+          <GuideTable
+            head={["", "No account", "Free account"]}
+            rows={[
+              ["Make an invoice and download the PDF", "Yes", "Yes"],
+              ["Where the invoice is kept", "This browser only", "Your account, on any device"],
+              ["Several saved invoices", "No, one draft at a time", "Yes, with search and duplicate"],
+              ["Share link for your client", "No", "Yes"],
+              ["Email the PDF from the app", "No", "Yes, once you confirm your email"],
+              ["Cost", "Free", "Free"],
+            ]}
+          />
+        </GuideSection>
 
         <section className="mt-12 space-y-3">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
@@ -175,18 +197,20 @@ export default function FreeInvoiceGeneratorPage() {
             on desktop or mobile.
           </p>
         </section>
+        </div>
       </article>
 
       <LandingFaq
         items={FAQ_ITEMS}
-        heading="Free invoice generator FAQ"
-        subheading="Common questions about creating invoices online with Invoice Engine."
+        heading="No-signup invoice FAQ"
+        subheading="What happens to your invoice, and what an account adds."
         id="free-generator-faq"
       />
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
-        heading="Create your first invoice free"
-        description="Save your business details once, export clean PDFs, and share secure links with clients."
+        heading="Billing the same clients again?"
+        description="A free account keeps your details and invoices, so next month’s is a copy with a new date."
+        ctaLabel="Create a free account"
       />
       <script
         type="application/ld+json"

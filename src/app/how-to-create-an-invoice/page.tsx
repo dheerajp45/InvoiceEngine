@@ -7,19 +7,20 @@ import {
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
+import InvoiceDocument from "@/app/components/InvoiceDocument";
+import {
+  GuideByline,
+  GuideSection,
+  SourceLink,
+} from "@/components/landing/guide-parts";
+import { INVOICE_TEMPLATES } from "../../../lib/invoice-templates";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "How to Create an Invoice (Step-by-Step)",
   description:
-    "Learn how to create a professional invoice step by step. Essential invoice fields, numbering tips, and how to export a PDF or share link for free.",
+    "How to write an invoice step by step, with a filled-in example, what the law can require, payment terms you can copy and mistakes that delay payment.",
   path: "/how-to-create-an-invoice",
-  keywords: [
-    "how to create an invoice",
-    "how to make an invoice",
-    "what to include on an invoice",
-    "invoice checklist",
-  ],
 });
 
 const FAQ_ITEMS: readonly FaqItem[] = [
@@ -48,15 +49,21 @@ const FAQ_ITEMS: readonly FaqItem[] = [
 const RELATED_GUIDES = [
   {
     href: "/free-invoice-generator",
-    title: "Free Online Invoice Generator",
+    title: "Invoice generator with no sign-up",
     description:
-      "Put this checklist into action and create your next invoice online for free.",
+      "Fill in an invoice and download the PDF without an account.",
   },
   {
     href: "/invoice-vs-receipt",
     title: "Invoice vs Receipt",
     description:
       "Understand when to send an invoice and when a client needs a receipt instead.",
+  },
+  {
+    href: "/invoice-templates",
+    title: "Free invoice templates",
+    description:
+      "Freelance, hourly and product sales invoices to fill in online or in Excel.",
   },
 ] as const;
 
@@ -91,8 +98,10 @@ const INVOICE_STEPS = [
   },
 ] as const;
 
+const EXAMPLE = INVOICE_TEMPLATES[0].sample;
+
 const CHECKLIST = [
-  "Business name, address, and optional logo",
+  "Business name, address, and tax ID if you need one",
   "Client name and email address",
   "Unique sequential invoice number",
   "Invoice issue date",
@@ -112,21 +121,26 @@ export default function HowToCreateAnInvoicePage() {
           How to Create an Invoice (Step-by-Step)
         </h1>
 
+        <GuideByline
+          path="/how-to-create-an-invoice"
+          headline="How to Create an Invoice (Step-by-Step)"
+          description="How to write an invoice step by step, with a worked example, what the law can require and mistakes that delay payment."
+        />
+
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
           To create an invoice, list your business details, your client’s
           contact information, a unique invoice number, the issue date,
           itemized products or services, taxes or discounts, and the total
-          amount due—then deliver it as a PDF or shareable link. Invoice Engine
-          is a free online invoice generator that handles the layout and math
-          for you so every invoice is clear and ready to send.
+          amount due—then deliver it as a PDF or shareable link. The
+          steps below follow that order, with a filled-in example after them.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
           <Link
-            href="/signup"
+            href="/free-invoice-generator#try-it"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
-            Create an Invoice Now
+            Make an invoice, no signup
             <ArrowRightIcon />
           </Link>
           <Link
@@ -158,6 +172,101 @@ export default function HowToCreateAnInvoicePage() {
           </ol>
         </section>
 
+        <GuideSection title="A filled-in example">
+          <p>
+            A designer bills the second milestone of a website, plus two hours of
+            extra work. The names and amounts are made up.
+          </p>
+          <InvoiceDocument invoice={EXAMPLE.invoice} business={EXAMPLE.business} />
+          <p>
+            The sums: 1 × $1,200.00 is $1,200.00, and 2 hrs × $65.00 is $130.00,
+            so the subtotal is $1,330.00. With no tax or discount, that is also
+            the total. If this designer charged 10% tax, the invoice would add
+            $133.00 and come to $1,463.00. You can{" "}
+            <Link href="/invoice-templates/freelance" className="font-medium text-brand underline underline-offset-2">
+              use this example as a template
+            </Link>
+            .
+          </p>
+        </GuideSection>
+
+        <GuideSection title="What the law can require">
+          <p>
+            The rules depend on where you trade and whether you are registered
+            for tax, so check with your own tax authority. Three examples:
+          </p>
+          <ul className="list-disc space-y-2.5 pl-5">
+            <li>
+              <strong className="font-semibold text-gray-900">United Kingdom.</strong>{" "}
+              An invoice must show a unique number, your name, address and
+              contact details, the customer’s name and address, what you are
+              charging for, the supply date, the invoice date, the amounts, VAT
+              if it applies, and the total. Sole traders and limited companies
+              have extra rules (
+              <SourceLink href="https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include">
+                GOV.UK
+              </SourceLink>
+              ).
+            </li>
+            <li>
+              <strong className="font-semibold text-gray-900">European Union.</strong>{" "}
+              A VAT-registered business selling to another business normally has
+              to issue a VAT invoice showing its VAT number and the VAT charged,
+              with exceptions for some cross-border sales (
+              <SourceLink href="https://europa.eu/youreurope/business/taxation/vat/charging-deducting-vat/index_en.htm">
+                Your Europe
+              </SourceLink>
+              ).
+            </li>
+            <li>
+              <strong className="font-semibold text-gray-900">United States.</strong>{" "}
+              The IRS treats invoices as supporting documents for your income
+              and expenses, and says to keep them in an orderly, safe place (
+              <SourceLink href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">
+                IRS
+              </SourceLink>
+              ).
+            </li>
+          </ul>
+          <p>
+            Invoice Engine has no separate boxes for the client’s address or the
+            supply date. If you need them, put them in the note.
+          </p>
+        </GuideSection>
+
+        <GuideSection title="Payment terms you can copy">
+          <ul className="list-disc space-y-2.5 pl-5">
+            <li>“Payment due within 14 days of the invoice date.”</li>
+            <li>“Please pay by bank transfer, using the invoice number as the reference.”</li>
+            <li>“50% deposit due before work starts. The rest is due on delivery.”</li>
+          </ul>
+          <p>
+            Agree the terms before you start. An invoice is a poor place for a
+            client to see them for the first time.
+          </p>
+        </GuideSection>
+
+        <GuideSection title="Mistakes that delay payment">
+          <ul className="list-disc space-y-2.5 pl-5">
+            <li>
+              <strong className="font-semibold text-gray-900">Sending it to the wrong person.</strong>{" "}
+              Ask who pays the bills. It is often not the person you worked with.
+            </li>
+            <li>
+              <strong className="font-semibold text-gray-900">Leaving out the client’s reference.</strong>{" "}
+              If they gave you an order number, put it on the invoice.
+            </li>
+            <li>
+              <strong className="font-semibold text-gray-900">Using a number twice.</strong>{" "}
+              The second invoice can look like a copy of one already paid.
+            </li>
+            <li>
+              <strong className="font-semibold text-gray-900">Not saying how to pay.</strong>{" "}
+              Put the bank details or payment method on the invoice itself.
+            </li>
+          </ul>
+        </GuideSection>
+
         <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
             Quick pre-send invoice checklist
@@ -187,7 +296,9 @@ export default function HowToCreateAnInvoicePage() {
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
         heading="Skip the manual formatting"
-        description="Build, save, and export a clean invoice in about a minute with Invoice Engine."
+        description="Fill in the form, check the preview and download the PDF. No account needed."
+        ctaLabel="Make an invoice"
+        ctaHref="/free-invoice-generator#try-it"
       />
       <script
         type="application/ld+json"

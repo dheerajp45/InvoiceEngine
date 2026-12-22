@@ -7,19 +7,19 @@ import {
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
+import {
+  GuideByline,
+  GuideSection,
+  GuideTable,
+  SourceLink,
+} from "@/components/landing/guide-parts";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Invoice vs Receipt — What’s the Difference?",
   description:
-    "Understand the exact difference between an invoice and a receipt, when to send each document, and what details belong on both.",
+    "An invoice asks for payment. A receipt proves it was made. See both for the same sale, what each should show, and where quotes and credit notes fit.",
   path: "/invoice-vs-receipt",
-  keywords: [
-    "invoice vs receipt",
-    "difference between invoice and receipt",
-    "what is an invoice",
-    "when to send an invoice",
-  ],
 });
 
 const FAQ_ITEMS: readonly FaqItem[] = [
@@ -54,9 +54,15 @@ const RELATED_GUIDES = [
   },
   {
     href: "/free-invoice-generator",
-    title: "Free Online Invoice Generator",
+    title: "Invoice generator with no sign-up",
     description:
-      "Create and export clean PDF invoices online for free with Invoice Engine.",
+      "Fill in an invoice and download the PDF without an account.",
+  },
+  {
+    href: "/invoice-templates",
+    title: "Free invoice templates",
+    description:
+      "Freelance, hourly and product sales invoices to fill in online or in Excel.",
   },
 ] as const;
 
@@ -94,21 +100,25 @@ export default function InvoiceVsReceiptPage() {
           Invoice vs Receipt — What’s the Difference?
         </h1>
 
+        <GuideByline
+          path="/invoice-vs-receipt"
+          headline="Invoice vs Receipt: What’s the Difference?"
+          description="The difference between an invoice and a receipt, shown with one sale from start to finish, and how quotes and credit notes fit in."
+        />
+
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
           An invoice is a bill sent to request payment for goods or services,
           while a receipt is a confirmation issued after payment has been
           received. Knowing when to send each keeps client communication clear
-          and your business records accurate. When you are ready to request
-          payment, Invoice Engine is a free online invoice generator that lets
-          you create, export, and share a clean invoice in about a minute.
+          and your business records accurate.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
           <Link
-            href="/signup"
+            href="/free-invoice-generator#try-it"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
-            Create a Free Invoice
+            Make an invoice, no signup
             <ArrowRightIcon />
           </Link>
           <Link
@@ -171,6 +181,58 @@ export default function InvoiceVsReceiptPage() {
             </p>
           </div>
         </section>
+
+        <GuideSection title="One sale, both documents">
+          <p>
+            A café orders 10 kg of coffee beans at $18.00 a kilo. The names and
+            numbers are made up.
+          </p>
+          <GuideTable
+            head={["", "The invoice", "The receipt"]}
+            rows={[
+              ["Sent", "3 March, with the delivery", "12 March, once the money arrives"],
+              ["Number", "INV-2026-0051", "Its own number, quoting INV-2026-0051"],
+              ["Says", "10 kg coffee beans × $18.00", "Payment for INV-2026-0051"],
+              ["Amount", "$180.00 due by 17 March", "$180.00 paid, nothing left to pay"],
+              ["Payment details", "Your bank details", "Bank transfer, 12 March"],
+            ]}
+          />
+          <p>
+            If the café had paid only $100.00, the receipt would show $100.00
+            received and $80.00 still owed. The invoice itself would not change.
+          </p>
+        </GuideSection>
+
+        <GuideSection title="Which one to keep for your records">
+          <p>
+            Keep both. In the United States, for example, the IRS says documents
+            for your expenses should show who was paid, how much, proof of
+            payment, the date, and what was bought, and that you may need more
+            than one document to cover all of it (
+            <SourceLink href="https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep">
+              IRS
+            </SourceLink>
+            ). An unpaid invoice shows what was bought but not that you paid.
+          </p>
+        </GuideSection>
+
+        <GuideSection title="Quotes, pro forma invoices and credit notes">
+          <GuideTable
+            head={["Document", "What it does", "When"]}
+            rows={[
+              ["Quote", "Offers a price. Nothing is owed yet.", "Before the client agrees"],
+              ["Pro forma invoice", "Previews the invoice, often so the buyer can approve or prepay it.", "Before the sale is final"],
+              ["Invoice", "Asks for payment.", "When the goods or work are delivered, or as agreed"],
+              ["Credit note", "Cancels all or part of an invoice.", "After a return, a mistake or a price change"],
+              ["Receipt", "Confirms payment.", "After the money arrives"],
+            ]}
+          />
+          <p>
+            Invoice Engine makes invoices. It does not make receipts or track
+            payments. For a one-off, a short email that gives the invoice number,
+            the amount, the date and how it was paid covers the basics.
+          </p>
+        </GuideSection>
       </article>
 
       <LandingFaq
@@ -182,7 +244,9 @@ export default function InvoiceVsReceiptPage() {
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
         heading="Need to send an invoice right now?"
-        description="Create a clean PDF invoice and shareable client link for free."
+        description="Fill it in and download the PDF. No account needed."
+        ctaLabel="Make an invoice"
+        ctaHref="/free-invoice-generator#try-it"
       />
       <script
         type="application/ld+json"

@@ -7,19 +7,18 @@ import {
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
+import {
+  GuideByline,
+  GuideSection,
+  GuideTable,
+} from "@/components/landing/guide-parts";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Invoice Generator for Freelancers",
+  title: "Free Invoice Generator for Freelancers",
   description:
-    "A free, lightweight invoice generator built for freelancers and independent consultants. Bill hourly or fixed projects, export PDFs, and share secure client links.",
+    "Bill hours, fixed prices, retainers and deposits with a free invoice generator for freelancers. Example lines to copy, and a PDF with no signup.",
   path: "/invoice-generator-for-freelancers",
-  keywords: [
-    "invoice generator for freelancers",
-    "freelance invoice maker",
-    "free freelance invoice",
-    "consultant invoice generator",
-  ],
 });
 
 const FAQ_ITEMS: readonly FaqItem[] = [
@@ -58,6 +57,12 @@ const RELATED_GUIDES = [
     description:
       "See how Invoice Engine turns your saved invoices into clean, print-ready PDFs.",
   },
+  {
+    href: "/invoice-templates",
+    title: "Free invoice templates",
+    description:
+      "Freelance, hourly and product sales invoices to fill in online or in Excel.",
+  },
 ] as const;
 
 const FREELANCER_WORKFLOW = [
@@ -80,28 +85,32 @@ export default function InvoiceGeneratorForFreelancersPage() {
           Invoice Generator for Freelancers
         </h1>
 
+        <GuideByline
+          path="/invoice-generator-for-freelancers"
+          headline="Invoice Generator for Freelancers"
+          description="How freelancers can bill hourly, fixed-price, retainer and deposit work, with example lines and payment wording."
+        />
+
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
-          Freelancers need a fast, dependable way to turn completed work into a
-          clear bill without paying for heavy accounting suites. Invoice Engine
-          is a free online invoice generator that lets independent designers,
-          developers, writers, and consultants create professional invoices, export
-          PDFs, and share secure read-only links with clients anywhere in the
-          world.
+          Invoice Engine is a free invoice generator for designers, developers,
+          writers, consultants and anyone else who works for themselves. Bill
+          hours, days or a fixed price in your client’s currency and download the
+          PDF without an account.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
           <Link
-            href="/signup"
+            href="/free-invoice-generator#try-it"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
-            Start Free as a Freelancer
+            Make an invoice, no signup
             <ArrowRightIcon />
           </Link>
           <Link
-            href="/free-invoice-generator"
+            href="/invoice-templates/freelance"
             className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
           >
-            Explore all features
+            See the freelance template
           </Link>
         </div>
 
@@ -110,8 +119,8 @@ export default function InvoiceGeneratorForFreelancersPage() {
             Designed around how freelancers actually bill
           </h2>
           <p className="mt-2 text-base leading-relaxed text-gray-600">
-            Whether you send two invoices a month or twenty, Invoice Engine
-            keeps the process quick and repeatable.
+            Decimal hours, any unit and payment notes work without an account.
+            Saving, duplicating and emailing need a free one.
           </p>
           <ul className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             {FREELANCER_WORKFLOW.map((item) => (
@@ -127,6 +136,53 @@ export default function InvoiceGeneratorForFreelancersPage() {
             ))}
           </ul>
         </section>
+
+        <GuideSection title="How to bill each kind of work">
+          <GuideTable
+            head={["Arrangement", "Example line", "When to send it"]}
+            rows={[
+              ["Hourly", "Copy editing, 6.5 hrs × 55.00", "Weekly, or at the end of the month"],
+              ["Fixed price", "Logo design, final files, 1 × 900.00", "On delivery, or at each milestone"],
+              ["Retainer", "January support retainer, 1 month × 750.00", "On the same day each month, often in advance"],
+              ["Deposit", "50% deposit, website project, 1 × 1,500.00", "Before work starts"],
+              ["Expenses", "Stock photo licence, 3 pcs × 12.00", "With the next invoice, receipts attached"],
+            ]}
+          />
+          <p>
+            These can share one invoice, because every line has its own unit. For
+            a fixed price, leave the unit blank and it reads as a flat fee.
+          </p>
+        </GuideSection>
+
+        <GuideSection title="Working out an hourly invoice">
+          <p>
+            Say you worked 2 hours 15 minutes on Monday and 4 hours 20 minutes on
+            Tuesday, at 60.00 an hour. As decimals that is 2.25 and 4.33 hours, or
+            6.58 in total. The line reads 6.58 hrs × 60.00, which comes to 394.80.
+          </p>
+          <p>
+            Rounding to the nearest quarter hour gives 2.25 and 4.25 hours, or
+            390.00. Either is fine if you agreed it first. The{" "}
+            <Link href="/invoice-templates/hourly" className="font-medium text-brand underline underline-offset-2">
+              hourly invoice template
+            </Link>{" "}
+            is set up for this.
+          </p>
+        </GuideSection>
+
+        <GuideSection title="Billing a client in another country">
+          <p>
+            Agree on the currency before you quote, and use that currency on the
+            invoice. If the client pays in theirs, decide who covers the transfer
+            and exchange fees and write it in the note, for example: “Please send
+            the full amount in euros. Bank charges are paid by the sender.”
+          </p>
+          <p>
+            Tax on work for foreign clients often follows different rules from
+            work at home. Check with your tax authority before adding or leaving
+            out tax.
+          </p>
+        </GuideSection>
 
         <section className="mt-12 space-y-4">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
@@ -167,7 +223,9 @@ export default function InvoiceGeneratorForFreelancersPage() {
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
         heading="Send your next freelance invoice in about a minute"
-        description="Free online invoice generator with PDF export and shareable client links."
+        description="Fill it in, download the PDF and send it. Make an account only if you want to keep it."
+        ctaLabel="Make an invoice"
+        ctaHref="/free-invoice-generator#try-it"
       />
       <script
         type="application/ld+json"

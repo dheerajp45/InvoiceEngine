@@ -62,11 +62,11 @@ export function MobileCtaBar({
       aria-hidden={!visible}
     >
       <Link
-        href="/signup"
+        href="#try-it"
         tabIndex={visible ? 0 : -1}
         className="flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gray-900 px-5 text-sm font-medium text-white"
       >
-        Create your first invoice, free
+        Make an invoice, no signup
         <ArrowRightIcon />
       </Link>
     </div>
