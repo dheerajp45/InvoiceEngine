@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { authClient } from "../../../../lib/auth-client";
+import { authErrorMessage } from "../../../../lib/auth-errors";
 import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
 
@@ -28,7 +29,7 @@ export default function SignUpForm() {
           router.push(`/verify-email?email=${encodeURIComponent(email)}`);
         },
         onError: (ctx) => {
-          setError(ctx.error.message);
+          setError(authErrorMessage(ctx.error, "Could not create your account. Please try again."));
           setLoading(false);
         },
       }

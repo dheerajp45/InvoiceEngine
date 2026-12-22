@@ -61,5 +61,22 @@ export const auth = betterAuth({
           requireLocalEmailVerified: true 
         },
       },
+    // In-memory, per server instance: limits reset on restart/redeploy and are
+    // not shared between serverless instances. Acceptable for this version.
+    // Password-reset responses stay generic, so a 429 never reveals whether
+    // an account exists.
+    rateLimit: {
+      enabled: true,
+      storage: "memory",
+      window: 60,
+      max: 100,
+      customRules: {
+        "/sign-in/email": { window: 60, max: 5 },
+        "/sign-up/email": { window: 60, max: 5 },
+        "/request-password-reset": { window: 15 * 60, max: 3 },
+        "/reset-password": { window: 15 * 60, max: 5 },
+        "/send-verification-email": { window: 5 * 60, max: 3 },
+      },
+    },
     secret:process.env.BETTER_AUTH_SECRET
 });

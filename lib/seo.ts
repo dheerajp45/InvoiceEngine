@@ -115,6 +115,59 @@ export function privatePageMetadata(title: string): Metadata {
   };
 }
 
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+type MarketingPageMetadataOptions = {
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+};
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords,
+}: MarketingPageMetadataOptions): Metadata {
+  return {
+    title,
+    description,
+    ...(keywords ? { keywords } : {}),
+    alternates: {
+      canonical: buildCanonical(path),
+    },
+    openGraph: buildOpenGraph({
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      path,
+    }),
+    twitter: buildTwitterCard({
+      title: `${title} | ${siteConfig.name}`,
+      description,
+      path,
+    }),
+  };
+}
+
+export function buildFaqJsonLd(items: readonly FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
 export function getHomeJsonLd() {
   const { creator } = siteConfig;
 

@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { authClient } from "../../../../lib/auth-client";
+import { authErrorMessage, isRateLimited } from "../../../../lib/auth-errors";
 import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
 
@@ -29,13 +30,18 @@ export default function SignInForm() {
         onError: (ctx) => {
           setLoading(false);
 
-          const msg = ctx.error.message.toLowerCase();
+          if (isRateLimited(ctx.error)) {
+            setError(authErrorMessage(ctx.error, ""));
+            return;
+          }
+
+          const msg = (ctx.error.message ?? "").toLowerCase();
           if (msg.includes("verify") || msg.includes("verified")) {
             router.push(`/verify-email?email=${encodeURIComponent(email)}`);
             return;
           }
 
-          setError(ctx.error.message);
+          setError(authErrorMessage(ctx.error, "Could not sign in. Please try again."));
         },
       }
     );

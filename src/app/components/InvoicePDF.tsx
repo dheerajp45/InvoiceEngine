@@ -14,7 +14,11 @@ import {
   type BusinessDisplayData,
   type InvoiceDisplayData,
 } from "@/app/components/InvoiceDocument";
-import { calculateInvoiceTotals, roundMoney } from "../../../lib/invoice";
+import {
+  calculateInvoiceTotals,
+  calculateLineTotal,
+  formatQuantity,
+} from "../../../lib/invoice";
 
 Font.register({
   family: "NotoSans",
@@ -217,16 +221,13 @@ export function InvoicePDF({
           {invoice.items.map((item, index) => (
             <View key={index} style={styles.tableRow}>
               <Text style={styles.colItem}>{item.name || "—"}</Text>
-              <Text style={styles.colQty}>{item.quantity}</Text>
+              <Text style={styles.colQty}>{formatQuantity(item.quantity)}</Text>
               <Text style={styles.colUnit}>{item.unit || "pcs"}</Text>
               <Text style={styles.colPrice}>
                 {formatPdfCurrency(item.price, currency)}
               </Text>
               <Text style={styles.colTotal}>
-                {formatPdfCurrency(
-                  roundMoney(item.quantity * item.price),
-                  currency
-                )}
+                {formatPdfCurrency(calculateLineTotal(item), currency)}
               </Text>
             </View>
           ))}

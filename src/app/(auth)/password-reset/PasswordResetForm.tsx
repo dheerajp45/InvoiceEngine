@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "../../../../lib/auth-client";
+import { authErrorMessage } from "../../../../lib/auth-errors";
 import {
   AuthPageShell,
   authPrimaryButtonClass,
@@ -52,7 +53,7 @@ export default function PasswordResetForm() {
     });
 
     if (error) {
-      setError(error.message || "Failed to reset password.");
+      setError(authErrorMessage(error, "Failed to reset password."));
       setLoading(false);
       return;
     }

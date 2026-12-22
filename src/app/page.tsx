@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/landing/hero-section";
+import { LandingCta } from "@/components/landing/landing-cta";
+import { HOME_FAQ_ITEMS, LandingFaq } from "@/components/landing/landing-faq";
+import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNav } from "@/components/landing/landing-nav";
+import {
+  FeaturesSection,
+  HowItWorksSection,
+  WhoItsForSection,
+} from "@/components/landing/landing-sections";
 import { MidnightMist } from "@/components/landing/midnight-mist";
 import {
   buildCanonical,
+  buildFaqJsonLd,
   buildOpenGraph,
   buildTwitterCard,
   getHomeJsonLd,
@@ -33,18 +42,22 @@ export default function HomePage() {
       <LandingNav />
       <main>
         <HeroSection />
+        <HowItWorksSection />
+        <FeaturesSection />
+        <WhoItsForSection />
+        <LandingFaq items={HOME_FAQ_ITEMS} />
+        <LandingCta />
       </main>
-      <footer className="mx-auto w-full max-w-7xl px-6 pb-8 pt-4 text-center text-sm text-gray-500">
-        <p>
-          &copy; {new Date().getFullYear()} {siteConfig.name}. Free online
-          invoice generator for freelancers and businesses.
-        </p>
-        <p className="mt-2">
-          Built by Dheeraj        </p>
-      </footer>
+      <LandingFooter />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getHomeJsonLd()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildFaqJsonLd(HOME_FAQ_ITEMS)),
+        }}
       />
     </MidnightMist>
   );

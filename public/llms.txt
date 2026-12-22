@@ -1,0 +1,27 @@
+# Invoice Engine
+
+> Invoice Engine is a free online invoice generator for freelancers, consultants, and small businesses worldwide. Create professional invoices, export print-ready PDFs, manage your private workspace, and share secure read-only links with clients.
+
+Website: https://invoice-engine.app
+
+## What Invoice Engine Does
+
+- **Create and manage invoices**: Add client details, invoice numbers, dates, line items with quantities and units, taxes, discounts, and notes. Edit, search, and duplicate saved invoices from a private dashboard.
+- **PDF export**: Download clean, client-ready PDF invoices in one click.
+- **Secure public share links**: Share a unique read-only URL with clients so they can view the invoice and download the PDF without creating an account.
+- **Email delivery**: Send clients an email containing a direct link to view their invoice online.
+- **Business profile settings**: Save your business name, address, tax information, and preferred currency once to reuse across every invoice.
+- **Pricing**: Free to use.
+
+## Scope
+
+Invoice Engine is a focused invoice document-creation and sharing tool. It does not process payments or act as full accounting/bookkeeping software.
+
+## Key Public Pages
+
+- [Home](https://invoice-engine.app/) — Product overview, how it works, features, and FAQ
+- [Free Online Invoice Generator](https://invoice-engine.app/free-invoice-generator) — Create and manage invoices online for free
+- [PDF Invoice Generator](https://invoice-engine.app/pdf-invoice-generator) — Export clean, print-ready PDF invoices
+- [How to Create an Invoice](https://invoice-engine.app/how-to-create-an-invoice) — Step-by-step invoicing guide and checklist
+- [Invoice Generator for Freelancers](https://invoice-engine.app/invoice-generator-for-freelancers) — Invoicing workflow for freelancers and consultants
+- [Invoice vs Receipt](https://invoice-engine.app/invoice-vs-receipt) — Clear explanation of the difference between an invoice and a receipt

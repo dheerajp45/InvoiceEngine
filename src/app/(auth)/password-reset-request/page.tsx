@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import Link from "next/link";
 import { authClient } from "../../../../lib/auth-client";
+import { authErrorMessage, isRateLimited } from "../../../../lib/auth-errors";
 import {
   AuthPageShell,
   authPrimaryButtonClass,
@@ -29,8 +30,11 @@ export default function PasswordResetRequestPage() {
 
     setLoading(false);
 
-    if (error) {
-      setError(error.message || "Failed to request a password reset.");
+    // Only the rate limit is surfaced as an error. Every other outcome shows
+    // the same generic message, so the form never reveals whether an
+    // account exists for the email.
+    if (error && isRateLimited(error)) {
+      setError(authErrorMessage(error, ""));
       return;
     }
 

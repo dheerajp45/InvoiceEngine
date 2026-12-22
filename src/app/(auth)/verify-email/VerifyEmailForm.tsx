@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "../../../../lib/auth-client";
+import { authErrorMessage } from "../../../../lib/auth-errors";
 import {
   AuthPageShell,
   authPrimaryButtonClass,
@@ -41,7 +42,7 @@ export default function VerifyEmailForm() {
     });
 
     if (sendError) {
-      setError(sendError.message || "Failed to send verification email.");
+      setError(authErrorMessage(sendError, "Failed to send verification email."));
       setLoading(false);
       return;
     }

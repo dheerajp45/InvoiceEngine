@@ -1,69 +1,95 @@
-import { roundMoney } from "../../../lib/invoice";
+import {
+  calculateLineTotal,
+  formatQuantity,
+  roundMoney,
+} from "../../../lib/invoice";
+import { formatCurrency } from "@/app/components/InvoiceDocument";
 import { INVOICE_UNITS, type Item } from "@/app/types/invoice";
 
 interface InvoiceItemFormProps {
   item: Item;
   index: number;
   canRemove: boolean;
+  currency?: string;
+  disabled?: boolean;
   handleItemChange: (
     index: number,
-    field: string,
+    field: keyof Item,
     value: string | number
   ) => void;
   onRemove: (index: number) => void;
+}
+
+/** Empty number inputs are kept as NaN so the field can be cleared while typing. */
+function parseNumberInput(raw: string): number {
+  return raw === "" ? NaN : Number(raw);
 }
 
 export default function InvoiceItemForm({
   item,
   index,
   canRemove,
+  currency,
+  disabled,
   handleItemChange,
   onRemove,
 }: InvoiceItemFormProps) {
   const unit = item.unit || "pcs";
-  const lineTotal = roundMoney((item.quantity || 0) * (item.price || 0));
+  const lineTotal = calculateLineTotal(item);
+  const idPrefix = `item-${index}`;
+  const units: readonly string[] = INVOICE_UNITS;
+  const unitOptions = units.includes(unit) ? units : [unit, ...units];
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 sm:border-0 sm:bg-transparent sm:p-0">
-      <div className="grid gap-3 sm:grid-cols-[1fr_80px_90px_110px_auto] sm:items-end">
-        <div>
-          <label className="field-label">Item / product</label>
+    <div className="@container rounded-xl border border-gray-200 bg-gray-50 p-3">
+      <div className="grid grid-cols-3 gap-3 @xl:grid-cols-[minmax(0,1fr)_80px_96px_116px_auto] @xl:items-end">
+        <div className="col-span-3 @xl:col-span-1">
+          <label className="field-label" htmlFor={`${idPrefix}-name`}>
+            Item / product
+          </label>
           <input
+            id={`${idPrefix}-name`}
             className="input"
             value={item.name}
             placeholder="Any product or service"
+            required
+            disabled={disabled}
             onChange={(e) => handleItemChange(index, "name", e.target.value)}
           />
         </div>
 
         <div>
-          <label className="field-label">Qty</label>
+          <label className="field-label" htmlFor={`${idPrefix}-qty`}>
+            Qty
+          </label>
           <input
+            id={`${idPrefix}-qty`}
             className="input"
             type="number"
+            inputMode="decimal"
             value={Number.isFinite(item.quantity) ? item.quantity : ""}
             min="0"
             step="any"
             placeholder="1"
-            onChange={(e) => {
-              const raw = e.target.value;
-              handleItemChange(
-                index,
-                "quantity",
-                raw === "" ? 0 : Number(raw)
-              );
-            }}
+            disabled={disabled}
+            onChange={(e) =>
+              handleItemChange(index, "quantity", parseNumberInput(e.target.value))
+            }
           />
         </div>
 
         <div>
-          <label className="field-label">Unit</label>
+          <label className="field-label" htmlFor={`${idPrefix}-unit`}>
+            Unit
+          </label>
           <select
-            className="input"
+            id={`${idPrefix}-unit`}
+            className="input px-2"
             value={unit}
+            disabled={disabled}
             onChange={(e) => handleItemChange(index, "unit", e.target.value)}
           >
-            {INVOICE_UNITS.map((u) => (
+            {unitOptions.map((u) => (
               <option key={u} value={u}>
                 {u}
               </option>
@@ -72,39 +98,47 @@ export default function InvoiceItemForm({
         </div>
 
         <div>
-          <label className="field-label">Price / {unit}</label>
+          <label className="field-label truncate" htmlFor={`${idPrefix}-price`}>
+            Price / {unit}
+          </label>
           <input
+            id={`${idPrefix}-price`}
             className="input"
             type="number"
+            inputMode="decimal"
             value={Number.isFinite(item.price) ? item.price : ""}
             min="0"
             step="any"
             placeholder="0"
-            onChange={(e) => {
-              const raw = e.target.value;
-              handleItemChange(index, "price", raw === "" ? 0 : Number(raw));
-            }}
-            onBlur={() =>
-              handleItemChange(index, "price", roundMoney(item.price || 0))
+            disabled={disabled}
+            onChange={(e) =>
+              handleItemChange(index, "price", parseNumberInput(e.target.value))
             }
+            onBlur={() => {
+              if (Number.isFinite(item.price)) {
+                handleItemChange(index, "price", roundMoney(item.price));
+              }
+            }}
           />
         </div>
 
-        <div className="flex items-end justify-between gap-2 sm:justify-end">
-          <div className="sm:min-w-24 sm:text-right">
-            <p className="field-label sm:text-right">Line total</p>
-            <p className="py-2 text-sm font-semibold text-gray-900">
-              {lineTotal.toLocaleString(undefined, {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}
+        <div className="col-span-3 flex items-center justify-between gap-2 @xl:col-span-1 @xl:items-end @xl:justify-end">
+          <div className="min-w-0 @xl:min-w-24 @xl:text-right">
+            <p className="field-label hidden @xl:block @xl:text-right">Line total</p>
+            <p className="truncate text-xs text-gray-500 @xl:hidden">
+              {formatQuantity(item.quantity || 0)} {unit} ×{" "}
+              {formatCurrency(item.price || 0, currency)}
+            </p>
+            <p className="text-sm font-semibold text-gray-900 @xl:py-2">
+              {formatCurrency(lineTotal, currency)}
             </p>
           </div>
           {canRemove ? (
             <button
               type="button"
               onClick={() => onRemove(index)}
-              className="btn-ghost mb-1 text-red-600 hover:bg-red-50 hover:text-red-700"
+              disabled={disabled}
+              className="btn-ghost shrink-0 text-red-600 hover:bg-red-50 hover:text-red-700 @xl:mb-1"
               aria-label={`Remove item ${index + 1}`}
             >
               Remove
@@ -112,12 +146,6 @@ export default function InvoiceItemForm({
           ) : null}
         </div>
       </div>
-
-      <p className="mt-2 text-xs text-gray-500">
-        Example: Qty <b>{item.quantity || 0}</b> {unit} × Price{" "}
-        <b>{item.price || 0}</b> per {unit} ={" "}
-        <b>{lineTotal.toFixed(2)}</b>
-      </p>
     </div>
   );
 }

@@ -1,4 +1,9 @@
-import { calculateInvoiceTotals, roundMoney } from "../../../lib/invoice";
+import {
+  calculateInvoiceTotals,
+  calculateLineTotal,
+  formatQuantity,
+  roundMoney,
+} from "../../../lib/invoice";
 
 export type InvoiceDisplayItem = {
   name: string;
@@ -28,47 +33,40 @@ export type BusinessDisplayData = {
   logoUrl?: string | null;
 };
 
-function formatAmount(amount: number) {
-  return roundMoney(amount).toLocaleString("en-US", {
+/**
+ * A fixed locale keeps server and browser output identical (no hydration
+ * mismatch) and matches the PDF. INR uses Indian digit grouping.
+ */
+function localeForCurrency(currency?: string | null) {
+  return currency?.toUpperCase() === "INR" ? "en-IN" : "en-US";
+}
+
+function formatAmount(amount: number, locale = "en-US") {
+  return roundMoney(amount).toLocaleString(locale, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
 }
 
 export function formatCurrency(amount: number, currency?: string | null) {
-  const rounded = roundMoney(amount);
-
-  if (currency) {
-    try {
-      return rounded.toLocaleString(undefined, {
-        style: "currency",
-        currency,
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-    } catch {
-      // fall through to generic formatting
-    }
-  }
-
-  return formatAmount(amount);
-}
-
-/** PDF currency — uses real symbols when Noto Sans is registered in InvoicePDF */
-export function formatPdfCurrency(amount: number, currency?: string | null) {
-  const rounded = roundMoney(amount);
-  const code = currency?.toUpperCase() ?? "INR";
+  const code = currency?.toUpperCase() || "INR";
+  const locale = localeForCurrency(code);
 
   try {
-    return rounded.toLocaleString("en-IN", {
+    return roundMoney(amount).toLocaleString(locale, {
       style: "currency",
       currency: code,
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
   } catch {
-    return `${code} ${formatAmount(amount)}`;
+    return `${code} ${formatAmount(amount, locale)}`;
   }
+}
+
+/** PDF currency — uses real symbols when Noto Sans is registered in InvoicePDF */
+export function formatPdfCurrency(amount: number, currency?: string | null) {
+  return formatCurrency(amount, currency);
 }
 
 export function hasBusinessDetails(business?: BusinessDisplayData | null) {
@@ -80,10 +78,13 @@ export function hasBusinessDetails(business?: BusinessDisplayData | null) {
 
 export function formatDisplayDate(date: Date | string): string {
   const d = typeof date === "string" ? new Date(date) : date;
-  return d.toLocaleDateString(undefined, {
+  if (Number.isNaN(d.getTime())) return "—";
+  // Invoice dates are stored as UTC midnight of the chosen day.
+  return d.toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
 
@@ -103,17 +104,17 @@ export default function InvoiceDocument({
 
   return (
     <article className="card overflow-hidden p-0">
-      <div className="border-b border-gray-200 bg-gray-50 px-6 py-8 sm:px-10">
-        <div className="flex flex-wrap items-start justify-between gap-6">
-          <div>
+      <div className="border-b border-gray-200 bg-gray-50 px-5 py-6 sm:px-10 sm:py-8">
+        <div className="flex flex-wrap items-start justify-between gap-4 sm:gap-6">
+          <div className="min-w-0">
             <p className="text-sm font-medium uppercase tracking-widest text-gray-500">
               Invoice
             </p>
-            <h2 className="mt-1 text-2xl font-bold text-gray-900">
+            <h2 className="mt-1 break-words text-xl font-bold text-gray-900 sm:text-2xl">
               {invoice.invoiceName || "Untitled invoice"}
             </h2>
           </div>
-          <div className="text-right text-sm text-gray-600">
+          <div className="text-sm text-gray-600 sm:text-right">
             <p>
               <span className="font-medium text-gray-900">Number:</span>{" "}
               {invoice.invoiceNumber}
@@ -126,7 +127,7 @@ export default function InvoiceDocument({
         </div>
       </div>
 
-      <div className="grid gap-8 px-6 py-8 sm:grid-cols-2 sm:px-10">
+      <div className="grid gap-6 px-5 py-6 sm:grid-cols-2 sm:gap-8 sm:px-10 sm:py-8">
         {showBusiness && (
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
@@ -151,11 +152,11 @@ export default function InvoiceDocument({
           <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
             Bill to
           </h3>
-          <p className="mt-2 font-medium text-gray-900">
+          <p className="mt-2 break-words font-medium text-gray-900">
             {invoice.customerName}
           </p>
           {invoice.customerEmail && (
-            <p className="mt-1 text-sm text-gray-600">
+            <p className="mt-1 break-all text-sm text-gray-600">
               {invoice.customerEmail}
             </p>
           )}
@@ -165,8 +166,28 @@ export default function InvoiceDocument({
         </div>
       </div>
 
-      <div className="overflow-x-auto px-6 sm:px-10">
-        <table className="w-full min-w-[480px] text-left text-sm">
+      {/* Phones: one card per line item, no sideways scrolling */}
+      <ul className="divide-y divide-gray-100 border-y border-gray-200 px-5 sm:hidden">
+        {invoice.items.map((item, index) => (
+          <li key={index} className="py-3">
+            <div className="flex items-start justify-between gap-3">
+              <p className="min-w-0 break-words font-medium text-gray-900">
+                {item.name || "—"}
+              </p>
+              <p className="shrink-0 font-medium text-gray-900">
+                {formatCurrency(calculateLineTotal(item), currency)}
+              </p>
+            </div>
+            <p className="mt-1 text-xs text-gray-500">
+              {formatQuantity(item.quantity)} {item.unit || "pcs"} ×{" "}
+              {formatCurrency(item.price, currency)}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="hidden px-6 sm:block sm:px-10">
+        <table className="w-full text-left text-sm">
           <thead>
             <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
               <th className="pb-3 pr-4 font-medium">Item</th>
@@ -179,23 +200,20 @@ export default function InvoiceDocument({
           <tbody>
             {invoice.items.map((item, index) => (
               <tr key={index} className="border-b border-gray-100">
-                <td className="py-4 pr-4 font-medium text-gray-900">
+                <td className="break-words py-4 pr-4 font-medium text-gray-900">
                   {item.name || "—"}
                 </td>
-                <td className="py-4 pr-4 text-right text-gray-600">
-                  {item.quantity}
+                <td className="whitespace-nowrap py-4 pr-4 text-right text-gray-600">
+                  {formatQuantity(item.quantity)}
                 </td>
-                <td className="py-4 pr-4 text-right text-gray-600">
+                <td className="whitespace-nowrap py-4 pr-4 text-right text-gray-600">
                   {item.unit || "pcs"}
                 </td>
-                <td className="py-4 pr-4 text-right text-gray-600">
+                <td className="whitespace-nowrap py-4 pr-4 text-right text-gray-600">
                   {formatCurrency(item.price, currency)}
                 </td>
-                <td className="py-4 text-right font-medium text-gray-900">
-                  {formatCurrency(
-                    roundMoney(item.quantity * item.price),
-                    currency
-                  )}
+                <td className="whitespace-nowrap py-4 text-right font-medium text-gray-900">
+                  {formatCurrency(calculateLineTotal(item), currency)}
                 </td>
               </tr>
             ))}
@@ -203,7 +221,7 @@ export default function InvoiceDocument({
         </table>
       </div>
 
-      <div className="flex justify-end px-6 py-8 sm:px-10">
+      <div className="flex justify-end px-5 py-6 sm:px-10 sm:py-8">
         <div className="w-full max-w-xs space-y-2 text-sm">
           <div className="flex justify-between text-gray-600">
             <span>Subtotal</span>
@@ -225,11 +243,11 @@ export default function InvoiceDocument({
       </div>
 
       {invoice.note && (
-        <div className="border-t border-gray-200 bg-gray-50 px-6 py-6 sm:px-10">
+        <div className="border-t border-gray-200 bg-gray-50 px-5 py-6 sm:px-10">
           <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
             Note
           </h3>
-          <p className="mt-2 text-sm text-gray-600">{invoice.note}</p>
+          <p className="mt-2 whitespace-pre-line break-words text-sm text-gray-600">{invoice.note}</p>
         </div>
       )}
     </article>
