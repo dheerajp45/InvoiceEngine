@@ -160,7 +160,7 @@ export function FeaturesSection() {
               <div className="flex justify-between gap-3"><span><span className="block font-medium text-gray-900">Coffee beans</span><span className="block text-xs tabular-nums text-gray-500">2.5 kg × $18</span></span><span className="font-semibold tabular-nums text-gray-900">$45.00</span></div>
             </div>
             <div className="mt-4 flex items-center justify-between rounded-xl bg-brand-soft px-3 py-2.5 font-semibold text-brand-deep">
-              <span>Total</span><span className="tabular-nums">$1,017.50</span>
+              <span>Total</span><span className="tabular-nums">$525.00</span>
             </div>
             <div className="relative mt-4 flex flex-wrap gap-2 text-xs font-medium">
               <span className="absolute -left-8 top-1 flex size-6 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-[3px] ring-white">2</span>
