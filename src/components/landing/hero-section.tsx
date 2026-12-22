@@ -1,62 +1,68 @@
 import Link from "next/link";
-import { HeroFeaturePills } from "./hero-feature-pills";
 import { HeroIllustration } from "./hero-illustration";
-import { ArrowRightIcon, SparkleIcon } from "./landing-icons";
+import { ArrowRightIcon, CheckIcon } from "./landing-icons";
+
+const PROOF_POINTS = [
+  "Any item, any unit: hours, kilos, pieces or your own",
+  "150+ currencies, with numbers formatted the way your client reads them",
+  "PDF, share link and email free. Your client never needs an account.",
+] as const;
 
 export function HeroSection() {
   return (
-    <>
-      <section className="mx-auto grid max-w-7xl flex-1 grid-cols-1 items-center gap-8 px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-8 md:grid-cols-2 md:grid-rows-[auto_auto] md:items-center md:gap-x-10 md:gap-y-8 lg:gap-x-12 lg:pb-20 lg:pt-12">
-        <div className="flex flex-col md:col-start-1 md:row-start-1">
-          <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-gray-200 bg-white/80 px-3 py-1.5 text-xs text-gray-600 shadow-sm backdrop-blur-sm sm:mb-6 sm:px-4 sm:text-sm">
-            <SparkleIcon className="size-3.5 text-[#0F766E]" />
-            Modern invoicing for modern businesses
-          </div>
+    <section
+      aria-labelledby="hero-heading"
+      className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-10 px-4 pb-14 pt-6 sm:px-6 sm:pb-16 sm:pt-10 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:gap-x-10 lg:gap-x-16 lg:pb-24 lg:pt-14"
+    >
+      <div className="flex flex-col">
+        <h1
+          id="hero-heading"
+          className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl"
+        >
+          Free invoice generator for{" "}
+          <span className="text-brand">any business</span>
+        </h1>
 
-          <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl">
-            Invoicing,{" "}
-            <span
-              className="bg-clip-text text-transparent"
-              style={{
-                backgroundImage:
-                  "linear-gradient(180deg, #0F766E 0%, #047857 55%, #065F46 100%)",
-              }}
-            >
-              simplified.
-            </span>
-          </h1>
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-600 sm:mt-6 sm:text-lg">
+          Bill hours, items or projects in your own currency. Your client gets
+          a PDF and a link in about a minute.
+        </p>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-600 sm:mt-6 sm:text-lg">
-            A free online invoice generator for freelancers and small businesses.
-            Create professional invoices, export PDF invoices, manage your
-            workspace, and share secure links with clients.
-          </p>
-
-          <div className="mt-6 sm:mt-8">
+        <div className="mt-7 sm:mt-8">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
+              id="hero-cta"
               href="/signup"
-              className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 sm:px-6 sm:py-3"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
             >
-              Get Started
+              Create your first invoice
               <ArrowRightIcon />
             </Link>
+            <a
+              href="#try-it"
+              className="inline-flex min-h-11 items-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:border-gray-400 hover:bg-gray-50"
+            >
+              Try it now, no signup
+            </a>
           </div>
+          <p className="mt-3 text-sm text-gray-500">
+            Free account with email, or Google if you prefer.
+          </p>
         </div>
 
-        <div className="flex items-center justify-center py-4 md:col-start-2 md:row-start-1 md:justify-center md:py-0">
-          <HeroIllustration className="max-w-[360px] sm:max-w-lg md:max-w-xl lg:max-w-2xl xl:max-w-[44rem]" />
-        </div>
+        <ul className="mt-8 space-y-2.5 border-t border-gray-200/80 pt-6 text-sm text-gray-700 sm:text-[0.9375rem]">
+          {PROOF_POINTS.map((point) => (
+            <li key={point} className="flex items-start gap-2.5">
+              <CheckIcon className="mt-0.5 size-4 shrink-0 text-brand" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-        <section
-          className="md:col-start-1 md:row-start-2"
-          aria-labelledby="features-heading"
-        >
-          <h2 id="features-heading" className="sr-only">
-            Invoice Engine features
-          </h2>
-          <HeroFeaturePills />
-        </section>
-      </section>
-    </>
+      <div className="flex items-center justify-center md:justify-center">
+        <HeroIllustration className="max-w-[24rem] lg:max-w-[26rem]" />
+      </div>
+    </section>
   );
 }

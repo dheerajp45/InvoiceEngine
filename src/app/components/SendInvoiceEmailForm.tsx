@@ -5,11 +5,13 @@ import { useTransition } from "react";
 type SendInvoiceEmailFormProps = {
   action: (formData: FormData) => void | Promise<void>;
   defaultEmail?: string;
+  autoFocus?: boolean;
 };
 
 export default function SendInvoiceEmailForm({
   action,
   defaultEmail = "",
+  autoFocus = false,
 }: SendInvoiceEmailFormProps) {
   const [pending, startTransition] = useTransition();
 
@@ -35,6 +37,7 @@ export default function SendInvoiceEmailForm({
           name="toEmail"
           defaultValue={defaultEmail}
           required
+          autoFocus={autoFocus}
           disabled={pending}
           className="input"
           placeholder="client@example.com"

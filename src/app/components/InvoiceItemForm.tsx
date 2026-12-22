@@ -1,16 +1,20 @@
 import {
   calculateLineTotal,
-  formatQuantity,
+  formatQuantityWithUnit,
   roundMoney,
 } from "../../../lib/invoice";
 import { formatCurrency } from "@/app/components/InvoiceDocument";
-import { INVOICE_UNITS, type Item } from "@/app/types/invoice";
+import { MAX_UNIT_LENGTH, type Item } from "@/app/types/invoice";
+
+/** id of the shared <datalist> of unit suggestions rendered by InvoiceForm. */
+export const UNIT_LIST_ID = "unit-suggestions";
 
 interface InvoiceItemFormProps {
   item: Item;
   index: number;
   canRemove: boolean;
   currency?: string;
+  numberLocale?: string | null;
   disabled?: boolean;
   handleItemChange: (
     index: number,
@@ -30,15 +34,14 @@ export default function InvoiceItemForm({
   index,
   canRemove,
   currency,
+  numberLocale,
   disabled,
   handleItemChange,
   onRemove,
 }: InvoiceItemFormProps) {
-  const unit = item.unit || "pcs";
+  const unit = item.unit?.trim() ?? "";
   const lineTotal = calculateLineTotal(item);
   const idPrefix = `item-${index}`;
-  const units: readonly string[] = INVOICE_UNITS;
-  const unitOptions = units.includes(unit) ? units : [unit, ...units];
 
   return (
     <div className="@container rounded-xl border border-gray-200 bg-gray-50 p-3">
@@ -82,24 +85,23 @@ export default function InvoiceItemForm({
           <label className="field-label" htmlFor={`${idPrefix}-unit`}>
             Unit
           </label>
-          <select
+          <input
             id={`${idPrefix}-unit`}
             className="input px-2"
-            value={unit}
+            value={item.unit ?? ""}
+            list={UNIT_LIST_ID}
+            maxLength={MAX_UNIT_LENGTH}
+            placeholder="Optional"
+            autoComplete="off"
+            spellCheck={false}
             disabled={disabled}
             onChange={(e) => handleItemChange(index, "unit", e.target.value)}
-          >
-            {unitOptions.map((u) => (
-              <option key={u} value={u}>
-                {u}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <div>
           <label className="field-label truncate" htmlFor={`${idPrefix}-price`}>
-            Price / {unit}
+            {unit ? `Price / ${unit}` : "Price"}
           </label>
           <input
             id={`${idPrefix}-price`}
@@ -126,11 +128,11 @@ export default function InvoiceItemForm({
           <div className="min-w-0 @xl:min-w-24 @xl:text-right">
             <p className="field-label hidden @xl:block @xl:text-right">Line total</p>
             <p className="truncate text-xs text-gray-500 @xl:hidden">
-              {formatQuantity(item.quantity || 0)} {unit} ×{" "}
-              {formatCurrency(item.price || 0, currency)}
+              {formatQuantityWithUnit(item.quantity || 0, unit)} ×{" "}
+              {formatCurrency(item.price || 0, currency, numberLocale)}
             </p>
             <p className="text-sm font-semibold text-gray-900 @xl:py-2">
-              {formatCurrency(lineTotal, currency)}
+              {formatCurrency(lineTotal, currency, numberLocale)}
             </p>
           </div>
           {canRemove ? (

@@ -6,8 +6,9 @@ import { authClient } from "../../../../lib/auth-client";
 import { authErrorMessage } from "../../../../lib/auth-errors";
 import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
+import { withNext } from "../../../../lib/safe-next";
 
-export default function SignUpForm() {
+export default function SignUpForm({ next = "/dashboard" }: { next?: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,8 +26,9 @@ export default function SignUpForm() {
     await authClient.signUp.email(
       { email, password, name },
       {
+        // Signed in straight away; a confirmation email goes out quietly.
         onSuccess: () => {
-          router.push(`/verify-email?email=${encodeURIComponent(email)}`);
+          router.push(next);
         },
         onError: (ctx) => {
           setError(authErrorMessage(ctx.error, "Could not create your account. Please try again."));
@@ -39,13 +41,14 @@ export default function SignUpForm() {
   return (
     <AuthPageShell
       title="Create account"
-      subtitle="Start creating professional invoices in minutes."
+      subtitle="Your first invoice is about a minute away. Google is optional: email and a password work just as well."
       error={error}
+      googleCallbackURL={next}
       footer={
         <>
           Already have an account?{" "}
-          <Link href="/signin" className="font-medium text-gray-900 underline">
-            Sign in
+          <Link href={withNext("/signin", next)} className="font-medium text-gray-900 underline">
+            Log in
           </Link>
         </>
       }

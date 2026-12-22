@@ -96,6 +96,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
           tax: invoice.tax,
           discount: invoice.discount,
           note: invoice.note,
+          currency: invoice.currency,
           items: invoice.items.map((item) => ({
             name: item.name,
             quantity: item.quantity,

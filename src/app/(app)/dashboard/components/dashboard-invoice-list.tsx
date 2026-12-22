@@ -1,25 +1,27 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { deleteInvoice, duplicateInvoice } from "@/app/actions/invoice";
-import DeleteInvoiceButton from "@/app/components/DeleteInvoiceButton";
-import PendingActionButton from "@/app/components/PendingActionButton";
 import {
   formatCurrency,
   formatDisplayDate,
 } from "@/app/components/InvoiceDocument";
+import { InvoiceRowMenu } from "./invoice-row-menu";
 
 export type DashboardInvoiceRow = {
   id: string;
+  publicId: string;
   invoiceName: string;
   invoiceNumber: string;
   customerName: string;
   invoiceDate: Date;
   total: number;
+  /** Resolved invoice currency (invoice override or business default). */
+  currency: string;
 };
 
 type DashboardInvoiceListProps = {
   invoices: DashboardInvoiceRow[];
-  currency: string;
+  numberLocale?: string | null;
 };
 
 async function duplicateInvoiceAction(formData: FormData) {
@@ -33,6 +35,7 @@ async function duplicateInvoiceAction(formData: FormData) {
   const newId = await duplicateInvoice(id);
   redirect(`/invoice/${newId}`);
 }
+
 async function deleteInvoiceAction(formData: FormData) {
   "use server";
 
@@ -41,120 +44,84 @@ async function deleteInvoiceAction(formData: FormData) {
     throw new Error("Invoice id is required");
   }
 
- await deleteInvoice(id);
- redirect("/dashboard")
-
+  await deleteInvoice(id);
+  redirect("/dashboard");
 }
 
-function RowActions({ id }: { id: string }) {
-  return (
-    <div className="flex flex-wrap items-center justify-end gap-1 sm:gap-2">
-      <Link href={`/invoice/${id}`} className="btn-ghost text-gray-900">
-        View
-      </Link>
-      <Link href={`/invoice/${id}/edit`} className="btn-ghost text-gray-900">
-        Edit
-      </Link>
-      <PendingActionButton
-        invoiceId={id}
-        action={duplicateInvoiceAction}
-        label="Duplicate"
-        pendingLabel="..."
-        className="btn-ghost text-gray-900"
-      />
-      <DeleteInvoiceButton invoiceId={id} action={deleteInvoiceAction} />
-    </div>
-  );
-}
+const COLUMNS = "md:grid md:grid-cols-[minmax(0,1fr)_8.5rem_7.5rem_9rem_2.5rem] md:items-center md:gap-4";
 
+/**
+ * One list for every screen size. The whole row opens the invoice; other
+ * actions sit in the row's "⋯" menu.
+ */
 export function DashboardInvoiceList({
   invoices,
-  currency,
+  numberLocale,
 }: DashboardInvoiceListProps) {
+  const appUrl = process.env.APP_URL;
+
   return (
-    <>
-      {/* Desktop table */}
-      <div className="hidden overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm md:block">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-left text-sm">
-            <thead>
-              <tr className="border-b border-gray-200 bg-gray-50/80">
-                <th className="px-5 py-3.5 font-semibold text-gray-900">Invoice</th>
-                <th className="px-4 py-3.5 font-semibold text-gray-900">Customer</th>
-                <th className="px-4 py-3.5 font-semibold text-gray-900">Number</th>
-                <th className="px-4 py-3.5 font-semibold text-gray-900">Date</th>
-                <th className="px-4 py-3.5 font-semibold text-gray-900 text-right">
-                  Amount
-                </th>
-                <th className="px-5 py-3.5 font-semibold text-gray-900 text-right">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {invoices.map((inv) => (
-                <tr
-                  key={inv.id}
-                  className="transition-colors hover:bg-gray-50"
-                >
-                  <td className="px-5 py-4">
-                    <Link
-                      href={`/invoice/${inv.id}`}
-                      className="font-medium text-gray-900 transition hover:text-[#0F766E]"
-                    >
-                      {inv.invoiceName}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-4 text-gray-700">{inv.customerName}</td>
-                  <td className="px-4 py-4 text-gray-500">{inv.invoiceNumber}</td>
-                  <td className="px-4 py-4 text-gray-500">
-                    {formatDisplayDate(inv.invoiceDate)}
-                  </td>
-                  <td className="px-4 py-4 text-right font-medium text-gray-900">
-                    {formatCurrency(inv.total, currency)}
-                  </td>
-                  <td className="px-5 py-4">
-                    <RowActions id={inv.id} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+    <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div
+        className={`hidden border-b border-gray-200 px-5 py-3 text-xs font-medium uppercase tracking-wide text-gray-500 ${COLUMNS}`}
+        aria-hidden="true"
+      >
+        <span>Client</span>
+        <span>Number</span>
+        <span>Date</span>
+        <span className="text-right">Amount</span>
+        <span />
       </div>
 
-      {/* Mobile cards */}
-      <div className="space-y-3 md:hidden">
-        {invoices.map((inv) => (
-          <article
-            key={inv.id}
-            className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <Link
-                  href={`/invoice/${inv.id}`}
-                  className="block truncate font-semibold text-gray-900 hover:text-[#0F766E]"
-                >
+      <ul className="divide-y divide-gray-100">
+        {invoices.map((inv) => {
+          const amount = formatCurrency(inv.total, inv.currency, numberLocale);
+          const date = formatDisplayDate(inv.invoiceDate);
+
+          return (
+            <li
+              key={inv.id}
+              className={`relative flex items-center gap-3 py-3 pl-4 pr-2 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-gray-50 md:py-3.5 md:pl-5 md:pr-3 ${COLUMNS}`}
+            >
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <Link
+                    href={`/invoice/${inv.id}`}
+                    className="truncate font-medium text-gray-900 after:absolute after:inset-0 after:content-['']"
+                  >
+                    {inv.customerName}
+                  </Link>
+                  <span className="shrink-0 font-medium tabular-nums text-gray-900 md:hidden">
+                    {amount}
+                  </span>
+                </div>
+                <p className="mt-0.5 truncate text-sm text-gray-500">
                   {inv.invoiceName}
-                </Link>
-                <p className="mt-1 text-sm text-gray-600">{inv.customerName}</p>
+                  <span className="md:hidden">
+                    {" · "}
+                    {inv.invoiceNumber} · {date}
+                  </span>
+                </p>
               </div>
-              <p className="shrink-0 text-sm font-semibold text-gray-900">
-                {formatCurrency(inv.total, currency)}
-              </p>
-            </div>
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
-              <span>{inv.invoiceNumber}</span>
-              <span aria-hidden>·</span>
-              <span>{formatDisplayDate(inv.invoiceDate)}</span>
-            </div>
-            <div className="mt-4 border-t border-gray-100 pt-3">
-              <RowActions id={inv.id} />
-            </div>
-          </article>
-        ))}
-      </div>
-    </>
+              <span className="hidden truncate text-sm text-gray-600 md:block">
+                {inv.invoiceNumber}
+              </span>
+              <span className="hidden text-sm text-gray-600 md:block">{date}</span>
+              <span className="hidden text-right font-medium tabular-nums text-gray-900 md:block">
+                {amount}
+              </span>
+              <InvoiceRowMenu
+                id={inv.id}
+                publicId={inv.publicId}
+                label={`${inv.customerName}, ${inv.invoiceNumber}`}
+                appUrl={appUrl}
+                duplicateAction={duplicateInvoiceAction}
+                deleteAction={deleteInvoiceAction}
+              />
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

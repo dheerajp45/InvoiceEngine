@@ -9,10 +9,15 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/create") ||
     pathname.startsWith("/invoice") ||
-    pathname.startsWith("/settings");
+    pathname.startsWith("/settings") ||
+    pathname.startsWith("/claim");
 
   if (isProtected && !sessionCookie) {
-    return NextResponse.redirect(new URL("/signin", request.url));
+    const signin = new URL("/signin", request.url);
+    if (pathname !== "/dashboard") {
+      signin.searchParams.set("next", `${pathname}${request.nextUrl.search}`);
+    }
+    return NextResponse.redirect(signin);
   }
 
   return NextResponse.next();
@@ -28,5 +33,6 @@ export const config = {
     "/invoice/:path*",
     "/settings",
     "/settings/:path*",
+    "/claim",
   ],
 };

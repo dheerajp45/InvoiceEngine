@@ -55,7 +55,8 @@ export default async function EditInvoicePage({
           businessName: business.businessName,
           address: business.address,
           taxInfo: business.taxInfo,
-          currency: business.currency ?? "INR",
+          currency: business.currency,
+          numberLocale: business.numberLocale,
           logoUrl: business.logoUrl,
         }}
       />

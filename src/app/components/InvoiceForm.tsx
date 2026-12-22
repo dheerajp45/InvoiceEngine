@@ -6,11 +6,14 @@ import type {
   CreateInvoiceInput,
   InvoiceActionResult,
 } from "@/app/actions/invoice";
-import InvoiceItemForm from "@/app/components/InvoiceItemForm";
+import InvoiceItemForm, { UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
+import { rememberUnits, uniqueUnits, useRecentUnits } from "../../../lib/recent-units";
 import InvoiceDocument, {
   type BusinessDisplayData,
 } from "@/app/components/InvoiceDocument";
-import type { Item } from "@/app/types/invoice";
+import { UNIT_SUGGESTIONS, type Item } from "@/app/types/invoice";
+import CurrencySelect from "@/app/components/CurrencySelect";
+import { normalizeCurrency } from "../../../lib/money";
 
 export type InvoiceFormValues = {
   invoiceName: string;
@@ -22,6 +25,8 @@ export type InvoiceFormValues = {
   tax: number;
   discount: number;
   note: string;
+  /** Invoice currency; defaults to the business currency when omitted. */
+  currency?: string | null;
   items: Item[];
 };
 
@@ -36,7 +41,7 @@ type InvoiceFormProps = {
   numberHint?: string;
 };
 
-export const EMPTY_ITEM: Item = { name: "", quantity: 1, unit: "pcs", price: 0 };
+export const EMPTY_ITEM: Item = { name: "", quantity: 1, unit: "", price: 0 };
 
 /** Parse a percentage text field; empty or invalid counts as 0. */
 function parsePercent(value: string): number {
@@ -68,8 +73,23 @@ export default function InvoiceForm({
   const [tax, setTax] = useState(String(initialValues.tax || ""));
   const [discount, setDiscount] = useState(String(initialValues.discount || ""));
   const [note, setNote] = useState(initialValues.note);
+  const [currency, setCurrency] = useState(() =>
+    normalizeCurrency(initialValues.currency || business.currency)
+  );
   const [items, setItems] = useState<Item[]>(
     initialValues.items.length > 0 ? initialValues.items : [{ ...EMPTY_ITEM }]
+  );
+
+  // Units this person used before come first in the suggestions (browser only).
+  const recentUnits = useRecentUnits();
+  const unitSuggestions = useMemo(
+    () =>
+      uniqueUnits([
+        ...recentUnits,
+        ...items.map((item) => item.unit ?? ""),
+        ...UNIT_SUGGESTIONS,
+      ]),
+    [recentUnits, items]
   );
 
   // Lock page scroll and allow Escape while the full-screen mobile preview is open.
@@ -121,10 +141,11 @@ export default function InvoiceForm({
       tax: taxValue,
       discount: discountValue,
       note,
+      currency,
       items: items.map((item) => ({
         name: item.name || "Item",
         quantity: item.quantity || 0,
-        unit: item.unit || "pcs",
+        unit: item.unit ?? "",
         price: item.price || 0,
       })),
     }),
@@ -139,6 +160,7 @@ export default function InvoiceForm({
       taxValue,
       discountValue,
       note,
+      currency,
       items,
     ]
   );
@@ -159,6 +181,7 @@ export default function InvoiceForm({
         tax: taxValue,
         discount: discountValue,
         note,
+        currency,
         items: items.map((item) => ({
           name: item.name,
           unit: item.unit,
@@ -173,6 +196,8 @@ export default function InvoiceForm({
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
+
+      rememberUnits(items.map((item) => item.unit));
 
       // Target pages are dynamic, so push alone loads fresh data. (Calling
       // router.refresh() here would race the navigation and keep us on the form.)
@@ -229,7 +254,7 @@ export default function InvoiceForm({
               <p className="mt-1 text-xs text-gray-500">{numberHint}</p>
             ) : null}
           </div>
-          <div className="sm:col-span-2">
+          <div>
             <label className="field-label" htmlFor="invoiceDate">
               Invoice date
             </label>
@@ -240,6 +265,17 @@ export default function InvoiceForm({
               value={invoiceDate}
               onChange={(e) => setInvoiceDate(e.target.value)}
               required
+              disabled={saving}
+            />
+          </div>
+          <div>
+            <label className="field-label" htmlFor="invoiceCurrency">
+              Currency
+            </label>
+            <CurrencySelect
+              id="invoiceCurrency"
+              value={currency}
+              onChange={setCurrency}
               disabled={saving}
             />
           </div>
@@ -299,10 +335,16 @@ export default function InvoiceForm({
         <h2 className="section-title">Line items</h2>
 
         <p className="mb-3 text-sm text-gray-600">
-          Set quantity + unit, then price for{" "}
-          <span className="font-medium">one</span> unit (e.g. 2 dozen × ₹50 per
-          dozen).
+          Enter the quantity and the price for{" "}
+          <span className="font-medium">one</span> unit, e.g. 3 hrs × 40 per
+          hour. Type any unit, or leave it blank for a flat fee.
         </p>
+
+        <datalist id={UNIT_LIST_ID}>
+          {unitSuggestions.map((unit) => (
+            <option key={unit} value={unit} />
+          ))}
+        </datalist>
 
         <div className="space-y-3">
           {items.map((item, index) => (
@@ -311,7 +353,8 @@ export default function InvoiceForm({
               item={item}
               index={index}
               canRemove={items.length > 1}
-              currency={business.currency}
+              currency={currency}
+              numberLocale={business.numberLocale}
               disabled={saving}
               handleItemChange={handleItemChange}
               onRemove={removeItem}

@@ -6,11 +6,14 @@ Website: https://invoice-engine.app
 
 ## What Invoice Engine Does
 
-- **Create and manage invoices**: Add client details, invoice numbers, dates, line items with quantities and units, taxes, discounts, and notes. Edit, search, and duplicate saved invoices from a private dashboard.
+- **Try without signing up**: Make an invoice on the home page and download the PDF with no account. Saving, share links and email need a free account, and the draft carries over on sign-up.
+- **Create and manage invoices**: Add client details, invoice numbers, dates, line items with quantities and any unit (hours, kilos, pieces or your own, or none for a flat fee), taxes, discounts, and notes. Edit, search, and duplicate saved invoices from a private dashboard.
 - **PDF export**: Download clean, client-ready PDF invoices in one click.
 - **Secure public share links**: Share a unique read-only URL with clients so they can view the invoice and download the PDF without creating an account.
-- **Email delivery**: Send clients an email containing a direct link to view their invoice online.
-- **Business profile settings**: Save your business name, address, tax information, and preferred currency once to reuse across every invoice.
+- **Email delivery**: Email clients the invoice with the PDF attached and a direct link to view it online.
+- **Any currency**: 150+ currencies, chosen per invoice, with numbers written the way they are read where the currency is used (for example 1.234,50 € or ₹1,23,456.00). A number-format override is available in Settings.
+- **Business profile settings**: Save your business name, address, tax ID, and default currency once to reuse across every invoice.
+- **Account control**: Log in with email and password, Google, or both. Delete the account and all its invoices at any time, after downloading every invoice as PDFs in one zip.
 - **Pricing**: Free to use.
 
 ## Scope

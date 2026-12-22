@@ -12,7 +12,7 @@ export function MarketingPageShell({ children }: MarketingPageShellProps) {
   return (
     <MidnightMist>
       <LandingNav />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1">{children}</main>
       <LandingFooter />
     </MidnightMist>
   );
@@ -41,13 +41,13 @@ export function RelatedGuides({ guides }: { guides: readonly RelatedGuideLink[] 
           <Link
             key={guide.href}
             href={guide.href}
-            className="group rounded-2xl border border-gray-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-md transition hover:border-emerald-900/15 hover:shadow-md"
+            className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-brand/30 hover:shadow-md"
           >
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-base font-semibold tracking-tight text-gray-900 group-hover:text-[#0F766E]">
+              <h3 className="text-base font-semibold tracking-tight text-gray-900 group-hover:text-brand">
                 {guide.title}
               </h3>
-              <ArrowRightIcon className="size-4 shrink-0 text-[#0F766E] transition-transform group-hover:translate-x-0.5" />
+              <ArrowRightIcon className="size-4 shrink-0 text-brand transition-transform group-hover:translate-x-0.5" />
             </div>
             <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
               {guide.description}

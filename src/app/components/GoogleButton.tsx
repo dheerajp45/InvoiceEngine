@@ -26,7 +26,7 @@ export default function GoogleButton({
       type="button"
       onClick={handleGoogleSignIn}
       disabled={loading}
-      className="inline-flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20 disabled:opacity-60"
+      className="inline-flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-800 transition hover:bg-gray-50 disabled:opacity-60"
     >
       <GoogleIcon className="size-5 shrink-0" />
       {loading ? "Redirecting..." : "Continue with Google"}

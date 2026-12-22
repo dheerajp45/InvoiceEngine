@@ -13,75 +13,65 @@ const GUIDE_LINKS = [
   { href: "/invoice-vs-receipt", label: "Invoice vs Receipt" },
 ] as const;
 
+const PRODUCT_LINKS = [
+  { href: "/#faq", label: "FAQ" },
+  { href: "/signin", label: "Log in" },
+  { href: "/signup", label: "Create an invoice" },
+] as const;
+
+const linkClass =
+  "inline-flex min-h-8 items-center text-gray-600 transition-colors hover:text-brand";
+
+const groupLabelClass =
+  "text-xs font-semibold uppercase tracking-wider text-gray-900";
+
 export function LandingFooter() {
   return (
-    <footer className="mt-auto border-t border-gray-200/80 bg-white/70 backdrop-blur-sm">
+    <footer className="mt-auto border-t border-gray-200 bg-white">
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <BrandLogoLink />
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-gray-600">
-              A free online invoice generator for freelancers and small
-              businesses. Create invoices, export PDFs, and share secure client
-              links.
+              {siteConfig.tagline} A free online invoice generator for
+              freelancers and businesses anywhere.
             </p>
           </div>
 
-          <div className="md:col-span-4">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-900">
-              Resources
-            </h2>
-            <ul className="mt-3 space-y-2.5 text-sm">
+          <nav aria-labelledby="footer-guides" className="md:col-span-4">
+            <p id="footer-guides" className={groupLabelClass}>
+              Guides
+            </p>
+            <ul className="mt-3 space-y-1 text-sm">
               {GUIDE_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-gray-600 transition-colors hover:text-[#0F766E]"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-gray-900">
+          <nav aria-labelledby="footer-product" className="md:col-span-3">
+            <p id="footer-product" className={groupLabelClass}>
               Product
-            </h2>
-            <ul className="mt-3 space-y-2.5 text-sm">
-              <li>
-                <Link
-                  href="/#faq"
-                  className="text-gray-600 transition-colors hover:text-[#0F766E]"
-                >
-                  FAQ
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/signin"
-                  className="text-gray-600 transition-colors hover:text-[#0F766E]"
-                >
-                  Log in
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/signup"
-                  className="text-gray-600 transition-colors hover:text-[#0F766E]"
-                >
-                  Get Started
-                </Link>
-              </li>
+            </p>
+            <ul className="mt-3 space-y-1 text-sm">
+              {PRODUCT_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClass}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gray-200/80 pt-6 text-sm text-gray-500 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gray-200 pt-6 text-sm text-gray-500 sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. Free online
-            invoice generator for freelancers and businesses.
+            &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
           <p>Built by Dheeraj</p>
         </div>

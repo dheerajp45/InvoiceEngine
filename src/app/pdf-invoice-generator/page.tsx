@@ -73,7 +73,7 @@ export default function PdfInvoiceGeneratorPage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           PDF Export
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -104,7 +104,7 @@ export default function PdfInvoiceGeneratorPage() {
           </Link>
         </div>
 
-        <section className="mt-12 rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+        <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
             Why send invoices as PDF
           </h2>
@@ -119,7 +119,7 @@ export default function PdfInvoiceGeneratorPage() {
                 key={benefit}
                 className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-[#0F766E] ring-1 ring-emerald-100/80">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand ring-1 ring-brand-line">
                   <CheckIcon className="size-3.5" />
                 </span>
                 <span>{benefit}</span>
@@ -151,9 +151,9 @@ export default function PdfInvoiceGeneratorPage() {
               <strong className="font-semibold text-gray-900">
                 3. Download or share the link.
               </strong>{" "}
-              Export the PDF directly to your device, or email a read-only link
-              where your client can view the invoice and download the PDF
-              themselves.
+              Export the PDF directly to your device, or email it with the PDF
+              attached and a read-only link where your client can view the
+              invoice online.
             </li>
           </ol>
         </section>
@@ -168,7 +168,7 @@ export default function PdfInvoiceGeneratorPage() {
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
         heading="Export your next invoice as a clean PDF"
-        description="Create professional PDF invoices in minutes—free to start."
+        description="Create a professional PDF invoice in about a minute, free."
       />
       <script
         type="application/ld+json"

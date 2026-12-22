@@ -17,7 +17,7 @@ export default function NotFound() {
           Go home
         </Link>
         <Link href="/signin" className="btn-secondary">
-          Sign in
+          Log in
         </Link>
       </div>
     </div>

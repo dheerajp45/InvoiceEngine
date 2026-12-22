@@ -36,7 +36,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "How do clients receive my invoice?",
     answer:
-      "You can download a PDF to attach manually, copy a unique read-only share link, or email the invoice link directly to your client from Invoice Engine.",
+      "You can download a PDF to attach manually, copy a unique read-only share link, or email the invoice from Invoice Engine with the PDF attached and a link to view it online.",
   },
   {
     question: "Does Invoice Engine work for international clients?",
@@ -73,7 +73,7 @@ export default function FreeInvoiceGeneratorPage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           Online Invoice Maker
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -104,7 +104,7 @@ export default function FreeInvoiceGeneratorPage() {
           </Link>
         </div>
 
-        <section className="mt-12 rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+        <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
             What you can do with Invoice Engine
           </h2>
@@ -118,7 +118,7 @@ export default function FreeInvoiceGeneratorPage() {
                 key={item}
                 className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-[#0F766E] ring-1 ring-emerald-100/80">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand ring-1 ring-brand-line">
                   <CheckIcon className="size-3.5" />
                 </span>
                 <span>{item}</span>
@@ -129,7 +129,7 @@ export default function FreeInvoiceGeneratorPage() {
 
         <section className="mt-12 space-y-4">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
-            How to make an invoice online in minutes
+            How to make an invoice online in about a minute
           </h2>
           <ol className="space-y-4 text-base leading-relaxed text-gray-600">
             <li>
@@ -157,7 +157,8 @@ export default function FreeInvoiceGeneratorPage() {
                 4. Export PDF or send a share link.
               </strong>{" "}
               Download the PDF immediately, copy a secure read-only link, or
-              email the link to your client right from the invoice page.
+              email it from the invoice page with the PDF attached and a link
+              to view it online.
             </li>
           </ol>
         </section>

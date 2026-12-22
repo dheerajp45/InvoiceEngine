@@ -65,7 +65,7 @@ const FREELANCER_WORKFLOW = [
   "Bill decimal hours, days, or fixed project milestones with custom units",
   "Duplicate last month’s retainer invoice in one click for fast repeat billing",
   "Add payment instructions, bank details, or project notes at the bottom",
-  "Download a crisp PDF or email a read-only link straight from the app",
+  "Download a crisp PDF, or email it with the PDF attached and a link to view online",
   "Keep all client invoices searchable in one private workspace",
 ] as const;
 
@@ -73,7 +73,7 @@ export default function InvoiceGeneratorForFreelancersPage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           For Freelancers & Consultants
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -105,7 +105,7 @@ export default function InvoiceGeneratorForFreelancersPage() {
           </Link>
         </div>
 
-        <section className="mt-12 rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+        <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
             Designed around how freelancers actually bill
           </h2>
@@ -119,7 +119,7 @@ export default function InvoiceGeneratorForFreelancersPage() {
                 key={item}
                 className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-[#0F766E] ring-1 ring-emerald-100/80">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand ring-1 ring-brand-line">
                   <CheckIcon className="size-3.5" />
                 </span>
                 <span>{item}</span>
@@ -166,7 +166,7 @@ export default function InvoiceGeneratorForFreelancersPage() {
       />
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
-        heading="Send your next freelance invoice in minutes"
+        heading="Send your next freelance invoice in about a minute"
         description="Free online invoice generator with PDF export and shareable client links."
       />
       <script

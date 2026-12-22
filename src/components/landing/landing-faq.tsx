@@ -5,12 +5,17 @@ export const HOME_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "What is Invoice Engine?",
     answer:
-      "Invoice Engine is a free online invoice generator for freelancers, consultants, and small businesses. It lets you create clean invoices, export PDF documents, manage your invoice workspace, and share secure read-only links with clients.",
+      "Invoice Engine is a free online invoice generator for freelancers, shops, and small businesses anywhere in the world. You add items by quantity, unit, and price per unit, and it works out tax, discount, and the total. Then you download a PDF, share a read-only link, or email the invoice to your client.",
+  },
+  {
+    question: "Do I need an account?",
+    answer:
+      "No. You can make an invoice and download the PDF right on this page without signing up. A free account (email, or Google if you prefer) lets you save invoices, share a link and email clients, and the invoice you started comes with you. Your clients never need an account: they open your share link and download the PDF.",
   },
   {
     question: "Is Invoice Engine free?",
     answer:
-      "Yes, Invoice Engine is free to use. You can create, edit, duplicate, download PDF invoices, and share invoice links with clients without paying for a subscription.",
+      "Yes. Creating, editing, and duplicating invoices, PDF download, share links, and email are all free, with no upgrade prompts and no subscription.",
   },
   {
     question: "Can I download invoices as PDF?",
@@ -21,22 +26,17 @@ export const HOME_FAQ_ITEMS: readonly FaqItem[] = [
     question:
       "Can I share an invoice with a client without giving them account access?",
     answer:
-      "Yes, each invoice has a dedicated read-only share link that anyone with the URL can view. Your client does not need an Invoice Engine account to open the invoice or download the PDF, and you can also email the link straight from the app.",
-  },
-  {
-    question: "Do I need an account?",
-    answer:
-      "Yes, creating a free account with email or Google gives you a private workspace where all your invoices and business details are saved. Once your business profile is set up, every new invoice reuses your business name, address, currency, and tax details automatically.",
+      "Yes, each invoice has a dedicated read-only share link that anyone with the URL can view. Your client does not need an Invoice Engine account to open the invoice or download the PDF. You can also email the invoice from the app, with the PDF attached and a link to view it online.",
   },
   {
     question: "Is my invoice data private?",
     answer:
-      "Yes, your workspace and invoices are tied to your authenticated account so only you can create, edit, or delete them. Clients can only view a specific invoice if you choose to share its unique read-only link.",
+      "Yes, your workspace and invoices are tied to your account, so only you can create, edit, or delete them. Clients can only view a specific invoice if you choose to share its unique read-only link.",
   },
   {
     question: "What details can I put on an invoice?",
     answer:
-      "You can include your business name, address, tax ID, and preferred currency alongside customer contact details, invoice number, invoice date, line items with quantities and units, taxes, discounts, and custom notes.",
+      "You can include your business name, address, tax ID, and currency, plus customer contact details, invoice number, invoice date, line items with quantities, units, and prices per unit, tax, discount, and a note.",
   },
 ];
 
@@ -71,16 +71,16 @@ export function LandingFaq({
         </p>
       </div>
 
-      <div className="mt-10 divide-y divide-gray-200/80 rounded-2xl border border-gray-200/80 bg-white/85 shadow-sm backdrop-blur-md">
+      <div className="mt-10 divide-y divide-gray-200 rounded-2xl border border-gray-200 bg-white shadow-sm">
         {items.map((item) => (
-          <details key={item.question} className="group px-5 py-4 sm:px-6 sm:py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-semibold tracking-tight text-gray-900 [&::-webkit-details-marker]:hidden">
+          <details key={item.question} className="group">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left text-base font-semibold tracking-tight text-gray-900 sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
               <span>{item.question}</span>
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#0F766E] ring-1 ring-emerald-100/80 transition group-open:bg-emerald-100/80">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand ring-1 ring-brand-line transition group-open:bg-brand-line">
                 <ChevronDownIcon className="size-4 transition-transform duration-200 group-open:rotate-180" />
               </span>
             </summary>
-            <p className="mt-3 pr-10 text-sm leading-relaxed text-gray-600 sm:text-base">
+            <p className="-mt-1 px-5 pb-5 pr-14 text-sm leading-relaxed text-gray-600 sm:px-6 sm:pb-6 sm:pr-16 sm:text-base">
               {item.answer}
             </p>
           </details>

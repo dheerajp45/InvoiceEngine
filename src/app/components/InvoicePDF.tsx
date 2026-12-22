@@ -10,6 +10,7 @@ import {
 import {
   formatDisplayDate,
   formatPdfCurrency,
+  resolveInvoiceCurrency,
   hasBusinessDetails,
   type BusinessDisplayData,
   type InvoiceDisplayData,
@@ -158,7 +159,8 @@ export function InvoicePDF({
 }) {
   const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
     calculateInvoiceTotals(invoice);
-  const currency = business?.currency ?? "INR";
+  const currency = resolveInvoiceCurrency(invoice, business);
+  const numberLocale = business?.numberLocale;
   const showBusiness = hasBusinessDetails(business);
 
   return (
@@ -222,12 +224,12 @@ export function InvoicePDF({
             <View key={index} style={styles.tableRow}>
               <Text style={styles.colItem}>{item.name || "—"}</Text>
               <Text style={styles.colQty}>{formatQuantity(item.quantity)}</Text>
-              <Text style={styles.colUnit}>{item.unit || "pcs"}</Text>
+              <Text style={styles.colUnit}>{item.unit ?? ""}</Text>
               <Text style={styles.colPrice}>
-                {formatPdfCurrency(item.price, currency)}
+                {formatPdfCurrency(item.price, currency, numberLocale)}
               </Text>
               <Text style={styles.colTotal}>
-                {formatPdfCurrency(calculateLineTotal(item), currency)}
+                {formatPdfCurrency(calculateLineTotal(item), currency, numberLocale)}
               </Text>
             </View>
           ))}
@@ -236,19 +238,19 @@ export function InvoicePDF({
         <View style={styles.totals}>
           <View style={styles.totalRow}>
             <Text>Subtotal</Text>
-            <Text>{formatPdfCurrency(subtotal, currency)}</Text>
+            <Text>{formatPdfCurrency(subtotal, currency, numberLocale)}</Text>
           </View>
           <View style={styles.totalRow}>
             <Text>Tax ({invoice.tax}%)</Text>
-            <Text>{formatPdfCurrency(taxAmt, currency)}</Text>
+            <Text>{formatPdfCurrency(taxAmt, currency, numberLocale)}</Text>
           </View>
           <View style={styles.totalRow}>
             <Text>Discount ({invoice.discount}%)</Text>
-            <Text>-{formatPdfCurrency(discountAmt, currency)}</Text>
+            <Text>-{formatPdfCurrency(discountAmt, currency, numberLocale)}</Text>
           </View>
           <View style={styles.grandTotal}>
             <Text>Total</Text>
-            <Text>{formatPdfCurrency(total, currency)}</Text>
+            <Text>{formatPdfCurrency(total, currency, numberLocale)}</Text>
           </View>
         </View>
 

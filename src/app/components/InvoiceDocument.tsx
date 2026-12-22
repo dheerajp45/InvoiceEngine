@@ -2,8 +2,13 @@ import {
   calculateInvoiceTotals,
   calculateLineTotal,
   formatQuantity,
-  roundMoney,
+  formatQuantityWithUnit,
 } from "../../../lib/invoice";
+import {
+  formatMoney,
+  formatMoneyForPdf,
+  normalizeCurrency,
+} from "../../../lib/money";
 
 export type InvoiceDisplayItem = {
   name: string;
@@ -22,6 +27,8 @@ export type InvoiceDisplayData = {
   tax: number;
   discount: number;
   note?: string | null;
+  /** ISO 4217 code; null on older invoices means the business currency. */
+  currency?: string | null;
   items: InvoiceDisplayItem[];
 };
 
@@ -30,43 +37,38 @@ export type BusinessDisplayData = {
   address?: string | null;
   taxInfo?: string | null;
   currency: string;
+  /** Number format override such as "de-DE"; null means automatic. */
+  numberLocale?: string | null;
   logoUrl?: string | null;
 };
 
 /**
- * A fixed locale keeps server and browser output identical (no hydration
- * mismatch) and matches the PDF. INR uses Indian digit grouping.
+ * Money on screen: the format follows the currency (or the business override),
+ * never the viewer's browser, so server and browser output match the PDF.
  */
-function localeForCurrency(currency?: string | null) {
-  return currency?.toUpperCase() === "INR" ? "en-IN" : "en-US";
+export function formatCurrency(
+  amount: number,
+  currency?: string | null,
+  numberLocale?: string | null
+) {
+  return formatMoney(amount, currency, numberLocale);
 }
 
-function formatAmount(amount: number, locale = "en-US") {
-  return roundMoney(amount).toLocaleString(locale, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+/** PDF money: same as the screen, with a code instead of symbols the PDF font lacks. */
+export function formatPdfCurrency(
+  amount: number,
+  currency?: string | null,
+  numberLocale?: string | null
+) {
+  return formatMoneyForPdf(amount, currency, numberLocale);
 }
 
-export function formatCurrency(amount: number, currency?: string | null) {
-  const code = currency?.toUpperCase() || "INR";
-  const locale = localeForCurrency(code);
-
-  try {
-    return roundMoney(amount).toLocaleString(locale, {
-      style: "currency",
-      currency: code,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
-  } catch {
-    return `${code} ${formatAmount(amount, locale)}`;
-  }
-}
-
-/** PDF currency — uses real symbols when Noto Sans is registered in InvoicePDF */
-export function formatPdfCurrency(amount: number, currency?: string | null) {
-  return formatCurrency(amount, currency);
+/** The invoice's own currency, else the business currency, else the default. */
+export function resolveInvoiceCurrency(
+  invoice?: { currency?: string | null } | null,
+  business?: { currency?: string | null } | null
+) {
+  return normalizeCurrency(invoice?.currency || business?.currency);
 }
 
 export function hasBusinessDetails(business?: BusinessDisplayData | null) {
@@ -99,7 +101,8 @@ export default function InvoiceDocument({
 }: InvoiceDocumentProps) {
   const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
     calculateInvoiceTotals(invoice);
-  const currency = business?.currency ?? "INR";
+  const currency = resolveInvoiceCurrency(invoice, business);
+  const numberLocale = business?.numberLocale;
   const showBusiness = hasBusinessDetails(business);
 
   return (
@@ -175,12 +178,12 @@ export default function InvoiceDocument({
                 {item.name || "—"}
               </p>
               <p className="shrink-0 font-medium text-gray-900">
-                {formatCurrency(calculateLineTotal(item), currency)}
+                {formatCurrency(calculateLineTotal(item), currency, numberLocale)}
               </p>
             </div>
             <p className="mt-1 text-xs text-gray-500">
-              {formatQuantity(item.quantity)} {item.unit || "pcs"} ×{" "}
-              {formatCurrency(item.price, currency)}
+              {formatQuantityWithUnit(item.quantity, item.unit)} ×{" "}
+              {formatCurrency(item.price, currency, numberLocale)}
             </p>
           </li>
         ))}
@@ -207,13 +210,13 @@ export default function InvoiceDocument({
                   {formatQuantity(item.quantity)}
                 </td>
                 <td className="whitespace-nowrap py-4 pr-4 text-right text-gray-600">
-                  {item.unit || "pcs"}
+                  {item.unit ?? ""}
                 </td>
                 <td className="whitespace-nowrap py-4 pr-4 text-right text-gray-600">
-                  {formatCurrency(item.price, currency)}
+                  {formatCurrency(item.price, currency, numberLocale)}
                 </td>
                 <td className="whitespace-nowrap py-4 text-right font-medium text-gray-900">
-                  {formatCurrency(calculateLineTotal(item), currency)}
+                  {formatCurrency(calculateLineTotal(item), currency, numberLocale)}
                 </td>
               </tr>
             ))}
@@ -225,19 +228,19 @@ export default function InvoiceDocument({
         <div className="w-full max-w-xs space-y-2 text-sm">
           <div className="flex justify-between text-gray-600">
             <span>Subtotal</span>
-            <span>{formatCurrency(subtotal, currency)}</span>
+            <span>{formatCurrency(subtotal, currency, numberLocale)}</span>
           </div>
           <div className="flex justify-between text-gray-600">
             <span>Tax ({invoice.tax}%)</span>
-            <span>{formatCurrency(taxAmt, currency)}</span>
+            <span>{formatCurrency(taxAmt, currency, numberLocale)}</span>
           </div>
           <div className="flex justify-between text-gray-600">
             <span>Discount ({invoice.discount}%)</span>
-            <span>-{formatCurrency(discountAmt, currency)}</span>
+            <span>-{formatCurrency(discountAmt, currency, numberLocale)}</span>
           </div>
           <div className="flex justify-between border-t border-gray-200 pt-3 text-base font-bold text-gray-900">
             <span>Total</span>
-            <span>{formatCurrency(total, currency)}</span>
+            <span>{formatCurrency(total, currency, numberLocale)}</span>
           </div>
         </div>
       </div>

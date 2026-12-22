@@ -35,6 +35,7 @@ export async function GET(
       tax: invoice.tax,
       discount: invoice.discount,
       note: invoice.note,
+      currency: invoice.currency,
       items: invoice.items.map((item) => ({
         name: item.name,
         quantity: item.quantity,

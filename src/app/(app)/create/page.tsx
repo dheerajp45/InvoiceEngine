@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../lib/business";
-import { getNextInvoiceNumber } from "@/app/actions/invoice";
+import { getNextInvoiceNumber } from "../../../../lib/invoice-number";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import CreateInvoiceForm from "./CreateInvoiceForm";
 
@@ -43,7 +43,8 @@ export default async function CreateInvoicePage() {
           businessName: business.businessName,
           address: business.address,
           taxInfo: business.taxInfo,
-          currency: business.currency ?? "INR",
+          currency: business.currency,
+          numberLocale: business.numberLocale,
           logoUrl: business.logoUrl,
         }}
       />

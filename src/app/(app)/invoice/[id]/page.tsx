@@ -9,13 +9,15 @@ import InvoiceActionsMenu from "@/app/components/InvoiceActionsMenu";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import SendInvoiceEmailForm from "@/app/components/SendInvoiceEmailForm";
 import { sendInvoiceEmail } from "@/app/actions/email";
+import ShareLinkNotice from "@/app/components/ShareLinkNotice";
+import ConfirmEmailNotice from "@/app/components/ConfirmEmailNotice";
 
 export default async function InvoiceDetailPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ email?: string }>;
+  searchParams: Promise<{ email?: string; claimed?: string }>;
 }) {
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -26,7 +28,8 @@ export default async function InvoiceDetailPage({
   }
 
   const { id } = await params;
-  const { email: emailStatus } = await searchParams;
+  const { email: emailStatus, claimed } = await searchParams;
+  const emailConfirmed = Boolean(session.user.emailVerified);
 
   const invoice = await prisma.invoice.findFirst({
     where: { userId: session.user.id, id },
@@ -83,6 +86,26 @@ export default async function InvoiceDetailPage({
         </div>
       )}
 
+      {claimed === "save" && (
+        <div
+          role="status"
+          className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+        >
+          Saved to your account. You&apos;ll find it on your dashboard any time.
+        </div>
+      )}
+      {claimed === "share" && (
+        <ShareLinkNotice publicId={invoice.publicId} appUrl={appUrl} />
+      )}
+      {claimed === "email" && (
+        <div
+          role="status"
+          className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+        >
+          Saved to your account. Check the email below and press send.
+        </div>
+      )}
+
       <BusinessProfileBanner business={business} />
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -114,6 +137,7 @@ export default async function InvoiceDetailPage({
           tax: invoice.tax,
           discount: invoice.discount,
           note: invoice.note,
+          currency: invoice.currency,
           items: invoice.items.map((item) => ({
             name: item.name,
             quantity: item.quantity,
@@ -124,16 +148,24 @@ export default async function InvoiceDetailPage({
         business={business}
       />
 
-      <div className="card mt-6">
+      <div id="send" className="card mt-6 scroll-mt-6">
         <h2 className="section-title">Send to client</h2>
         <p className="mb-4 text-sm text-gray-600">
           Sends an email with the invoice PDF attached, plus an online view
           link.
         </p>
-        <SendInvoiceEmailForm
-          action={sendInvoiceEmailAction}
-          defaultEmail={invoice.customerEmail ?? ""}
-        />
+        {emailConfirmed ? (
+          <SendInvoiceEmailForm
+            action={sendInvoiceEmailAction}
+            defaultEmail={invoice.customerEmail ?? ""}
+            autoFocus={claimed === "email"}
+          />
+        ) : (
+          <ConfirmEmailNotice
+            email={session.user.email}
+            returnTo={`/invoice/${id}?claimed=email#send`}
+          />
+        )}
       </div>
     </div>
   );

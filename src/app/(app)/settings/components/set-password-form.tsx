@@ -10,9 +10,6 @@ export default function SetPasswordForm(){
     const [message,setMessage] = useState<string|null>(null)
     const [error,setError] = useState<string|null>(null)
 
-    function redirectToDashboard(){
-        router.push("/dashboard")
-    }
 
     async function onSubmit(e:FormEvent<HTMLFormElement>) {
             e.preventDefault();
@@ -45,9 +42,9 @@ try {
     return;
 }
       
-      setMessage("Password changed successfully.");
+      setMessage("Password set. You can now log in with your email too.");
     setLoading(false);
-    setTimeout(redirectToDashboard,2000)
+    router.refresh()
     }
     return(
         <>

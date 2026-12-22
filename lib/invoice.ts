@@ -57,3 +57,9 @@ export function todayInputDate(now = new Date()): string {
 export function getStartOfMonth(date = new Date()) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
 }
+
+/** "2.5 kg", or just "2.5" when the line has no unit (a flat fee or count). */
+export function formatQuantityWithUnit(quantity: number, unit?: string | null) {
+  const trimmed = unit?.trim();
+  return trimmed ? `${formatQuantity(quantity)} ${trimmed}` : formatQuantity(quantity);
+}

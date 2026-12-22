@@ -18,7 +18,10 @@ Every invoice belongs to an authenticated user. This is a document-creation tool
 - **Dashboard** — Stats row (total invoices, created this month, latest invoice), searchable, paginated invoice list, desktop table + mobile cards, duplicate action
 - **PDF generation** — Download professional invoice PDFs via `@react-pdf/renderer`
 - **Public links** — Share read-only invoices at `/share/[publicId]` (clients can view and download PDF)
-- **Business settings** — Business name, address, GST/tax info, and currency (default INR) on every invoice
+- **Try without signup** — A landing-page invoice maker: download the PDF with no account; Save / Share / Email go through sign-up and the browser draft is saved into the new account (`/claim`)
+- **Currencies** — 150+ ISO currencies, per-invoice currency, number format by the currency's home locale with a Settings override (`lib/money.ts`)
+- **Business settings** — Business name, address, tax ID, default currency (guessed from the visitor's country), and number format on every invoice
+- **Account settings** — Set/change password, connect or disconnect Google, email confirmation (needed only to email clients), delete account with a zip of all invoice PDFs first
 - **Email delivery** — Email clients the invoice with the PDF attached, plus a link to view it online
 - **Account settings** — Business profile, set/change password (credential and Google-linked accounts)
 

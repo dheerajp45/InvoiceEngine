@@ -105,7 +105,7 @@ export default function HowToCreateAnInvoicePage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           Invoicing Guide
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -145,7 +145,7 @@ export default function HowToCreateAnInvoicePage() {
             {INVOICE_STEPS.map((step) => (
               <li
                 key={step.title}
-                className="rounded-2xl border border-gray-200/80 bg-white/85 p-5 shadow-sm backdrop-blur-md"
+                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
               >
                 <h3 className="text-base font-semibold tracking-tight text-gray-900">
                   {step.title}
@@ -158,7 +158,7 @@ export default function HowToCreateAnInvoicePage() {
           </ol>
         </section>
 
-        <section className="mt-12 rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md sm:p-8">
+        <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
             Quick pre-send invoice checklist
           </h2>
@@ -168,7 +168,7 @@ export default function HowToCreateAnInvoicePage() {
                 key={item}
                 className="flex items-start gap-3 text-sm leading-relaxed text-gray-700"
               >
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-emerald-50 text-[#0F766E] ring-1 ring-emerald-100/80">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand ring-1 ring-brand-line">
                   <CheckIcon className="size-3.5" />
                 </span>
                 <span>{item}</span>
@@ -187,7 +187,7 @@ export default function HowToCreateAnInvoicePage() {
       <RelatedGuides guides={RELATED_GUIDES} />
       <LandingCta
         heading="Skip the manual formatting"
-        description="Build, save, and export clean invoices in minutes with Invoice Engine."
+        description="Build, save, and export a clean invoice in about a minute with Invoice Engine."
       />
       <script
         type="application/ld+json"

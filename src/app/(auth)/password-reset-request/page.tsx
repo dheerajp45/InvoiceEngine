@@ -54,7 +54,7 @@ export default function PasswordResetRequestPage() {
         <>
           Remember your password?{" "}
           <Link href="/signin" className="font-medium text-gray-900 underline">
-            Sign in
+            Log in
           </Link>
         </>
       }

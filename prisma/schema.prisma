@@ -21,6 +21,8 @@ model Invoice {
   tax           Float         @default(0)
   discount      Float         @default(0)
   note          String?
+  /// ISO 4217 code for this invoice; null on older invoices means the business currency.
+  currency      String?
   userId        String
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   items         InvoiceItem[]
@@ -60,7 +62,9 @@ model BusinessSettings {
   businessName String?
   address      String?
   taxInfo      String?
-  currency     String   @default("INR")
+  currency     String   @default("USD")
+  /// Number format override such as "de-DE"; null means automatic per currency.
+  numberLocale String?
   logoUrl      String?
   userId       String   @unique
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)

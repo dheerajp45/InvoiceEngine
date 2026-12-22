@@ -5,12 +5,13 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../../lib/auth";
 import { prisma } from "../../../../lib/prisma";
 import { ensureBusinessSettings } from "../../../../lib/business";
-import {
-  calculateInvoiceTotal,
-  getStartOfMonth,
-} from "../../../../lib/invoice";
+import { calculateInvoiceTotal } from "../../../../lib/invoice";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
-import { DashboardStats } from "./components/dashboard-stats";
+import {
+  formatCurrency,
+  resolveInvoiceCurrency,
+} from "@/app/components/InvoiceDocument";
+import { InvoiceSearch } from "./components/invoice-search";
 import { DashboardEmptyState } from "./components/dashboard-empty-state";
 import {
   DashboardInvoiceList,
@@ -18,10 +19,20 @@ import {
 } from "./components/dashboard-invoice-list";
 
 export const metadata: Metadata = {
-  title: "Dashboard",
+  title: "Invoices",
 };
 
 const PAGE_SIZE = 10;
+
+/** Invoice dates are stored as UTC midnight, so the month starts at UTC midnight too. */
+function startOfThisMonthUtc() {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+}
+
+function plural(count: number, word: string) {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
 
 export default async function DashboardPage({
   searchParams,
@@ -40,8 +51,6 @@ export default async function DashboardPage({
 
   const userId = session.user.id;
   const business = await ensureBusinessSettings(userId);
-  const currency = business.currency ?? "INR";
-  const firstName = session.user.name?.split(" ")[0] ?? "there";
 
   const where = {
     userId,
@@ -61,7 +70,7 @@ export default async function DashboardPage({
       : {}),
   };
 
-  const [invoices, filteredCount, totalCount, thisMonthCount, latestInvoice] =
+  const [invoices, filteredCount, totalCount, monthInvoices] =
     await Promise.all([
       prisma.invoice.findMany({
         where,
@@ -72,29 +81,40 @@ export default async function DashboardPage({
       }),
       prisma.invoice.count({ where }),
       prisma.invoice.count({ where: { userId } }),
-      prisma.invoice.count({
-        where: {
-          userId,
-          createdAt: { gte: getStartOfMonth() },
+      prisma.invoice.findMany({
+        where: { userId, invoiceDate: { gte: startOfThisMonthUtc() } },
+        select: {
+          tax: true,
+          discount: true,
+          currency: true,
+          items: { select: { quantity: true, price: true } },
         },
       }),
-      prisma.invoice.findFirst({
-        where: { userId },
-        orderBy: { updatedAt: "desc" },
-        select: { invoiceName: true },
-      }),
     ]);
+
+  // Billed this month, one total per currency (never added across currencies).
+  const billed = new Map<string, number>();
+  for (const inv of monthInvoices) {
+    const code = resolveInvoiceCurrency(inv, business);
+    billed.set(code, (billed.get(code) ?? 0) + calculateInvoiceTotal(inv));
+  }
+  const billedText = [...billed.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .map(([code, sum]) => formatCurrency(sum, code, business.numberLocale))
+    .join(" · ");
 
   const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
 
   const rows: DashboardInvoiceRow[] = invoices.map((inv) => ({
     id: inv.id,
+    publicId: inv.publicId,
     invoiceName: inv.invoiceName,
     invoiceNumber: inv.invoiceNumber,
     customerName: inv.customerName,
     invoiceDate: inv.invoiceDate,
     total: calculateInvoiceTotal(inv),
+    currency: resolveInvoiceCurrency(inv, business),
   }));
 
   function pageHref(targetPage: number) {
@@ -109,63 +129,39 @@ export default async function DashboardPage({
     <div className="page-shell">
       <BusinessProfileBanner business={business} />
 
-      <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <p className="text-sm text-gray-600">
-            Welcome back,{" "}
-            <span className="font-medium text-gray-900">{firstName}</span>
-          </p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-gray-900">
-            Dashboard
+      <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">
+            Invoices
           </h1>
-          <p className="mt-2 text-sm text-gray-600">
-            Your workspace for creating, managing, and sharing invoices.
-          </p>
-        </div>
-        <Link
-          href="/create"
-          className="inline-flex shrink-0 items-center justify-center rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800"
-        >
-          + New invoice
-        </Link>
-      </div>
-
-      <div className="mb-6">
-        <DashboardStats
-          total={totalCount}
-          thisMonth={thisMonthCount}
-          latestLabel={latestInvoice?.invoiceName ?? null}
-        />
-      </div>
-
-      <form
-        method="GET"
-        className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center"
-      >
-        <input
-          type="text"
-          name="q"
-          defaultValue={searchQuery}
-          placeholder="Search by invoice, customer, or number..."
-          className="input min-w-0 flex-1"
-        />
-        <div className="flex gap-2">
-          <button type="submit" className="btn-secondary shrink-0">
-            Search
-          </button>
-          {searchQuery ? (
-            <Link href="/dashboard" className="btn-ghost shrink-0">
-              Clear
-            </Link>
+          {totalCount > 0 ? (
+            <p className="mt-1.5 text-sm text-gray-600">
+              {plural(totalCount, "invoice")}
+              {" · "}
+              {monthInvoices.length} dated this month
+              {billedText ? (
+                <>
+                  {" · "}
+                  <span className="text-gray-900">
+                    Billed this month:{" "}
+                    <span className="font-medium tabular-nums">{billedText}</span>
+                  </span>
+                </>
+              ) : null}
+            </p>
           ) : null}
         </div>
-      </form>
+        {totalCount > 0 ? <InvoiceSearch defaultValue={searchQuery} /> : null}
+      </div>
 
       {rows.length === 0 ? (
         <DashboardEmptyState searchQuery={searchQuery || undefined} />
       ) : (
         <>
-          <DashboardInvoiceList invoices={rows} currency={currency} />
+          <DashboardInvoiceList
+            invoices={rows}
+            numberLocale={business.numberLocale}
+          />
 
           {totalPages > 1 ? (
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">

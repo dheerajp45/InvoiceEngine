@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { auth } from "../../../lib/auth";
 import { ensureBusinessSettings } from "../../../lib/business";
+import { normalizeCurrency, normalizeNumberLocale } from "../../../lib/money";
 import { prisma } from "../../../lib/prisma";
 
 export type BusinessSettingsInput = {
@@ -10,6 +11,7 @@ export type BusinessSettingsInput = {
   address: string;
   taxInfo: string;
   currency: string;
+  numberLocale?: string | null;
 };
 
 export async function getBusinessSettings() {
@@ -36,7 +38,8 @@ export async function upsertBusinessSettings(data: BusinessSettingsInput) {
   const businessName = data.businessName.trim();
   const address = data.address.trim() || null;
   const taxInfo = data.taxInfo.trim() || null;
-  const currency = data.currency.trim() || "INR";
+  const currency = normalizeCurrency(data.currency);
+  const numberLocale = normalizeNumberLocale(data.numberLocale);
 
   if (!businessName) {
     throw new Error("Business name is required");
@@ -50,12 +53,14 @@ export async function upsertBusinessSettings(data: BusinessSettingsInput) {
       address,
       taxInfo,
       currency,
+      numberLocale,
     },
     update: {
       businessName,
       address,
       taxInfo,
       currency,
+      numberLocale,
     },
   });
 

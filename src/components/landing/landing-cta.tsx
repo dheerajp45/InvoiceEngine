@@ -9,41 +9,45 @@ type LandingCtaProps = {
 };
 
 export function LandingCta({
-  heading = "Start invoicing in minutes",
-  description = "Free online invoice generator with PDF export and secure share links.",
-  ctaLabel = "Get Started",
+  heading = "Your next invoice, in about a minute",
+  description = "Free to use. PDF download, share links and email are all included.",
+  ctaLabel = "Create your first invoice",
   ctaHref = "/signup",
 }: LandingCtaProps) {
   return (
     <section
+      id="final-cta"
       aria-labelledby="final-cta-heading"
       className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16"
     >
-      <div className="rounded-2xl border border-gray-200/80 bg-white/85 px-6 py-12 text-center shadow-sm backdrop-blur-md sm:px-12 sm:py-16">
+      <div className="rounded-3xl bg-brand-deep px-6 py-12 text-center sm:px-12 sm:py-16">
         <h2
           id="final-cta-heading"
-          className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
+          className="text-3xl font-bold tracking-tight text-white sm:text-4xl"
         >
           {heading}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
+        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-teal-50/85 sm:text-lg">
           {description}
         </p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <Link
             href={ctaHref}
-            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-brand-deep transition hover:bg-teal-50 focus-visible:outline-white"
           >
             {ctaLabel}
             <ArrowRightIcon />
           </Link>
           <Link
             href="/signin"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
+            className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-teal-50/90 underline-offset-4 transition hover:text-white hover:underline focus-visible:outline-white"
           >
             Log in
           </Link>
         </div>
+        <p className="mt-4 text-sm text-teal-50/70">
+          Your client never needs an account.
+        </p>
       </div>
     </section>
   );

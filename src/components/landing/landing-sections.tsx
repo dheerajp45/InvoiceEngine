@@ -1,101 +1,99 @@
 import Link from "next/link";
-import {
-  ArrowRightIcon,
-  BuildingIcon,
-  DocumentIcon,
-  DownloadIcon,
-  LinkIcon,
-  LockIcon,
-  MailIcon,
-} from "./landing-icons";
+import { ArrowRightIcon } from "./landing-icons";
 
 const STEPS = [
   {
-    number: "01",
-    title: "Create your workspace",
+    title: "Sign up free",
+    icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 0 1 14 0",
     description:
-      "Sign up free and save your business name, address, currency, and tax details once.",
+      "Use email or Google, then save your business name, address, tax details and currency once.",
   },
   {
-    number: "02",
-    title: "Customize the invoice",
+    title: "Add your items",
+    icon: "M4 6h11M4 12h8M4 18h6M17 14v6M14 17h6",
     description:
-      "Add your client, line items, quantities, units, taxes, discounts, and notes in a clean editor.",
+      "Enter a quantity, unit and price per unit. Tax, discount and the total update in the live preview as you type.",
   },
   {
-    number: "03",
-    title: "Download PDF or share a link",
+    title: "Send it",
+    icon: "M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z",
     description:
-      "Export a print-ready PDF, copy a secure read-only link, or email the link directly to your client.",
+      "Download the PDF, copy a share link, or email the invoice with the PDF attached and a link to view it online.",
   },
 ] as const;
 
 const FEATURES = [
   {
-    title: "Create & manage invoices",
+    title: "Per-unit pricing that matches how you sell",
     description:
-      "Draft, edit, search, and duplicate invoices from one organized dashboard.",
-    icon: DocumentIcon,
-    href: "/free-invoice-generator",
-    linkLabel: "Explore free generator",
+      "Bill 6 hours, 2.5 kg or 50 pieces at a price per unit. Type any unit you like, or leave it blank for a flat fee.",
   },
   {
-    title: "Professional PDF export",
+    title: "A PDF your client can print or file",
     description:
-      "Download crisp, client-ready PDF invoices with automatic subtotal, tax, and discount totals.",
-    icon: DownloadIcon,
-    href: "/pdf-invoice-generator",
-    linkLabel: "Learn about PDF export",
+      "Download a clean, print-ready PDF with the subtotal, tax and discount already worked out.",
   },
   {
-    title: "Secure public share links",
+    title: "Share link and email in one place",
     description:
-      "Send a unique read-only URL so clients can view and download their invoice without signing in.",
-    icon: LinkIcon,
+      "Send a read-only link, or email the invoice with the PDF attached and a link to view it online. Your client never needs an account.",
   },
   {
-    title: "Business profile settings",
+    title: "Every invoice, kept private",
     description:
-      "Store your business name, address, tax information, and currency so every invoice stays consistent.",
-    icon: BuildingIcon,
-  },
-  {
-    title: "Email client a view link",
-    description:
-      "Deliver a clean invoice link straight to your client’s inbox right from your invoice page.",
-    icon: MailIcon,
-  },
-  {
-    title: "Private workspace",
-    description:
-      "Every invoice belongs to your authenticated account with email/password or Google sign-in.",
-    icon: LockIcon,
+      "Search, edit, duplicate or delete past invoices from your dashboard. Only you can see them unless you share a link.",
   },
 ] as const;
 
 const AUDIENCES = [
   {
-    title: "Freelancers & consultants",
+    title: "Shops & product sellers",
     description:
-      "Bill hourly work, retainers, or fixed-scope projects cleanly without wrestling with spreadsheets.",
-    href: "/invoice-generator-for-freelancers",
-    linkLabel: "Invoicing for freelancers",
-  },
-  {
-    title: "Small businesses",
-    description:
-      "Keep professional invoices, client details, and PDF copies organized in one lightweight workspace.",
+      "Bill goods by the piece, kilo, box or whatever unit you sell in, with your tax details on every invoice.",
     href: "/how-to-create-an-invoice",
     linkLabel: "How to create an invoice",
   },
   {
-    title: "Independent creators",
+    title: "Freelancers & consultants",
     description:
-      "Send clear, professional invoices to international clients using your preferred currency and format.",
-    href: "/invoice-vs-receipt",
-    linkLabel: "Invoice vs receipt guide",
+      "Bill hours, days or fixed-price projects in the currency your client pays in, and send it the moment the work is done.",
+    href: "/invoice-generator-for-freelancers",
+    linkLabel: "Invoicing for freelancers",
+  },
+  {
+    title: "Service businesses",
+    description:
+      "Cleaners, tutors, repair shops and agencies: keep client details, invoices and PDF copies in one place, without accounting software.",
+    href: "/free-invoice-generator",
+    linkLabel: "What the free generator covers",
   },
 ] as const;
+
+function SectionHeading({
+  id,
+  title,
+  description,
+  align = "center",
+}: {
+  id: string;
+  title: string;
+  description: string;
+  align?: "center" | "left";
+}) {
+  return (
+    <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-xl"}>
+      <h2
+        id={id}
+        className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
+      >
+        {title}
+      </h2>
+      <p className="mt-3 text-base leading-relaxed text-gray-600">
+        {description}
+      </p>
+    </div>
+  );
+}
 
 export function HowItWorksSection() {
   return (
@@ -103,50 +101,37 @@ export function HowItWorksSection() {
       aria-labelledby="how-it-works-heading"
       className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-          How it works
-        </p>
-        <h2
-          id="how-it-works-heading"
-          className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
-        >
-          From draft to client-ready PDF in three steps
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-gray-600">
-          Invoice Engine is a free online invoice generator built to keep
-          billing simple, accurate, and fast.
-        </p>
-      </div>
+      <SectionHeading
+        id="how-it-works-heading"
+        title="From sale to sent invoice in about a minute"
+        description="No accounting to learn. Three steps, and the second one is the only one you repeat."
+      />
 
-      <ol className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {STEPS.map((step) => (
-          <li
-            key={step.number}
-            className="rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md"
-          >
-            <span className="inline-flex items-center rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-[#0F766E] ring-1 ring-emerald-100/80">
-              Step {step.number}
+      <ol className="relative mt-12 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-[16.67%] top-[1.125rem] hidden h-px bg-brand-line md:block"
+        />
+        {STEPS.map((step, index) => (
+          <li key={step.title} className="relative flex gap-4 md:flex-col md:items-center md:text-center">
+            <span className="relative flex h-9 shrink-0 items-center gap-2 rounded-full border border-brand-line bg-white pl-3 pr-3.5 text-brand ring-4 ring-white">
+              <span className="text-sm font-semibold tabular-nums">{index + 1}</span>
+              <span aria-hidden="true" className="h-4 w-px bg-brand-line" />
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-4">
+                <path d={step.icon} stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </span>
-            <h3 className="mt-4 text-lg font-semibold tracking-tight text-gray-900">
-              {step.title}
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-gray-600">
-              {step.description}
-            </p>
+            <div>
+              <h3 className="text-lg font-semibold tracking-tight text-gray-900 md:mt-4">
+                {step.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-gray-600 md:mx-auto md:max-w-xs">
+                {step.description}
+              </p>
+            </div>
           </li>
         ))}
       </ol>
-
-      <div className="mt-10 text-center">
-        <Link
-          href="/signup"
-          className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
-        >
-          Get Started
-          <ArrowRightIcon />
-        </Link>
-      </div>
     </section>
   );
 }
@@ -157,54 +142,67 @@ export function FeaturesSection() {
       aria-labelledby="features-grid-heading"
       className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-          Features
-        </p>
-        <h2
-          id="features-grid-heading"
-          className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
-        >
-          Everything you need to create and share invoices
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-gray-600">
-          Focused document tools with zero accounting bloat—built for speed and
-          clarity.
-        </p>
-      </div>
-
-      <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-8 border-t border-gray-200/80 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-        {FEATURES.map((feature) => {
-          const Icon = feature.icon;
-          return (
-            <div key={feature.title} className="flex items-start gap-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#0F766E] ring-1 ring-emerald-100/80">
-                <Icon className="size-4" />
-              </span>
+      <SectionHeading
+        id="features-grid-heading"
+        title="What you get, free"
+        description="The parts of invoicing you actually use, with no upgrade prompts in the way."
+      />
+      <div className="mt-12 grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14">
+        <div aria-hidden="true" className="rounded-3xl bg-gray-50 p-4 sm:p-8">
+          <div className="mx-auto max-w-md rounded-2xl border border-gray-200 bg-white p-5 text-sm shadow-sm">
+            <div className="flex items-baseline justify-between">
+              <span className="font-semibold text-gray-900">Bright Lane Café</span>
+              <span className="text-xs tabular-nums text-gray-500">INV-2026-0042</span>
+            </div>
+            <div className="relative mt-4 space-y-2.5 border-t border-gray-100 pt-4">
+              <span className="absolute -left-8 top-4 flex size-6 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-[3px] ring-white">1</span>
+              <div className="flex justify-between gap-3"><span><span className="block font-medium text-gray-900">Logo design</span><span className="block text-xs tabular-nums text-gray-500">12 hrs × $40</span></span><span className="font-semibold tabular-nums text-gray-900">$480.00</span></div>
+              <div className="flex justify-between gap-3"><span><span className="block font-medium text-gray-900">Coffee beans</span><span className="block text-xs tabular-nums text-gray-500">2.5 kg × $18</span></span><span className="font-semibold tabular-nums text-gray-900">$45.00</span></div>
+            </div>
+            <div className="mt-4 flex items-center justify-between rounded-xl bg-brand-soft px-3 py-2.5 font-semibold text-brand-deep">
+              <span>Total</span><span className="tabular-nums">$1,017.50</span>
+            </div>
+            <div className="relative mt-4 flex flex-wrap gap-2 text-xs font-medium">
+              <span className="absolute -left-8 top-1 flex size-6 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-[3px] ring-white">2</span>
+              <span className="rounded-full bg-gray-900 px-3 py-1.5 text-white">Download PDF</span>
+              <span className="relative rounded-full border border-gray-200 px-3 py-1.5 text-gray-900">Copy link</span>
+              <span className="rounded-full border border-gray-200 px-3 py-1.5 text-gray-900">Email</span>
+              <span className="absolute -right-8 top-1 flex size-6 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-[3px] ring-white">3</span>
+            </div>
+            <div className="relative mt-4 border-t border-gray-100 pt-3 text-xs text-gray-500">
+              <span className="absolute -left-8 top-2.5 flex size-6 items-center justify-center rounded-full bg-brand text-xs font-semibold text-white ring-[3px] ring-white">4</span>
+              Saved to your dashboard · only you can see it
+            </div>
+          </div>
+        </div>
+        <dl className="space-y-6">
+          {FEATURES.map((feature, index) => (
+            <div key={feature.title} className="flex gap-4">
+              <span aria-hidden="true" className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[3px] border-[1.5px] border-gray-900 text-xs font-bold text-gray-900 tabular-nums">{index + 1}</span>
               <div>
-                <h3 className="text-base font-semibold tracking-tight text-gray-900">
-                  {feature.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-gray-600">
-                  {feature.description}
-                </p>
-                {"href" in feature && feature.href ? (
-                  <Link
-                    href={feature.href}
-                    className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-[#0F766E] transition-colors hover:text-[#047857]"
-                  >
-                    {feature.linkLabel}
-                    <ArrowRightIcon className="size-3.5" />
-                  </Link>
-                ) : null}
+                <dt className="text-base font-semibold tracking-tight text-gray-900">{feature.title}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-gray-600">{feature.description}</dd>
               </div>
             </div>
-          );
-        })}
+          ))}
+        </dl>
       </div>
     </section>
   );
 }
+
+const AUDIENCE_EXAMPLES = [
+  { item: "Coffee beans", qty: "2.5 kg", price: "$18", total: "$45.00", icon: "shop" },
+  { item: "Logo design", qty: "12 hrs", price: "$40", total: "$480.00", icon: "laptop" },
+  { item: "Deep clean", qty: "3 visits", price: "$60", total: "$180.00", icon: "wrench" },
+] as const;
+
+const AUDIENCE_ICON_PATHS = {
+  shop: "M4 10v9h16v-9M3 10l1.6-5h14.8L21 10M3 10h18M9.5 19v-5h5v5",
+  laptop: "M5 6.5h14v9H5zM3 18.5h18",
+  wrench:
+    "M15 4a4 4 0 0 0-3.9 5l-6.6 6.6a1.9 1.9 0 0 0 2.7 2.7l6.6-6.6A4 4 0 0 0 19 7.6l-2.3 2.3-2.5-.6-.6-2.5L16 4.4A4 4 0 0 0 15 4z",
+} as const;
 
 export function WhoItsForSection() {
   return (
@@ -212,45 +210,59 @@ export function WhoItsForSection() {
       aria-labelledby="who-its-for-heading"
       className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
     >
-      <div className="mx-auto max-w-2xl text-center">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-          Built for global work
-        </p>
-        <h2
-          id="who-its-for-heading"
-          className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
-        >
-          Who uses Invoice Engine
-        </h2>
-        <p className="mt-3 text-base leading-relaxed text-gray-600">
-          Simple online invoicing that works across industries, currencies, and
-          client locations.
-        </p>
-      </div>
-
+      <SectionHeading
+        id="who-its-for-heading"
+        title="Who uses Invoice Engine"
+        description="One simple model, quantity × unit × price, works for a box of coffee beans and a designer’s hours alike."
+      />
       <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {AUDIENCES.map((audience) => (
-          <div
-            key={audience.title}
-            className="flex flex-col justify-between rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md"
-          >
-            <div>
-              <h3 className="text-lg font-semibold tracking-tight text-gray-900">
-                {audience.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                {audience.description}
-              </p>
-            </div>
-            <Link
-              href={audience.href}
-              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[#0F766E] transition-colors hover:text-[#047857]"
+        {AUDIENCES.map((audience, i) => {
+          const ex = AUDIENCE_EXAMPLES[i];
+          return (
+            <div
+              key={audience.title}
+              className="flex flex-col rounded-2xl border border-gray-200 bg-white p-3 shadow-sm"
             >
-              {audience.linkLabel}
-              <ArrowRightIcon className="size-3.5" />
-            </Link>
-          </div>
-        ))}
+              {ex ? (
+                <div className="rounded-xl border border-brand-line bg-brand-soft px-4 py-4">
+                  <div className="flex items-baseline justify-between gap-3 tabular-nums">
+                    <p className="text-xs font-medium text-gray-600">{ex.item}</p>
+                    <p className="text-sm font-semibold text-brand-deep">{ex.total}</p>
+                  </div>
+                  <p className="mt-1.5 whitespace-nowrap text-xl font-semibold tracking-tight text-gray-900 tabular-nums">
+                    {ex.qty} <span className="text-gray-400">×</span> {ex.price}
+                  </p>
+                </div>
+              ) : null}
+              <div className="flex flex-1 flex-col justify-between px-3 pb-3 pt-5">
+                <div>
+                  <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-gray-900">
+                    {ex ? (
+                      <svg className="size-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path
+                          d={AUDIENCE_ICON_PATHS[ex.icon]}
+                          stroke="currentColor"
+                          strokeWidth="1.75"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    ) : null}
+                    {audience.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-600">{audience.description}</p>
+                </div>
+                <Link
+                  href={audience.href}
+                  className="mt-5 inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-medium text-brand transition-colors hover:text-brand-strong"
+                >
+                  {audience.linkLabel}
+                  <ArrowRightIcon className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

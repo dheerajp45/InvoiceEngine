@@ -4,6 +4,9 @@ import { headers } from "next/headers";
 import { auth } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
 import { roundMoney } from "../../../lib/invoice";
+import { MAX_UNIT_LENGTH } from "@/app/types/invoice";
+import { isSupportedCurrency } from "../../../lib/money";
+import { getNextInvoiceNumber } from "../../../lib/invoice-number";
 
 export type CreateInvoiceInput = {
   invoiceName: string;
@@ -15,6 +18,8 @@ export type CreateInvoiceInput = {
   tax: number;
   discount: number;
   note?: string;
+  /** ISO 4217 code; unsupported or missing values fall back to the business currency. */
+  currency?: string;
   items: { name: string; quantity: number; unit?: string; price: number }[];
 };
 
@@ -36,31 +41,20 @@ function normalizeInvoiceInput(data: CreateInvoiceInput): CreateInvoiceInput {
     customerEmail: data.customerEmail?.trim(),
     customerPhone: data.customerPhone?.trim(),
     note: data.note?.trim(),
+    currency: isSupportedCurrency(data.currency)
+      ? data.currency.trim().toUpperCase()
+      : undefined,
     tax: roundMoney(toNumber(data.tax ?? 0)),
     discount: roundMoney(toNumber(data.discount ?? 0)),
     items: (data.items ?? []).map((item) => ({
       name: String(item.name ?? "").trim(),
-      unit: (item.unit || "pcs").trim() || "pcs",
+      unit: String(item.unit ?? "").trim().slice(0, MAX_UNIT_LENGTH),
       quantity: toNumber(item.quantity),
       price: Number.isFinite(toNumber(item.price))
         ? roundMoney(toNumber(item.price))
         : NaN,
     })),
   };
-}
-
-export async function getNextInvoiceNumber(userId: string) {
-  const year = new Date().getFullYear();
-  const startOfYear = new Date(year, 0, 1);
-
-  const count = await prisma.invoice.count({
-    where: {
-      userId,
-      createdAt: { gte: startOfYear },
-    },
-  });
-
-  return `INV-${year}-${String(count + 1).padStart(4, "0")}`;
 }
 
 /** Returns a user-facing error message, or null when the input is valid. */
@@ -122,12 +116,13 @@ export async function createInvoice(
       tax: data.tax,
       discount: data.discount,
       note: data.note || null,
+      currency: data.currency ?? null,
       userId: session.user.id,
       items: {
         create: data.items.map((item) => ({
           name: item.name,
           quantity: item.quantity,
-          unit: item.unit || "pcs",
+          unit: item.unit ?? "",
           price: item.price,
         })),
       },
@@ -213,12 +208,13 @@ export async function updateInvoice(
         tax: receivedData.tax,
         discount: receivedData.discount,
         note: receivedData.note || null,
+        currency: receivedData.currency ?? null,
         userId: session.user.id,
         items: {
           create: receivedData.items.map((item) => ({
             name: item.name,
             quantity: item.quantity,
-            unit: item.unit || "pcs",
+            unit: item.unit ?? "",
             price: item.price,
           })),
         },
@@ -263,6 +259,7 @@ export async function duplicateInvoice(id: string) {
       tax: source.tax,
       discount: source.discount,
       note: source.note,
+      currency: source.currency,
       userId: session.user.id,
       items: {
         create: source.items.map((item) => ({

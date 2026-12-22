@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 import ChangePasswordForm from "./components/change-password-form";
 import SetPasswordForm from "./components/set-password-form";
 import BusinessSettingsForm from "./components/business-settings-form";
+import SignInMethods from "./components/sign-in-methods";
+import DeleteAccount from "./components/delete-account";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import { auth } from "../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../lib/business";
@@ -12,7 +14,17 @@ export const metadata: Metadata = {
   title: "Settings",
 };
 
-export default async function SettingsPage() {
+/** Matches session.freshAge in lib/auth.ts. */
+function signedInWithin15Minutes(createdAt: Date | string) {
+  return Date.now() - new Date(createdAt).getTime() < 15 * 60 * 1000;
+}
+
+export default async function SettingsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ google?: string }>;
+}) {
+  const { google } = await searchParams;
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -25,9 +37,13 @@ export default async function SettingsPage() {
     headers: await headers(),
   });
 
-  const hasPassword = accounts?.some(
-    (account) => account.providerId === "credential"
+  const hasPassword = Boolean(
+    accounts?.some((account) => account.providerId === "credential")
   );
+  const hasGoogle = Boolean(
+    accounts?.some((account) => account.providerId === "google")
+  );
+  const recentlySignedIn = signedInWithin15Minutes(session.session.createdAt);
 
   const business = await ensureBusinessSettings(session.user.id);
 
@@ -57,7 +73,8 @@ export default async function SettingsPage() {
               businessName: business.businessName ?? "",
               address: business.address ?? "",
               taxInfo: business.taxInfo ?? "",
-              currency: business.currency ?? "INR",
+              currency: business.currency,
+              numberLocale: business.numberLocale ?? "",
             }}
           />
         </div>
@@ -73,6 +90,28 @@ export default async function SettingsPage() {
           </p>
 
           {hasPassword ? <ChangePasswordForm /> : <SetPasswordForm />}
+        </div>
+
+        <div className="card max-w-lg">
+          <h2 className="section-title">How you log in</h2>
+          <p className="mb-6 text-sm text-gray-600">
+            Use email and password, Google, or both.
+          </p>
+          <SignInMethods
+            email={session.user.email}
+            emailVerified={Boolean(session.user.emailVerified)}
+            hasPassword={hasPassword}
+            hasGoogle={hasGoogle}
+            googleError={google === "error"}
+          />
+        </div>
+
+        <div id="delete-account" className="card max-w-lg scroll-mt-6 border-red-200">
+          <h2 className="section-title text-red-800">Delete account</h2>
+          <p className="mb-4 text-sm text-gray-600">
+            This can&apos;t be undone.
+          </p>
+          <DeleteAccount hasPassword={hasPassword} recentlySignedIn={recentlySignedIn} />
         </div>
       </div>
     </div>

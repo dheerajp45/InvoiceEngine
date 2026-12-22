@@ -23,6 +23,7 @@ type EditInvoice = {
   tax: number;
   discount: number;
   note: string | null;
+  currency?: string | null;
   items: InvoiceItem[];
 };
 
@@ -45,7 +46,7 @@ function mapItemsToState(items: InvoiceItem[]): Item[] {
   return items.map((item) => ({
     name: item.name,
     quantity: item.quantity,
-    unit: item.unit || "pcs",
+    unit: item.unit ?? "",
     price: roundMoney(item.price),
   }));
 }
@@ -67,6 +68,7 @@ export default function EditInvoiceForm({
         tax: invoice.tax,
         discount: invoice.discount,
         note: invoice.note ?? "",
+        currency: invoice.currency || business.currency,
         items: mapItemsToState(invoice.items),
       }}
       business={business}

@@ -9,7 +9,13 @@
   --muted: oklch(0.97 0 0);
   --border: oklch(0.922 0 0);
   --primary: oklch(0.205 0 0);
-  --primary-hover: #1f2937;
+  --primary-hover: oklch(0.278 0.03 256.8);
+  /* Brand teal: one source for marketing and app accents */
+  --brand: #0f766e;
+  --brand-strong: #115e59;
+  --brand-deep: #134e4a;
+  --brand-soft: #f0fdfa;
+  --brand-line: #ccfbf1;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -60,6 +66,11 @@
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
@@ -110,21 +121,17 @@ body {
     @apply mb-1.5 block text-sm font-medium text-gray-700;
   }
 
-  .text-brand {
-    color: var(--primary);
-  }
-
   .input {
-    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20;
+    @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20;
     color-scheme: light;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-900/30 disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800 disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#0F766E]/20;
+    @apply inline-flex items-center justify-center rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50;
   }
 
   .btn-ghost {
@@ -132,7 +139,7 @@ body {
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center rounded-lg border border-red-300 bg-white px-5 py-2.5 text-sm font-medium text-red-700 transition hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-red-200;
+    @apply inline-flex items-center justify-center rounded-lg border border-red-300 bg-white px-5 py-2.5 text-sm font-medium text-red-700 transition hover:bg-red-50 focus-visible:outline-red-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-white;
   }
 }
 
@@ -179,5 +186,81 @@ body {
   }
   html {
     @apply font-sans;
+  }
+  /* Visible, on-brand keyboard focus (WCAG 2.4.7 / 1.4.11) */
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+}
+
+/* Hero annotations drift gently, only for people who allow motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+  }
+  .hero-float-delay {
+    animation-delay: -2.5s;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* Currency strip: a right-to-left loop over two identical lists */
+.currency-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .currency-marquee-track {
+    animation: currency-marquee 60s linear infinite;
+  }
+  .currency-marquee:hover .currency-marquee-track,
+  .currency-marquee:focus-within .currency-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Without motion, show one list that wraps instead of a hidden overflow */
+@media (prefers-reduced-motion: reduce) {
+  .currency-marquee {
+    mask-image: none;
+    padding-inline: 1rem;
+  }
+  .currency-marquee-track,
+  .currency-marquee-track > ul:first-child {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .currency-marquee-copy {
+    display: none;
+  }
+}
+
+@keyframes currency-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 0.375rem));
   }
 }

@@ -87,7 +87,7 @@ export default function InvoiceVsReceiptPage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           Billing Basics
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -100,7 +100,7 @@ export default function InvoiceVsReceiptPage() {
           received. Knowing when to send each keeps client communication clear
           and your business records accurate. When you are ready to request
           payment, Invoice Engine is a free online invoice generator that lets
-          you create, export, and share clean invoices in minutes.
+          you create, export, and share a clean invoice in about a minute.
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
@@ -123,12 +123,12 @@ export default function InvoiceVsReceiptPage() {
           <h2 className="text-2xl font-bold tracking-tight text-gray-900">
             Invoice vs receipt at a glance
           </h2>
-          <div className="mt-5 overflow-x-auto rounded-2xl border border-gray-200/80 bg-white/85 shadow-sm backdrop-blur-md">
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
             <table className="w-full min-w-[540px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-gray-200/80 bg-gray-50/80 text-xs font-semibold uppercase tracking-wider text-gray-600">
                   <th className="px-5 py-3.5">Aspect</th>
-                  <th className="px-5 py-3.5 text-[#0F766E]">Invoice</th>
+                  <th className="px-5 py-3.5 text-brand">Invoice</th>
                   <th className="px-5 py-3.5">Receipt</th>
                 </tr>
               </thead>
@@ -148,7 +148,7 @@ export default function InvoiceVsReceiptPage() {
         </section>
 
         <section className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-bold tracking-tight text-gray-900">
               When to send an invoice
             </h2>
@@ -160,7 +160,7 @@ export default function InvoiceVsReceiptPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-gray-200/80 bg-white/85 p-6 shadow-sm backdrop-blur-md">
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
             <h2 className="text-xl font-bold tracking-tight text-gray-900">
               When to send a receipt
             </h2>

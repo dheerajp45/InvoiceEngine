@@ -32,7 +32,7 @@ export function DashboardEmptyState({ searchQuery }: DashboardEmptyStateProps) {
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white px-6 py-14 text-center shadow-sm">
-      <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-[#F0FDF4] text-[#0F766E]">
+      <div className="mx-auto mb-5 flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
         <svg viewBox="0 0 24 24" className="size-7" fill="none" aria-hidden>
           <path
             d="M8 3h6l4 4v14H8V3z"
@@ -50,14 +50,14 @@ export function DashboardEmptyState({ searchQuery }: DashboardEmptyStateProps) {
       </div>
       <h2 className="text-lg font-semibold text-gray-900">No invoices yet</h2>
       <p className="mx-auto mt-2 max-w-sm text-sm text-gray-600">
-        Create your first invoice to start managing clients, PDFs, and share
-        links from one workspace.
+        Make your first one in about a minute. Your invoices, PDFs and share
+        links will all live here.
       </p>
       <Link
         href="/create"
         className="mt-6 inline-flex items-center justify-center rounded-lg bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gray-800"
       >
-        Create invoice
+        New invoice
       </Link>
     </div>
   );

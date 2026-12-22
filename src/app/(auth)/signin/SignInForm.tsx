@@ -6,8 +6,9 @@ import { authClient } from "../../../../lib/auth-client";
 import { authErrorMessage, isRateLimited } from "../../../../lib/auth-errors";
 import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
+import { withNext } from "../../../../lib/safe-next";
 
-export default function SignInForm() {
+export default function SignInForm({ next = "/dashboard" }: { next?: string }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +26,7 @@ export default function SignInForm() {
       { email, password, rememberMe: false },
       {
         onSuccess: () => {
-          router.push("/dashboard");
+          router.push(next);
         },
         onError: (ctx) => {
           setLoading(false);
@@ -49,13 +50,14 @@ export default function SignInForm() {
 
   return (
     <AuthPageShell
-      title="Sign in"
-      subtitle="Welcome back. Sign in to manage your invoices."
+      title="Log in"
+      subtitle="Welcome back. Log in to manage your invoices."
       error={error}
+      googleCallbackURL={next}
       footer={
         <>
           Don&apos;t have an account?{" "}
-          <Link href="/signup" className="font-medium text-gray-900 underline">
+          <Link href={withNext("/signup", next)} className="font-medium text-gray-900 underline">
             Sign up
           </Link>
         </>
@@ -84,7 +86,7 @@ export default function SignInForm() {
             </label>
             <Link
               href="/password-reset-request"
-              className="text-xs font-medium text-[#0F766E] hover:text-[#047857]"
+              className="text-xs font-medium text-brand hover:text-brand-strong"
             >
               Forgot password?
             </Link>
@@ -101,7 +103,7 @@ export default function SignInForm() {
         </div>
 
         <button type="submit" disabled={loading} className="btn-primary w-full">
-          {loading ? "Signing in..." : "Sign in with email"}
+          {loading ? "Logging in..." : "Log in with email"}
         </button>
       </form>
     </AuthPageShell>

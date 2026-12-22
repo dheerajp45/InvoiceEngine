@@ -11,17 +11,20 @@ export const auth = betterAuth({
         provider: "postgresql", 
     }),
     emailVerification: {
+      // A quiet confirmation email on sign-up. Confirming is only required
+      // before emailing an invoice to a client (see actions/email.ts).
       sendOnSignUp: true,
-      sendOnSignIn: true,
+      sendOnSignIn: false,
+      autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user, url }) => {
         void resend.emails.send({
           from: process.env.EMAIL_FROM!,
           to: user.email,
-          subject: "Verify your email — Invoice Engine",
+          subject: "Confirm your email — Invoice Engine",
           html: `
             <p>Hi ${user.name ?? "there"},</p>
-            <p>Click the link below to verify your email address:</p>
-            <p><a href="${url}">Verify my email</a></p>
+            <p>Please confirm your email address. You need this before you can email invoices to clients:</p>
+            <p><a href="${url}">Confirm my email</a></p>
             <p>If you didn't create an account, you can ignore this email.</p>
             <p>Thanks,<br/>Invoice Engine</p>
           `,
@@ -30,8 +33,8 @@ export const auth = betterAuth({
     },
     emailAndPassword:{
         enabled:true,
-        autoSignIn:false,
-        requireEmailVerification: true, 
+        autoSignIn: true,
+        requireEmailVerification: false,
         sendResetPassword: async ({ user, url }) => {
           await resend.emails.send({
             from: process.env.EMAIL_FROM!,
@@ -77,6 +80,15 @@ export const auth = betterAuth({
         "/reset-password": { window: 15 * 60, max: 5 },
         "/send-verification-email": { window: 5 * 60, max: 3 },
       },
+    },
+    session: {
+      // Deleting the account without a password, and disconnecting Google,
+      // need a sign-in from the last 15 minutes.
+      freshAge: 60 * 15,
+    },
+    user: {
+      // Invoices, items, settings, sessions and accounts cascade in the database.
+      deleteUser: { enabled: true },
     },
     secret:process.env.BETTER_AUTH_SECRET
 });

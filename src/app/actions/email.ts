@@ -17,6 +17,10 @@ export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
     throw new Error("Unauthorized");
   }
 
+  if (!session.user.emailVerified) {
+    throw new Error("Confirm your email address before sending invoices.");
+  }
+
   if (!toEmail) {
     throw new Error("Email is required");
   }
@@ -62,6 +66,7 @@ export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
       tax: invoice.tax,
       discount: invoice.discount,
       note: invoice.note,
+      currency: invoice.currency,
       items: invoice.items.map((item) => ({
         name: item.name,
         quantity: item.quantity,
