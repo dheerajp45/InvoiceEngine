@@ -23,7 +23,9 @@ export default function AboutPage() {
         <GuideSection title="Who builds it">
           <p>
             Invoice Engine is built and run by {creator.name}, a full-stack
-            developer. It is a one-person project. You can find me on{" "}
+            developer. It is a one-person project. See my other work at{" "}
+            <SourceLink href={creator.website}>dheerajp.in</SourceLink>, or find
+            me on{" "}
             <SourceLink href={creator.linkedin}>LinkedIn</SourceLink> and{" "}
             <SourceLink href={creator.github}>GitHub</SourceLink>.
           </p>

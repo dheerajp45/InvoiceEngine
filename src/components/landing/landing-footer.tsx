@@ -98,9 +98,13 @@ export function LandingFooter() {
           </p>
           <p>
             Built by{" "}
-            <Link href="/about" className="hover:text-brand">
-              Dheeraj
-            </Link>
+            <a
+              href={siteConfig.creator.website}
+              rel="noopener"
+              className="underline underline-offset-2 hover:text-brand"
+            >
+              {siteConfig.creator.name}
+            </a>
           </p>
         </div>
       </div>

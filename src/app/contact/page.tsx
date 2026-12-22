@@ -26,7 +26,8 @@ export default function ContactPage() {
           <p>
             Message {creator.name} on{" "}
             <SourceLink href={creator.linkedin}>LinkedIn</SourceLink>, or find me
-            on <SourceLink href={creator.github}>GitHub</SourceLink>.
+            on <SourceLink href={creator.github}>GitHub</SourceLink>. My own site
+            is <SourceLink href={creator.website}>dheerajp.in</SourceLink>.
           </p>
           <p>
             For a bug, say what you were doing, what you expected and which

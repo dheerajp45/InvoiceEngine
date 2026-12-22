@@ -13,6 +13,7 @@ export const siteConfig = {
   creator: {
     name: "Dheeraj Panyam",
     jobTitle: "Full-Stack Developer",
+    website: "https://dheerajp.in",
     linkedin: "https://www.linkedin.com/in/dheerajpanyam",
     github: "https://github.com/dheerajp45",
   },
@@ -221,6 +222,7 @@ export function buildArticleJsonLd({
       "@type": "Person",
       name: siteConfig.creator.name,
       url: buildCanonical("/about"),
+      sameAs: [siteConfig.creator.website],
     },
     publisher: {
       "@type": "Organization",
@@ -290,7 +292,7 @@ export function getHomeJsonLd() {
         name: creator.name,
         jobTitle: creator.jobTitle,
         url: buildCanonical("/about"),
-        sameAs: [creator.linkedin, creator.github],
+        sameAs: [creator.website, creator.linkedin, creator.github],
         knowsAbout: [
           "Next.js",
           "TypeScript",
