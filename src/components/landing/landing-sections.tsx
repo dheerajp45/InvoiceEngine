@@ -267,3 +267,65 @@ export function WhoItsForSection() {
     </section>
   );
 }
+
+const AI_CHAT_REPLY = [
+  { label: "Logo design", detail: "10 hrs × $80", amount: "$800.00" },
+  { label: "Tax (18%)", detail: "", amount: "$144.00" },
+] as const;
+
+/** Homepage pointer to /connect: making invoices from ChatGPT, Claude and other AI tools. */
+export function AiToolsSection() {
+  return (
+    <section
+      aria-labelledby="ai-tools-heading"
+      className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
+    >
+      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <SectionHeading
+            id="ai-tools-heading"
+            align="left"
+            title="Use with your AI tools like ChatGPT, Claude"
+            description="Connect Invoice Engine to your AI chat once, then ask for an invoice in plain words. You get the PDF and a link to save it. Free, no account needed."
+          />
+          <Link
+            href="/connect"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+          >
+            See how to connect
+            <ArrowRightIcon />
+          </Link>
+        </div>
+        <div aria-hidden="true" className="rounded-3xl bg-gray-50 p-4 sm:p-8">
+          <div className="mx-auto max-w-md space-y-3 text-sm">
+            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gray-900 px-4 py-2.5 text-white">
+              Make an invoice for Acme Corp, 10 hours of logo design at $80/hr, 18% tax
+            </p>
+            <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-gray-200 bg-white p-4 shadow-sm">
+              <p className="font-medium text-gray-900">Invoice created for Acme Corp.</p>
+              <div className="mt-3 space-y-1.5 border-t border-gray-100 pt-3">
+                {AI_CHAT_REPLY.map((line) => (
+                  <div key={line.label} className="flex justify-between gap-3 text-gray-600">
+                    <span>
+                      {line.label}
+                      {line.detail ? <span className="text-gray-400"> · {line.detail}</span> : null}
+                    </span>
+                    <span className="tabular-nums">{line.amount}</span>
+                  </div>
+                ))}
+                <div className="flex justify-between gap-3 font-semibold text-gray-900">
+                  <span>Total</span>
+                  <span className="tabular-nums">$944.00</span>
+                </div>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">
+                <span className="rounded-full bg-gray-900 px-3 py-1.5 text-white">Download PDF</span>
+                <span className="rounded-full border border-gray-200 px-3 py-1.5 text-gray-900">View &amp; save</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

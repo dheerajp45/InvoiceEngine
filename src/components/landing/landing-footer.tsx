@@ -15,6 +15,7 @@ const GUIDE_LINKS = [
 ] as const;
 
 const PRODUCT_LINKS = [
+  { href: "/connect", label: "Use with your AI tools like ChatGPT, Claude" },
   { href: "/#faq", label: "FAQ" },
   { href: "/signin", label: "Log in" },
   { href: "/signup", label: "Create an account" },

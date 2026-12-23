@@ -34,6 +34,9 @@ export function LandingNav() {
           <Link href="/#try-it" className={`hidden sm:inline-flex ${quietBase}`}>
             Try it
           </Link>
+          <Link href="/connect" className={`hidden md:inline-flex ${quietBase}`}>
+            Use with AI tools
+          </Link>
           <Link href="/#faq" className={`hidden sm:inline-flex ${quietBase}`}>
             FAQ
           </Link>

@@ -6,6 +6,7 @@ import { HOME_FAQ_ITEMS, LandingFaq } from "@/components/landing/landing-faq";
 import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingNav } from "@/components/landing/landing-nav";
 import {
+  AiToolsSection,
   FeaturesSection,
   HowItWorksSection,
   WhoItsForSection,
@@ -48,6 +49,7 @@ export default function HomePage() {
         <HowItWorksSection />
         <TryItSection />
         <FeaturesSection />
+        <AiToolsSection />
         <WhoItsForSection />
         <LandingFaq items={HOME_FAQ_ITEMS} />
         <LandingCta />

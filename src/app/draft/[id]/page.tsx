@@ -120,6 +120,13 @@ export default async function GuestDraftPage({ params }: PageProps) {
       ) : null}
 
       <InvoiceDocument invoice={invoice} business={business} />
+
+      <p className="mt-6 text-center text-sm text-gray-500">
+        Made in an AI chat.{" "}
+        <Link href="/connect" className="font-medium text-brand underline underline-offset-2">
+          Use Invoice Engine with your AI tools like ChatGPT, Claude
+        </Link>
+      </p>
     </Shell>
   );
 }

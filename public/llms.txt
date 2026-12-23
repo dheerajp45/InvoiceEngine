@@ -14,6 +14,7 @@ Website: https://invoice-engine.app
 - **Any currency**: 150+ currencies, chosen per invoice, with numbers written the way they are read where the currency is used (for example 1.234,50 € or ₹1,23,456.00). A number-format override is available in Settings.
 - **Business profile settings**: Save your business name, address, tax ID, and default currency once to reuse across every invoice.
 - **Account control**: Log in with email and password, Google, or both. Delete the account and all its invoices at any time, after downloading every invoice as PDFs in one zip.
+- **Use from AI tools (MCP)**: Invoice Engine is a remote MCP server at https://invoice-engine.app/api/mcp (Streamable HTTP, no authentication). Its `create_invoice` tool lets ChatGPT, Claude, Claude Code, Cursor and other MCP apps make an invoice from a chat and return a PDF link and a link to save it to a free account. Chat invoices last 24 hours unless saved; free use is limited each day. Setup steps: https://invoice-engine.app/connect
 - **Pricing**: Free to use.
 
 ## Scope
@@ -28,6 +29,7 @@ Invoice Engine is a focused invoice document-creation and sharing tool. It does 
 - [How to Create an Invoice](https://invoice-engine.app/how-to-create-an-invoice) — Step-by-step invoicing guide and checklist
 - [Invoice Generator for Freelancers](https://invoice-engine.app/invoice-generator-for-freelancers) — Invoicing workflow for freelancers and consultants
 - [Invoice vs Receipt](https://invoice-engine.app/invoice-vs-receipt) — Clear explanation of the difference between an invoice and a receipt
+- [Use with AI tools](https://invoice-engine.app/connect) — Connect Invoice Engine to ChatGPT, Claude, Claude Code or Cursor and make invoices by chatting
 - [Invoice Templates](https://invoice-engine.app/invoice-templates) — Free templates to fill in online or download for Excel or as a sample PDF
 - [Freelance Invoice Template](https://invoice-engine.app/invoice-templates/freelance) — Fixed-price projects with milestones and extras
 - [Hourly Invoice Template](https://invoice-engine.app/invoice-templates/hourly) — Time billed at one or more rates

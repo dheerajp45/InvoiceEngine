@@ -38,6 +38,7 @@ export const PUBLIC_PAGES = {
   },
   "/invoice-vs-receipt": { published: "2026-12-22", updated: "2026-12-23" },
   "/invoice-templates": { updated: "2026-12-23" },
+  "/connect": { published: "2026-12-23", updated: "2026-12-23" },
   "/invoice-templates/freelance": { updated: "2026-12-23" },
   "/invoice-templates/hourly": { updated: "2026-12-23" },
   "/invoice-templates/product-sales": { updated: "2026-12-23" },
