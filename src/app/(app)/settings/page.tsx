@@ -9,6 +9,7 @@ import DeleteAccount from "./components/delete-account";
 import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import { auth } from "../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../lib/business";
+import { prisma } from "../../../../lib/prisma";
 
 export const metadata: Metadata = {
   title: "Settings",
@@ -22,9 +23,9 @@ function signedInWithin15Minutes(createdAt: Date | string) {
 export default async function SettingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ google?: string }>;
+  searchParams: Promise<{ google?: string; confirm?: string }>;
 }) {
-  const { google } = await searchParams;
+  const { google, confirm } = await searchParams;
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -45,7 +46,10 @@ export default async function SettingsPage({
   );
   const recentlySignedIn = signedInWithin15Minutes(session.session.createdAt);
 
-  const business = await ensureBusinessSettings(session.user.id);
+  const [business, invoiceCount] = await Promise.all([
+    ensureBusinessSettings(session.user.id),
+    prisma.invoice.count({ where: { userId: session.user.id } }),
+  ]);
 
   return (
     <div className="page-shell">
@@ -111,7 +115,12 @@ export default async function SettingsPage({
           <p className="mb-4 text-sm text-gray-600">
             This can&apos;t be undone.
           </p>
-          <DeleteAccount hasPassword={hasPassword} recentlySignedIn={recentlySignedIn} />
+          <DeleteAccount
+            hasPassword={hasPassword}
+            recentlySignedIn={recentlySignedIn}
+            invoiceCount={invoiceCount}
+            scrollIntoView={confirm === "delete"}
+          />
         </div>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { authClient } from "../../../../../lib/auth-client";
 import { authErrorMessage } from "../../../../../lib/auth-errors";
 
@@ -8,11 +8,20 @@ type DeleteAccountProps = {
   hasPassword: boolean;
   /** Google-only accounts: signed in within the last 15 minutes. */
   recentlySignedIn: boolean;
+  /** Invoices in the account; the zip download only shows when there are some. */
+  invoiceCount: number;
+  /** Back from "Confirm with Google": bring this section into view. */
+  scrollIntoView?: boolean;
 };
 
 const CONFIRM_WORD = "DELETE";
 
-export default function DeleteAccount({ hasPassword, recentlySignedIn }: DeleteAccountProps) {
+export default function DeleteAccount({
+  hasPassword,
+  recentlySignedIn,
+  invoiceCount,
+  scrollIntoView = false,
+}: DeleteAccountProps) {
   const [confirmText, setConfirmText] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -22,11 +31,18 @@ export default function DeleteAccount({ hasPassword, recentlySignedIn }: DeleteA
   const needsGoogle = !hasPassword && !recentlySignedIn;
   const canDelete = typedConfirm && (hasPassword ? password.length > 0 : !needsGoogle);
 
+  useEffect(() => {
+    if (scrollIntoView) {
+      document.getElementById("delete-account")?.scrollIntoView({ block: "start" });
+    }
+  }, [scrollIntoView]);
+
   async function confirmWithGoogle() {
     setBusy(true);
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/settings#delete-account",
+      // No "#delete-account": Better Auth rejects callback URLs with a #.
+      callbackURL: "/settings?confirm=delete",
     });
   }
 
@@ -64,9 +80,15 @@ export default function DeleteAccount({ hasPassword, recentlySignedIn }: DeleteA
         <li>Emails already sent to clients can&apos;t be recalled.</li>
       </ul>
 
-      <a href="/api/invoices/export" className="btn-secondary inline-flex" download>
-        Download all my invoices first (.zip)
-      </a>
+      {invoiceCount > 0 ? (
+        <a href="/api/invoices/export" className="btn-secondary inline-flex" download>
+          {invoiceCount === 1
+            ? "Download my invoice first (.zip)"
+            : `Download all ${invoiceCount} invoices first (.zip)`}
+        </a>
+      ) : (
+        <p className="text-sm text-gray-600">You have no invoices, so there is nothing to download.</p>
+      )}
 
       <form onSubmit={onSubmit} className="space-y-4 border-t border-gray-200 pt-4">
         {error ? (

@@ -17,7 +17,7 @@ export default async function InvoiceDetailPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ email?: string; claimed?: string }>;
+  searchParams: Promise<{ email?: string; claimed?: string; confirmed?: string }>;
 }) {
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -28,7 +28,7 @@ export default async function InvoiceDetailPage({
   }
 
   const { id } = await params;
-  const { email: emailStatus, claimed } = await searchParams;
+  const { email: emailStatus, claimed, confirmed } = await searchParams;
   const emailConfirmed = Boolean(session.user.emailVerified);
 
   const invoice = await prisma.invoice.findFirst({
@@ -83,6 +83,15 @@ export default async function InvoiceDetailPage({
       {emailStatus === "error" && (
         <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           Failed to send email. Please try again.
+        </div>
+      )}
+
+      {confirmed === "email" && emailConfirmed && (
+        <div
+          role="status"
+          className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+        >
+          Email confirmed. You can send this invoice to your client below.
         </div>
       )}
 
@@ -158,12 +167,14 @@ export default async function InvoiceDetailPage({
           <SendInvoiceEmailForm
             action={sendInvoiceEmailAction}
             defaultEmail={invoice.customerEmail ?? ""}
-            autoFocus={claimed === "email"}
+            autoFocus={claimed === "email" || confirmed === "email"}
           />
         ) : (
           <ConfirmEmailNotice
             email={session.user.email}
-            returnTo={`/invoice/${id}?claimed=email#send`}
+            // No "#send": Better Auth rejects callback URLs with a #. The
+            // ?confirmed=email flag focuses (and so scrolls to) the send form.
+            returnTo={`/invoice/${id}?confirmed=email`}
           />
         )}
       </div>
