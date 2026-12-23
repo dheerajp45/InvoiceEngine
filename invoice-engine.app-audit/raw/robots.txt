@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /create
+Disallow: /settings
+Disallow: /invoice/
+Disallow: /api/
+
+Sitemap: https://invoice-engine.app/sitemap.xml

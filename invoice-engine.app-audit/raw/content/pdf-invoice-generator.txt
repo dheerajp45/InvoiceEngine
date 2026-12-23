@@ -1,0 +1,21 @@
+PDF Export
+PDF Invoice Generator
+Type the details, watch the preview and download a print-ready PDF. It looks the same on every screen and printer, and you don’t need an account to make one.
+Make a PDF invoice
+Fill it in and download the PDF. Want to save it, share a link or email your client? Make a free account and this invoice comes with you, nothing to type again.
+Why send invoices as PDF
+Spreadsheets and Word documents can shift around or be changed by accident. PDF keeps your invoice clear, portable, and ready for your client’s accounts team.
+- Fixed layout that never shifts across operating systems or email clients
+- Your business name, address, currency, and tax details embedded cleanly
+- Automatic subtotal, tax, discount, and grand total calculations
+- Clean file naming using your invoice number for easy client filing
+- The same PDF for your client, if you send a share link from an account
+- Edit and re-export anytime if a client requests a revised line item
+How PDF generation works in Invoice Engine
+- 1. Fill out your invoice once. Add customer details, line items, quantities, units, taxes, discounts, and notes.
+- 2. Check the preview. It shows the same lines and totals as the PDF, and updates as you type.
+- 3. Download the PDF. Your browser builds the file on your device. With a free account you can also save the invoice, share a link or email it with the PDF attached.
+What the PDF looks like
+The invoice name, number and date are at the top, then who it is from and who it is for. Each line shows the quantity, unit, price and amount. The subtotal, tax, discount and total are at the bottom right, and your note with the payment details comes last. A long invoice runs on to more pages.
+Amounts follow the currency: 1.234,50 € for euros, $1,234.50 for US dollars. If the PDF’s font has no symbol for a currency, the three-letter code is printed instead, so nothing turns into an empty box.
+Want to see one first? Download a sample from the invoice templates.

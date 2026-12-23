@@ -1,0 +1,35 @@
+Hourly invoice template
+Use this when you bill for time: consulting, tutoring, repairs or contract work. Each line is one kind of work at one rate, and part hours are written as decimals so the sums check out.
+Free, with no account. The Excel file also opens in Google Sheets and LibreOffice.
+Sample, with made-up names and amounts
+Invoice
+Consulting, 1 to 15 December
+Number: INV-2026-0031
+Date: Dec 16, 2026
+From
+Okafor Consulting
+Unit 8, 220 Mill Road
+Bill to
+Northgate Logistics
+ap@example.com
+- Process review and interviews $1,035.00 11.5 hrs × $90.00
+- On-site workshop $480.00 4 hrs × $120.00
+- Travel time, half rate $78.75 1.75 hrs × $45.00
+| Item | Qty | Unit | Price | Total | 
+|---|---|---|---|---|
+| Process review and interviews | 11.5 | hrs | $90.00 | $1,035.00 | 
+| On-site workshop | 4 | hrs | $120.00 | $480.00 | 
+| Travel time, half rate | 1.75 | hrs | $45.00 | $78.75 | 
+Note
+Period: 1 to 15 December 2026. Timesheet available on request. Payment due within 30 days by bank transfer.
+Fill it in here
+The items and note are filled in as an example. Change them, add your name and your client’s, then download the PDF. No signup.
+Getting this invoice right
+- Turn minutes into decimals
+  Divide the minutes by 60. Fifteen minutes is 0.25, twenty is 0.33 and forty-five is 0.75. Writing 1.45 for an hour and 45 minutes undercharges you by 18 minutes.
+- Use one line per rate
+  Workshop, desk work and travel often cost different amounts. Separate lines show the client why the average rate looks higher or lower than they expected.
+- State the period covered
+  Put the dates in the invoice name or the note. It stops the same week being billed twice and lets the client match the bill to their own records.
+- Round the same way every time
+  Pick a step, such as the nearest quarter hour, agree it before you start and keep to it on every invoice.

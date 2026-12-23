@@ -1,0 +1,30 @@
+Privacy policy
+Without an account, the invoice you type stays in your browser. With an account, your invoices are stored so you can come back to them, and you can delete everything at any time.
+Updated
+If you don’t have an account
+Your draft is kept in your own browser’s storage, and the PDF is made on your device. The draft is not sent to us. It stays until you press “Start over”, save it to an account or clear your browser data, so use “Start over” on a shared computer.
+Making a PDF downloads a font from the jsDelivr network, which sees your IP address as any web server does. It does not receive your invoice.
+If you have an account
+We store:
+- your name and email address, and your password in hashed form if you set one;
+- if you use Google to log in, your Google account ID, profile picture link and the login tokens Google issues;
+- your business name, address, tax ID, currency and number format, if you add them;
+- your invoices, including your clients’ names, email addresses and phone numbers, and what you billed;
+- for each login session, the IP address and browser type, to keep the account secure.
+A cookie keeps you logged in. We also read the country your request comes from to suggest a currency. We do not sell your data or show adverts.
+Who can see an invoice
+Only you, unless you share it. Anyone who has an invoice’s share link can open it and download the PDF without logging in, so treat the link like the document itself. Shared invoices ask search engines not to list them.
+Services that handle data for us
+| Service | What for | What it handles | 
+|---|---|---|
+| Vercel | Hosting and visit statistics | Requests to the site, including IP addresses, and page view counts | 
+| Neon | Database | Everything listed under “If you have an account” | 
+| Resend | Sending email | Account emails, and the invoice PDF and address when you email a client | 
+|  | Optional login | Your login, only if you choose Google | 
+| jsDelivr | Font for PDFs | Your IP address when your browser makes a PDF | 
+Your clients’ details
+You decide whose details go on an invoice and are responsible for having a good reason to use them. We use them only to show, store and send the invoices you make.
+Keeping and deleting data
+We keep account data until you delete it. Deleting an invoice removes it. Deleting your account in Settings removes your profile, settings and all invoices from the live database, and share links stop working. Emails already sent stay in the recipient’s inbox, and our service providers may keep logs and backups for a limited time.
+Questions and requests
+You can see, correct and download your data from your account. For anything else, including a request about data someone put on an invoice, use the contact page. If this policy changes, the date at the top changes too.

@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 111
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 66282
+Content-Type: text/html; charset=utf-8
+Date: Tue, 22 Dec 2026 20:39:46 GMT
+Etag: "1447987ddfd295337b3f1ae1cac1e59a"
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Matched-Path: /invoice-templates/freelance
+X-Nextjs-Prerender: 1
+X-Nextjs-Stale-Time: 300
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::9n9kf-1797971986063-84776e284a80
+

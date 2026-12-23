@@ -1,0 +1,45 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://invoice-engine.app/#organization",
+      "name": "Invoice Engine",
+      "url": "https://invoice-engine.app",
+      "logo": "https://invoice-engine.app/icon-512.png",
+      "founder": {
+        "@id": "https://invoice-engine.app/#creator"
+      },
+      "description": "Free online invoice generator for freelancers, shops and small businesses."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://invoice-engine.app/#website",
+      "name": "Invoice Engine",
+      "url": "https://invoice-engine.app",
+      "publisher": {
+        "@id": "https://invoice-engine.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://invoice-engine.app/#creator",
+      "name": "Dheeraj Panyam",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://invoice-engine.app/about",
+      "sameAs": [
+        "https://dheerajp.in",
+        "https://www.linkedin.com/in/dheerajpanyam",
+        "https://github.com/dheerajp45"
+      ],
+      "knowsAbout": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Prisma",
+        "Full-Stack Development"
+      ]
+    }
+  ]
+}

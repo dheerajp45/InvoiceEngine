@@ -1,0 +1,614 @@
+{
+  "data_source": "websearch_us_only + crawl; volumes unmeasured",
+  "keyword_opportunities": [
+    {
+      "keyword": "invoice by weight (price per kg) template",
+      "cluster": "Units and product sales",
+      "intent": "transactional",
+      "est_difficulty": "low",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Generic unit-price and export/customs templates; no dedicated per-kg page surfaced",
+      "recommended_action": "Create page with worked kg/dozen/box example and fillable form (or first expand product-sales)",
+      "target_url": "https://invoice-engine.app/invoice-templates/wholesale",
+      "target_is_new": true
+    },
+    {
+      "keyword": "wholesale invoice format (weight and dozen)",
+      "cluster": "Units and product sales",
+      "intent": "commercial",
+      "est_difficulty": "low",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Vendor template pages, an order-form guide and Wikipedia; no mixed-unit template surfaced",
+      "recommended_action": "Build into the same new wholesale page; do not make a second URL",
+      "target_url": "https://invoice-engine.app/invoice-templates/wholesale",
+      "target_is_new": true
+    },
+    {
+      "keyword": "product sales invoice template",
+      "cluster": "Units and product sales",
+      "intent": "transactional",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Template vendors with Word/Excel/PDF downloads",
+      "recommended_action": "Improve existing page; link to the wholesale page",
+      "target_url": "https://invoice-engine.app/invoice-templates/product-sales",
+      "target_is_new": false
+    },
+    {
+      "keyword": "how to invoice in a foreign currency",
+      "cluster": "International",
+      "intent": "informational",
+      "est_difficulty": "medium",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Invoicing-vendor blogs, several small; no official sources in results",
+      "recommended_action": "Create guide (ISO code, rate risk, fees, note wording)",
+      "target_url": "https://invoice-engine.app/invoice-in-foreign-currency",
+      "target_is_new": true
+    },
+    {
+      "keyword": "invoice generator multiple currencies no signup",
+      "cluster": "International",
+      "intent": "transactional",
+      "est_difficulty": "medium",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Small tools advertising 20 to 150+ currencies",
+      "recommended_action": "Add a currency section with number-format examples; link from guide",
+      "target_url": "https://invoice-engine.app/free-invoice-generator",
+      "target_is_new": false
+    },
+    {
+      "keyword": "invoice without VAT / not tax registered",
+      "cluster": "Tax status",
+      "intent": "informational",
+      "est_difficulty": "medium",
+      "opportunity": "high",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "UK-heavy accounting and software blogs, template pages",
+      "recommended_action": "Create country-neutral guide with fillable example (tax left blank)",
+      "target_url": "https://invoice-engine.app/invoice-without-tax-registration",
+      "target_is_new": true
+    },
+    {
+      "keyword": "non GST / non VAT invoice template",
+      "cluster": "Tax status",
+      "intent": "transactional",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Template pages surfaced in the not-registered query; not searched on its own",
+      "recommended_action": "Section and example inside the same new page; no GST fields claimed",
+      "target_url": "https://invoice-engine.app/invoice-without-tax-registration",
+      "target_is_new": true
+    },
+    {
+      "keyword": "free invoice generator no sign up",
+      "cluster": "Generator",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "At least 10 dedicated tool pages; many are exact-match",
+      "recommended_action": "Keep as primary for this page; add proof and unit/currency differentiators",
+      "target_url": "https://invoice-engine.app/free-invoice-generator",
+      "target_is_new": false
+    },
+    {
+      "keyword": "free invoice generator",
+      "cluster": "Generator",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Head term; not searched on its own, judged from adjacent queries",
+      "recommended_action": "Keep on homepage; do not expect early ranking",
+      "target_url": "https://invoice-engine.app/",
+      "target_is_new": false
+    },
+    {
+      "keyword": "pdf invoice generator no signup",
+      "cluster": "Generator",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Same tool SERP as no-signup query (inferred)",
+      "recommended_action": "Keep; differentiate from free-invoice-generator or consolidate if neither earns impressions",
+      "target_url": "https://invoice-engine.app/pdf-invoice-generator",
+      "target_is_new": false
+    },
+    {
+      "keyword": "invoice generator for freelancers",
+      "cluster": "Freelance",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Ruul, Keeper and many tool pages",
+      "recommended_action": "Deepen with currency, hourly and fixed-price examples and a fillable form",
+      "target_url": "https://invoice-engine.app/invoice-generator-for-freelancers",
+      "target_is_new": false
+    },
+    {
+      "keyword": "freelance invoice template",
+      "cluster": "Freelance",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Not searched on its own; vendor templates seen in freelancer query",
+      "recommended_action": "Keep and interlink with freelancer page",
+      "target_url": "https://invoice-engine.app/invoice-templates/freelance",
+      "target_is_new": false
+    },
+    {
+      "keyword": "hourly invoice template for consultants",
+      "cluster": "Hourly and consulting",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "10 vendor template pages with Word/Excel/PDF",
+      "recommended_action": "Add consultant example to existing page; no new consulting URL yet",
+      "target_url": "https://invoice-engine.app/invoice-templates/hourly",
+      "target_is_new": false
+    },
+    {
+      "keyword": "how to write hours and minutes on an invoice",
+      "cluster": "Hourly and consulting",
+      "intent": "informational",
+      "est_difficulty": "low",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Not SERP-checked; question already in the hourly template FAQ",
+      "recommended_action": "Expand answer with a minutes-to-decimal table",
+      "target_url": "https://invoice-engine.app/invoice-templates/hourly",
+      "target_is_new": false
+    },
+    {
+      "keyword": "invoice number format",
+      "cluster": "Invoicing how-to",
+      "intent": "informational",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Nine dedicated guides incl. invoice-generator.com",
+      "recommended_action": "Add format table to existing how-to; no new URL",
+      "target_url": "https://invoice-engine.app/how-to-create-an-invoice",
+      "target_is_new": false
+    },
+    {
+      "keyword": "how to send an invoice by email",
+      "cluster": "Invoicing how-to",
+      "intent": "informational",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Zoom, Shopify, Invoice Simple and many template posts",
+      "recommended_action": "Later: short guide tied to PDF-attached email; skip now",
+      "target_url": "https://invoice-engine.app/how-to-create-an-invoice",
+      "target_is_new": false
+    },
+    {
+      "keyword": "how to create an invoice",
+      "cluster": "Invoicing how-to",
+      "intent": "informational",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Head term; not searched on its own",
+      "recommended_action": "Keep as hub for how-to cluster",
+      "target_url": "https://invoice-engine.app/how-to-create-an-invoice",
+      "target_is_new": false
+    },
+    {
+      "keyword": "invoice vs receipt",
+      "cluster": "Invoicing how-to",
+      "intent": "informational",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Not searched",
+      "recommended_action": "Keep; no added investment",
+      "target_url": "https://invoice-engine.app/invoice-vs-receipt",
+      "target_is_new": false
+    },
+    {
+      "keyword": "free invoice template excel",
+      "cluster": "Templates",
+      "intent": "transactional",
+      "est_difficulty": "high",
+      "opportunity": "low",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": false,
+      "serp_features": "Template vendors dominate related queries (inferred)",
+      "recommended_action": "Expand thin hub (299 words) with a comparison of the three templates",
+      "target_url": "https://invoice-engine.app/invoice-templates",
+      "target_is_new": false
+    },
+    {
+      "keyword": "Invoice Engine invoice generator",
+      "cluster": "Brand",
+      "intent": "navigational",
+      "est_difficulty": "medium",
+      "opportunity": "medium",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "current_ranking": null,
+      "serp_checked": true,
+      "serp_features": "Site appears; similarly named invoice-engine.com free generator also appears, plus an unrelated ClawHub skill",
+      "recommended_action": "Use consistent \"Invoice Engine (invoice-engine.app)\" naming in About and schema",
+      "target_url": "https://invoice-engine.app/",
+      "target_is_new": false
+    }
+  ],
+  "paa_and_questions": [
+    {
+      "question": "Do I need an account to create an invoice?",
+      "source_type": "inferred_question",
+      "intent": "transactional",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "https://invoice-engine.app/",
+      "serp_format": "FAQ",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "Is the invoice generator really free, with no watermark?",
+      "source_type": "inferred_question",
+      "intent": "commercial",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "partly (free yes; watermark not addressed in extracted FAQ)",
+      "target_url": "https://invoice-engine.app/free-invoice-generator",
+      "serp_format": "FAQ",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "Where is my invoice data stored without an account?",
+      "source_type": "inferred_question",
+      "intent": "commercial",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "yes",
+      "target_url": "https://invoice-engine.app/free-invoice-generator",
+      "serp_format": "FAQ",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "Can I add my logo?",
+      "source_type": "inferred_question",
+      "intent": "commercial",
+      "funnel_stage": "BOFU",
+      "answered_on_site": "not in extracted FAQs; feature not built, so answer honestly",
+      "target_url": "https://invoice-engine.app/free-invoice-generator",
+      "serp_format": "FAQ",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "Which currency should I invoice a foreign client in?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "partly (short freelancer-page section)",
+      "target_url": "https://invoice-engine.app/invoice-in-foreign-currency",
+      "serp_format": "H2 guide",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "Who pays bank and exchange fees on an international invoice?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "partly (freelancer page note wording)",
+      "target_url": "https://invoice-engine.app/invoice-in-foreign-currency",
+      "serp_format": "short paragraph + note wording",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "What do I put on an invoice if I am not VAT or tax registered?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "no",
+      "target_url": "https://invoice-engine.app/invoice-without-tax-registration",
+      "serp_format": "checklist",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "Can one invoice mix kilos, boxes and pieces?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes",
+      "target_url": "https://invoice-engine.app/invoice-templates/product-sales",
+      "serp_format": "worked table",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "How do I price goods sold by weight on an invoice?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partly",
+      "target_url": "https://invoice-engine.app/invoice-templates/wholesale",
+      "serp_format": "worked table",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "How should I number invoices?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "TOFU",
+      "answered_on_site": "yes",
+      "target_url": "https://invoice-engine.app/how-to-create-an-invoice",
+      "serp_format": "format table",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "How do I write 1 hour 30 minutes on an invoice?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "yes",
+      "target_url": "https://invoice-engine.app/invoice-templates/hourly",
+      "serp_format": "conversion table",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    },
+    {
+      "question": "What should the email say when sending an invoice?",
+      "source_type": "inferred_question",
+      "intent": "informational",
+      "funnel_stage": "MOFU",
+      "answered_on_site": "partly (brief line only in how-to)",
+      "target_url": "https://invoice-engine.app/how-to-create-an-invoice",
+      "serp_format": "copyable template",
+      "data_source": "question_mining_fallback (WebSearch exposes no PAA boxes; phrased from result titles, competitor FAQs and on-site copy; no autocomplete)"
+    }
+  ],
+  "competitor_comparison": {
+    "selection_method": "Organic results seen in the US-only WebSearch category queries, then page fetched once. freeinvoicepdf.org was also selected but returned HTTP 403. Vendor claims, not tested.",
+    "competitors": [
+      "easyinvoicepdf.com",
+      "ruul.io",
+      "invoices.tools"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Landing pages",
+        "target": "5 guides, 3 templates, template hub",
+        "easyinvoicepdf.com": "Country, language, niche, proforma and template pages plus 6 guides",
+        "ruul.io": "Templates hub, format pages, niche templates, other tools",
+        "invoices.tools": "5 niche templates, quote and receipt generators, include-on-invoice guide"
+      },
+      {
+        "dimension": "Depth of main tool page (words)",
+        "target": "722 (/free-invoice-generator), 1177 (home)",
+        "easyinvoicepdf.com": "about 2000+ (estimate), 13 FAQs",
+        "ruul.io": "long: builder, guide, about 13 FAQs",
+        "invoices.tools": "moderate, 12 FAQs"
+      },
+      {
+        "dimension": "Proof",
+        "target": "Named developer only; no usage proof (none exists)",
+        "easyinvoicepdf.com": "1.1k GitHub stars, open source, directory badges",
+        "ruul.io": "Own report, GOV.UK/IRS citations, dated update",
+        "invoices.tools": "Local-processing claim; no testimonials or counts"
+      },
+      {
+        "dimension": "Schema",
+        "target": "Organization, WebSite, SoftwareApplication, FAQPage, Article, BreadcrumbList",
+        "easyinvoicepdf.com": "not inspected",
+        "ruul.io": "not inspected",
+        "invoices.tools": "not inspected"
+      },
+      {
+        "dimension": "Tools and assets",
+        "target": "Any unit, 150+ currencies, PDF, share link and email (account), Excel templates; no logo",
+        "easyinvoicepdf.com": "Logo, 122 currencies, 13 PDF languages, no-account share link",
+        "ruul.io": "Logo, 8 designs, Word/Excel/Docs, reminders, status",
+        "invoices.tools": "Logo, about 30-40 currencies, installments, CSV, no-account share link"
+      },
+      {
+        "dimension": "Pricing clarity",
+        "target": "Free; no pricing claims beyond that",
+        "easyinvoicepdf.com": "Free, no premium tier, no ads",
+        "ruul.io": "Generator free; payment service fees not stated on page",
+        "invoices.tools": "Free; may show ads around editor"
+      }
+    ],
+    "differentiators": "Free-form units with per-unit pricing, 150+ currencies with home number formats, and server-side email with PDF attached. \"No sign-up\" and \"free\" are table stakes. Do not claim no-account sharing or email: both need an account."
+  },
+  "content_gaps": [
+    {
+      "topic": "Selling by weight, dozen, box (wholesale)",
+      "gap_type": "missing page",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Matches a real product strength; no dedicated page surfaced for it",
+      "recommended_format": "template page with fillable form and Excel/PDF",
+      "priority": "P1",
+      "effort": "medium"
+    },
+    {
+      "topic": "Invoicing in a foreign currency",
+      "gap_type": "shallow coverage",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "Core audience is international; only a short freelancer section today",
+      "recommended_format": "guide with worked examples and note wording",
+      "priority": "P1",
+      "effort": "medium"
+    },
+    {
+      "topic": "Invoice when not tax/VAT registered",
+      "gap_type": "missing topic",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Common for freelancers and small traders; country-neutral version possible",
+      "recommended_format": "guide plus fillable example",
+      "priority": "P1",
+      "effort": "medium"
+    },
+    {
+      "topic": "Currency and unit proof on generator page",
+      "gap_type": "on-page differentiation",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Head tool SERP is crowded with near-identical claims",
+      "recommended_format": "examples table and screenshots",
+      "priority": "P2",
+      "effort": "low"
+    },
+    {
+      "topic": "Hours/minutes conversion",
+      "gap_type": "long-tail depth",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Already answered briefly; cheap to deepen",
+      "recommended_format": "table on hourly template",
+      "priority": "P2",
+      "effort": "low"
+    },
+    {
+      "topic": "Templates hub depth",
+      "gap_type": "thin page (299 words)",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Hub should route visitors to the right template",
+      "recommended_format": "comparison table",
+      "priority": "P2",
+      "effort": "low"
+    },
+    {
+      "topic": "Invoice email wording",
+      "gap_type": "missing guidance",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "Supports email feature but SERP is strong",
+      "recommended_format": "copyable section on how-to page",
+      "priority": "P3",
+      "effort": "low"
+    },
+    {
+      "topic": "External mentions and reviews",
+      "gap_type": "authority",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "New domain; competitors show stars or listings. Do not invent proof",
+      "recommended_format": "honest directory listings, only if the owner chooses",
+      "priority": "P2",
+      "effort": "medium"
+    }
+  ],
+  "category_findings": {
+    "category": "Content and keyword clustering",
+    "limits": "12 WebSearch queries (US-only) and 3 competitor fetches succeeded. No volumes, difficulty scores, positions or PAA boxes. Difficulty and opportunity are qualitative judgments. Rows with serp_checked=false were not searched.",
+    "findings": [
+      {
+        "severity": "medium",
+        "title": "Three pages share the free / no-signup generator intent",
+        "detail": "/, /free-invoice-generator and /pdf-invoice-generator overlap (titles and FAQs). Possible cannibalization; not measured with SERP overlap or GSC.",
+        "recommendation": "Assign one primary each: / = free invoice generator; /free-invoice-generator = no sign up; /pdf-invoice-generator = PDF. Review in GSC after 3 months; consolidate if one gets no impressions."
+      },
+      {
+        "severity": "medium",
+        "title": "Product strength in units is only covered by one template page",
+        "detail": "No page targets weight or wholesale invoicing.",
+        "recommendation": "Add the wholesale/per-kg page."
+      },
+      {
+        "severity": "low",
+        "title": "Brand name collides with invoice-engine.com",
+        "detail": "A same-named free invoice generator on .com appeared in the brand query. Ownership link unknown.",
+        "recommendation": "Keep the .app domain in brand mentions."
+      },
+      {
+        "severity": "info",
+        "title": "Competitor table stakes not in the product",
+        "detail": "Logo upload is offered by all three competitors and is not built. PRODUCT.md lists no due-date field.",
+        "recommendation": "Do not target \"with logo\" queries. Treat due date as a product question for the owner."
+      }
+    ],
+    "hub_spoke": {
+      "hub": "https://invoice-engine.app/how-to-create-an-invoice",
+      "spokes": [
+        "https://invoice-engine.app/invoice-in-foreign-currency",
+        "https://invoice-engine.app/invoice-without-tax-registration",
+        "https://invoice-engine.app/invoice-templates/wholesale",
+        "https://invoice-engine.app/invoice-templates/hourly"
+      ],
+      "links": "Each spoke links to and from the hub, to the template hub, and to /free-invoice-generator. Grouping is editorial, not SERP-overlap verified."
+    }
+  }
+}

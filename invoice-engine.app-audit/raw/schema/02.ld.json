@@ -1,0 +1,73 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 1792,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 1792,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I really download the PDF without signing up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Fill in the form on this page and press Download PDF. The file is made in your browser, and we do not ask for an email address."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my invoice kept if I have no account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In this browser, on this device. It is still there when you come back, but clearing your browser data removes it, and it does not appear on your other devices. A free account stores it for you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this online invoice generator completely free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, Invoice Engine is free to use. You can create, edit, duplicate, download PDF invoices, and share client links without paying for a subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I save my business details for future invoices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With a free account, yes. Your business settings store your business name, address, tax ID, and preferred currency. Every new invoice automatically pulls those details so you never have to retype them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do clients receive my invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without an account, download the PDF and send it however you like. With a free account you can also copy a read-only share link, or email the invoice from Invoice Engine with the PDF attached."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Invoice Engine work for international clients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, you choose from 150+ currencies on each invoice, and amounts are written the way that currency is normally read."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

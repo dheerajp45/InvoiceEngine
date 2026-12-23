@@ -1,0 +1,24 @@
+{
+ "category": "visual_mobile_images",
+ "date": "2026-12-23",
+ "images_score": 90,
+ "supplementary": {"visual_mobile": {
+   "pages_checked": ["/","/free-invoice-generator","/how-to-create-an-invoice","/invoice-templates/freelance"],
+   "horizontal_overflow": {"below_369px": true, "at_375_768_1366_1920": false},
+   "wcag_258_target_failures": 0,
+   "inputs_under_16px": true,
+   "above_fold_primary_cta_visible": {"desktop": true, "mobile": true}
+ }},
+ "findings": [
+  {"severity":"High","title":"Header overflows below 369px on all pages","fix":"Shrink or hide header items under 380px"},
+  {"severity":"Medium","title":"Form fields under 16px trigger iOS focus zoom","fix":"16px inputs on mobile"},
+  {"severity":"Low","title":"Comparison table second column off-screen on mobile (generator)","fix":"Stack or add scroll cue"},
+  {"severity":"Low","title":"Try it and FAQ missing from mobile header","fix":"Optional menu"},
+  {"severity":"Low","title":"Clipped shadow edge on homepage hero mockup (desktop)","fix":"Remove clipping"},
+  {"severity":"Low","title":"Much mobile text at 14px or smaller","fix":"16px running copy"},
+  {"severity":"Low","title":"Generator form starts below the fold on mobile","fix":"Tighten intro"},
+  {"severity":"Low","title":"OG image 233KB PNG at 1197x630","fix":"Compress, use 1200x630"},
+  {"severity":"Low","title":"No template preview images for image search","fix":"Add preview image with alt per template"},
+  {"severity":"Info","title":"20px text links pass 2.5.8 by spacing but are small","fix":"Add padding"}
+ ]
+}

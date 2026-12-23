@@ -1,0 +1,84 @@
+{
+  "status": "success",
+  "data": {
+    "target_url": "https://invoice-engine.app/",
+    "summary": {
+      "total": 4,
+      "verified": 2,
+      "lost": 0,
+      "moved": 0,
+      "link_removed": 2,
+      "unverifiable_js": 0,
+      "exists": 0,
+      "server_error": 0,
+      "error": 0
+    },
+    "results": [
+      {
+        "source_url": "https://dheerajp.in/projects",
+        "target_url": "https://invoice-engine.app/",
+        "status": "verified",
+        "http_status": 200,
+        "target_found": true,
+        "anchor_text": "Live site for Invoice Engine",
+        "rel_attributes": [
+          "noopener",
+          "noreferrer"
+        ],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": null,
+        "match_type": "exact_url"
+      },
+      {
+        "source_url": "https://dheerajp.in/blog",
+        "target_url": "https://invoice-engine.app/",
+        "status": "link_removed",
+        "http_status": 200,
+        "target_found": false,
+        "anchor_text": null,
+        "rel_attributes": [],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": null
+      },
+      {
+        "source_url": "https://dheerajp.in/blog/backend-engineering-fundamentals",
+        "target_url": "https://invoice-engine.app/",
+        "status": "link_removed",
+        "http_status": 200,
+        "target_found": false,
+        "anchor_text": null,
+        "rel_attributes": [],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": null
+      },
+      {
+        "source_url": "https://github.com/dheerajp45",
+        "target_url": "https://invoice-engine.app/",
+        "status": "verified",
+        "http_status": 200,
+        "target_found": true,
+        "anchor_text": "Invoice Engine",
+        "rel_attributes": [
+          "nofollow"
+        ],
+        "link_context": null,
+        "page_nofollow": false,
+        "redirect_url": null,
+        "error": null,
+        "match_type": "exact_url"
+      }
+    ]
+  },
+  "error": null,
+  "metadata": {
+    "source": "verify_crawler",
+    "head_only": false,
+    "timestamp": "2026-12-22T20:41:00Z"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "url": "https://invoice-engine.app/",
+  "status_code": 200,
+  "render_error": null,
+  "html_findings": {
+    "real_buttons": 6,
+    "real_anchors": 29,
+    "div_onclick_widgets": 0,
+    "semantic_landmarks": 16,
+    "inputs_without_aria": 13,
+    "inputs_without_label": 0
+  },
+  "a11y_findings": {
+    "tree_present": true,
+    "total_nodes": 1209,
+    "interactive_nodes": 45,
+    "role_button": 7,
+    "role_link": 28,
+    "role_generic": 53,
+    "unnamed_interactive": 0
+  },
+  "score": 100,
+  "score_status": "complete",
+  "partial": false,
+  "partial_reasons": [],
+  "issues": []
+}

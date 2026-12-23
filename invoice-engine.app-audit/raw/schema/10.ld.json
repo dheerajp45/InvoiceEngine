@@ -1,0 +1,83 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 1335,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 916,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can one invoice mix kilos, boxes and pieces?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each line has its own unit and price per unit, and quantities can be decimals, such as 12.5 kg."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the discount taken off before or after tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In this template both are percentages of the subtotal, so 10% tax and a 5% discount on 100 comes to 105. If your rules need tax on the discounted price, reduce the unit prices and leave the discount at 0%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a sales invoice and a delivery note?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A delivery note lists what was handed over and usually shows no prices. A sales invoice asks for payment and shows the price of each item, tax and the total."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 419,
+      "valid": true,
+      "types": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://invoice-engine.app"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Invoice templates",
+            "item": "https://invoice-engine.app/invoice-templates"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Product sales invoice template",
+            "item": "https://invoice-engine.app/invoice-templates/product-sales"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Invoice Engine",
+  "url": "https://invoice-engine.app",
+  "description": "Make an invoice and download the PDF with no signup. Any unit, 150+ currencies. A free account adds saved invoices, share links and email.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@id": "https://invoice-engine.app/#creator"
+  },
+  "publisher": {
+    "@id": "https://invoice-engine.app/#organization"
+  },
+  "@id": "https://invoice-engine.app/#app",
+  "image": "https://invoice-engine.app/og-image.png",
+  "isAccessibleForFree": true,
+  "featureList": [
+    "Download an invoice as a PDF without an account",
+    "150+ currencies",
+    "Free-text units with a price per unit",
+    "Tax and discount calculation",
+    "Read-only share links with a free account",
+    "Email invoices with the PDF attached with a free account"
+  ]
+}

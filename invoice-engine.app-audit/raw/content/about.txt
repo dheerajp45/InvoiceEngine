@@ -1,0 +1,11 @@
+About Invoice Engine
+Invoice Engine turns finished work or a sale into a clear invoice in about a minute. It is free, and you can make a PDF without an account.
+Updated
+Who builds it
+Invoice Engine is built and run by Dheeraj Panyam, a full-stack developer. It is a one-person project. See my other work at dheerajp.in, or find me on LinkedIn and GitHub.
+What it does
+You list what you sold as a quantity, a unit and a price per unit. It works out the lines, tax, discount and total in any of 150+ currencies, and gives you a PDF. With a free account you can also save invoices, share a read-only link and email the PDF to a client.
+What it doesn’t do
+It does not take payments, track who has paid, send reminders or keep your books. It cannot tell you which tax rules apply to you. If you need those, use accounting software or ask an accountant.
+How the guides are written
+The guides explain invoicing in general terms and describe how this app behaves. Where a guide says what an invoice must contain by law, it names the country and links to the government page. Something wrong or out of date? Tell me.

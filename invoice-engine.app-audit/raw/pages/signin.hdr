@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Age: 0
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+Date: Tue, 22 Dec 2026 20:40:05 GMT
+Link: </_next/static/media/f7aa21714c1c53f8-s.p.0-95eo-012xnf.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </logo-icon-landing.svg>; rel=preload; as="image"
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Matched-Path: /signin
+X-Powered-By: Next.js
+X-Vercel-Cache: MISS
+X-Vercel-Id: bom1::iad1::fqfdf-1797972005215-def974aee85e
+Transfer-Encoding: chunked
+

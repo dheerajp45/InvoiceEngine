@@ -1,0 +1,92 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 2058,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 690,
+      "valid": true,
+      "types": [
+        "Article",
+        "Organization",
+        "Person"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How to Create an Invoice (Step-by-Step)",
+        "description": "How to write an invoice step by step, with a worked example, what the law can require and mistakes that delay payment.",
+        "mainEntityOfPage": "https://invoice-engine.app/how-to-create-an-invoice",
+        "image": "https://invoice-engine.app/og-image.png",
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "name": "Dheeraj Panyam",
+          "url": "https://invoice-engine.app/about",
+          "sameAs": [
+            "https://dheerajp.in"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://invoice-engine.app/#organization",
+          "name": "Invoice Engine",
+          "url": "https://invoice-engine.app"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 1368,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What must be included on a professional invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A professional invoice should include your business name and contact details, your client’s details, a unique invoice number, the invoice date, an itemized list of goods or services with prices, applicable taxes or discounts, the total amount due, and payment instructions in the notes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I number my invoices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a simple sequential format that never repeats, such as INV-2026-001, INV-2026-002, and so on. Consistent numbering makes it easy for both you and your client to reference specific bills later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I send an invoice as a PDF or a web link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both work well together. A secure read-only web link lets your client view the invoice immediately on any device, while a PDF copy gives them a fixed document to download for their records."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit an invoice if I spot a mistake?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in Invoice Engine you can open any saved invoice from your dashboard, update line items, dates, or notes, and immediately download an updated PDF."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

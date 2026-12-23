@@ -1,0 +1,268 @@
+{
+ "supplementary": {
+  "sxo": {
+   "date": "2026-12-23",
+   "serp_source": "WebSearch (US-only; positions not verified)",
+   "site_in_results": false,
+   "sxo_gap_score": 60,
+   "score_scope": "homepage / free invoice generator",
+   "dimensions": {
+    "page_type": [
+     10,
+     15
+    ],
+    "content_depth": [
+     12,
+     15
+    ],
+    "ux": [
+     10,
+     15
+    ],
+    "schema": [
+     12,
+     15
+    ],
+    "media": [
+     6,
+     15
+    ],
+    "authority": [
+     4,
+     15
+    ],
+    "freshness": [
+     6,
+     10
+    ]
+   },
+   "page_types": [
+    {
+     "keyword": "free invoice generator",
+     "serp_type": "Tool",
+     "consensus": "10/10",
+     "url": "/",
+     "verdict": "MEDIUM"
+    },
+    {
+     "keyword": "invoice generator no sign up",
+     "serp_type": "Tool",
+     "consensus": "10/10",
+     "url": "/free-invoice-generator",
+     "verdict": "ALIGNED"
+    },
+    {
+     "keyword": "freelance invoice template",
+     "serp_type": "Hybrid template page",
+     "consensus": "7/10",
+     "url": "/invoice-templates/freelance",
+     "verdict": "ALIGNED"
+    },
+    {
+     "keyword": "how to create an invoice",
+     "serp_type": "Blog/guide",
+     "consensus": "7/9",
+     "url": "/how-to-create-an-invoice",
+     "verdict": "ALIGNED"
+    },
+    {
+     "keyword": "invoice vs receipt",
+     "serp_type": "Comparison explainer",
+     "consensus": "9/9",
+     "url": "/invoice-vs-receipt",
+     "verdict": "ALIGNED"
+    }
+   ],
+   "findings": [
+    {
+     "id": "HIGH-1",
+     "severity": "HIGH",
+     "title": "No due date field",
+     "evidence": "Form lacks it; Portant and Wave include due date",
+     "fix": "Add optional due date",
+     "product_change": true
+    },
+    {
+     "id": "HIGH-2",
+     "severity": "HIGH",
+     "title": "No client address field",
+     "evidence": "Bill to has name and email only; our how-to cites GOV.UK requiring customer address",
+     "fix": "Add optional client address",
+     "product_change": true
+    },
+    {
+     "id": "HIGH-3",
+     "severity": "HIGH",
+     "title": "No third-party trust signals; absent from sampled results",
+     "evidence": "No reviews or mentions; Portant shows G2 rating",
+     "fix": "Earn mentions; target narrower queries; invent nothing",
+     "product_change": false
+    },
+    {
+     "id": "MEDIUM-1",
+     "severity": "MEDIUM",
+     "title": "Homepage tool about 1.5 screens down",
+     "evidence": "Full-page capture: form starts ~1600px at 1920x1080",
+     "fix": "Move form into or directly under hero",
+     "product_change": false
+    },
+    {
+     "id": "MEDIUM-2",
+     "severity": "MEDIUM",
+     "title": "'No watermark' never stated",
+     "evidence": "Recurring in competitor titles; absent from 7 rendered pages",
+     "fix": "Verify a PDF, then say it",
+     "product_change": false
+    },
+    {
+     "id": "MEDIUM-3",
+     "severity": "MEDIUM",
+     "title": "Same tool on three pages (overlap risk, unconfirmed)",
+     "evidence": "/, /free-invoice-generator, /pdf-invoice-generator",
+     "fix": "Keep copy distinct; check Search Console",
+     "product_change": false
+    },
+    {
+     "id": "MEDIUM-4",
+     "severity": "MEDIUM",
+     "title": "Freelance template formats and variants thin",
+     "evidence": "Excel + sample PDF vs Wave's 5 variants and Word/Docs",
+     "fix": "Add blank PDF, Word, more examples",
+     "product_change": false
+    },
+    {
+     "id": "MEDIUM-5",
+     "severity": "MEDIUM",
+     "title": "Invoice vs receipt misses 'bill' and is shallow",
+     "evidence": "767 words vs Sage ~2000+",
+     "fix": "Add bill and paid-invoice answers, receipt example",
+     "product_change": false
+    },
+    {
+     "id": "LOW-1",
+     "severity": "LOW",
+     "title": "No Net terms table on how-to",
+     "evidence": "Sampled guides cover terms",
+     "fix": "Add table",
+     "product_change": false
+    },
+    {
+     "id": "LOW-2",
+     "severity": "LOW",
+     "title": "No SoftwareApplication schema on generator/template pages",
+     "evidence": "Parsed schema",
+     "fix": "Add schema",
+     "product_change": false
+    },
+    {
+     "id": "LOW-3",
+     "severity": "LOW",
+     "title": "No author/date or near-button privacy line on generator pages",
+     "evidence": "Rendered pages",
+     "fix": "Add",
+     "product_change": false
+    },
+    {
+     "id": "LOW-4",
+     "severity": "LOW",
+     "title": "Header 'Get started' competes with no-signup",
+     "evidence": "Rendered header",
+     "fix": "Review CTA",
+     "product_change": false
+    }
+   ],
+   "product_decisions": [
+    "logo upload",
+    "alternative designs",
+    "payment processing/status/recurring",
+    "structured GST fields",
+    "fixed-amount discount"
+   ],
+   "personas": [
+    {
+     "name": "Brand-conscious owner",
+     "url": "/",
+     "scores": [
+      8,
+      10,
+      10,
+      8
+     ],
+     "total": 36
+    },
+    {
+     "name": "Generator comparer",
+     "url": "/",
+     "scores": [
+      20,
+      15,
+      12,
+      19
+     ],
+     "total": 66
+    },
+    {
+     "name": "Receipt-or-invoice asker",
+     "url": "/invoice-vs-receipt",
+     "scores": [
+      18,
+      23,
+      16,
+      14
+     ],
+     "total": 71
+    },
+    {
+     "name": "Freelancer template seeker",
+     "url": "/invoice-templates/freelance",
+     "scores": [
+      20,
+      21,
+      13,
+      21
+     ],
+     "total": 75
+    },
+    {
+     "name": "First-time invoicer",
+     "url": "/how-to-create-an-invoice",
+     "scores": [
+      21,
+      21,
+      17,
+      20
+     ],
+     "total": 79
+    },
+    {
+     "name": "No-signup one-off biller",
+     "url": "/free-invoice-generator",
+     "scores": [
+      23,
+      21,
+      14,
+      22
+     ],
+     "total": 80
+    }
+   ],
+   "limitations": [
+    "US-only WebSearch",
+    "SERP features not observable",
+    "No volume or position data",
+    "PSI quota error",
+    "Downloads and signed-in screens not inspected"
+   ]
+  }
+ },
+ "question_signals": {
+  "method": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+  "questions": [
+   "What must a freelance invoice include?",
+   "What due date and payment terms should I use?",
+   "Can an invoice be used as a receipt?",
+   "Invoice vs bill vs receipt?",
+   "Which generator has logo, due date and no watermark?"
+  ]
+ }
+}

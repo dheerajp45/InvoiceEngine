@@ -1,0 +1,36 @@
+Product sales invoice template
+Use this to bill goods: wholesale orders, market stock or made-to-order products. Each line has its own unit, so kilos, boxes and single pieces can sit on the same invoice.
+Free, with no account. The Excel file also opens in Google Sheets and LibreOffice.
+Sample, with made-up names and amounts
+Invoice
+Wholesale order 1182
+Number: INV-2026-0207
+Date: Dec 21, 2026
+From
+Hillside Roasters
+3 Station Yard
+Tax ID: 00-000000 (example)
+Bill to
+Corner Table Bistro
+orders@example.com
+- House blend coffee beans $225.00 12.5 kg × $18.00
+- Paper filters, size 4 $45.00 6 box × $7.50
+- Ceramic dripper $48.00 2 pcs × $24.00
+| Item | Qty | Unit | Price | Total | 
+|---|---|---|---|---|
+| House blend coffee beans | 12.5 | kg | $18.00 | $225.00 | 
+| Paper filters, size 4 | 6 | box | $7.50 | $45.00 | 
+| Ceramic dripper | 2 | pcs | $24.00 | $48.00 | 
+Note
+Your order 1182, delivered 21 December 2026. Payment due within 7 days. Please report damaged goods within 48 hours of delivery.
+Fill it in here
+The items and note are filled in as an example. Change them, add your name and your client’s, then download the PDF. No signup.
+Getting this invoice right
+- Price the unit you actually count
+  If you weigh it, use kg. If you hand over boxes, use box. The customer checks the delivery against the invoice, so the two should be counted the same way.
+- Quote the customer’s order number
+  Put it in the invoice name or the note. Many buyers will not pay a bill they cannot match to an order.
+- Check how the discount and tax combine
+  This template works out tax and discount as percentages of the same subtotal. Some places require tax on the discounted price instead. If yours does, lower the unit prices and leave the discount at 0%.
+- Record the delivery date
+  The invoice date and the delivery date can differ, and some tax rules ask for both. Add the delivery date to the note.

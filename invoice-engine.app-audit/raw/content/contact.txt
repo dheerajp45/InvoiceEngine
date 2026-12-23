@@ -1,0 +1,10 @@
+Contact
+Questions, bug reports and corrections all go to the person who builds Invoice Engine.
+Updated
+Send a message
+Message Dheeraj Panyam on LinkedIn, or find me on GitHub. My own site is dheerajp.in.
+For a bug, say what you were doing, what you expected and which browser you use. Please don’t send passwords or a client’s private details.
+Things you can do yourself
+- Forgot your password? Reset it by email.
+- To get a copy of your invoices or delete your account, open Settings. You can download every invoice as a PDF first.
+- Received an invoice you don’t recognise? Contact the business named on it. Invoice Engine only makes the document and cannot cancel or refund it.

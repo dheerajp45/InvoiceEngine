@@ -1,0 +1,117 @@
+
+Skip to contentInvoice EngineTry itFAQLog inGet started
+Invoicing Guide
+How to Create an Invoice (Step-by-Step)
+By Dheeraj Panyam, who builds Invoice Engine · Updated 23 December 2026
+To create an invoice, list your business details, your client’s contact information, a unique invoice number, the issue date, itemized products or services, taxes or discounts, and the total amount due—then deliver it as a PDF or shareable link. The steps below follow that order, with a filled-in example after them.
+Make an invoice, no signupLearn about PDF export
+Step-by-step: creating a professional invoice
+1. Add your business header
+Put your business name, address, and any required tax ID at the top so the client knows immediately who is billing them.
+2. Include your client’s details
+List the client’s name or company, email address, and phone number. Accurate client info prevents delays in accounts payable.
+3. Assign a unique invoice number and date
+Every invoice needs a distinct identifier (for example, INV-2026-0042) and the issue date so both parties can track it easily.
+4. Itemize your work clearly
+Break work into clear line items with a short description, quantity, unit (such as hours, days, or items), and unit price.
+5. Calculate subtotal, tax, discounts, and total
+Show the subtotal first, then any tax percentage or discount, followed by a prominent final total in the agreed currency.
+6. Add payment instructions in notes
+Use the notes section to state your due date, bank or payment instructions, and a brief thank-you note.
+7. Export as PDF or share a secure link
+Send a clean PDF or read-only web link so the client can review and download the invoice without formatting issues.
+A filled-in example
+A designer bills the second milestone of a website, plus two hours of extra work. The names and amounts are made up.
+Invoice
+Website redesign, milestone 2
+Number: INV-2026-0014
+Date: Dec 23, 2026
+From
+Mara Lindqvist Design
+14 Harbour Street, Studio 3
+Bill to
+Bright Lane Café
+accounts@example.com
+Homepage and menu page design, approved 18 Dec
+$1,200.00
+1 × $1,200.00
+Extra revision round, agreed by email 12 Dec
+$130.00
+2 hrs × $65.00
+ | Item | Qty | Unit | Price | Total
+ | Homepage and menu page design, approved 18 Dec | 1 | | $1,200.00 | $1,200.00
+ | Extra revision round, agreed by email 12 Dec | 2 | hrs | $65.00 | $130.00
+Subtotal$1,330.00
+Tax (0%)$0.00
+Discount (0%)-$0.00
+Total$1,330.00
+Note
+Milestone 1 was billed and paid on INV-2026-0009.
+Payment due within 14 days by bank transfer.
+Please use the invoice number as the payment reference.
+The sums: 1 × $1,200.00 is $1,200.00, and 2 hrs × $65.00 is $130.00, so the subtotal is $1,330.00. With no tax or discount, that is also the total. If this designer charged 10% tax, the invoice would add $133.00 and come to $1,463.00. You can use this example as a template.
+What the law can require
+The rules depend on where you trade and whether you are registered for tax, so check with your own tax authority. Three examples:
+United Kingdom. An invoice must show a unique number, your name, address and contact details, the customer’s name and address, what you are charging for, the supply date, the invoice date, the amounts, VAT if it applies, and the total. Sole traders and limited companies have extra rules (GOV.UK).
+European Union. A VAT-registered business selling to another business normally has to issue a VAT invoice showing its VAT number and the VAT charged, with exceptions for some cross-border sales (Your Europe).
+United States. The IRS treats invoices as supporting documents for your income and expenses, and says to keep them in an orderly, safe place (IRS).
+Invoice Engine has no separate boxes for the client’s address or the supply date. If you need them, put them in the note.
+Payment terms you can copy
+“Payment due within 14 days of the invoice date.”
+“Please pay by bank transfer, using the invoice number as the reference.”
+“50% deposit due before work starts. The rest is due on delivery.”
+Agree the terms before you start. An invoice is a poor place for a client to see them for the first time.
+Mistakes that delay payment
+Sending it to the wrong person. Ask who pays the bills. It is often not the person you worked with.
+Leaving out the client’s reference. If they gave you an order number, put it on the invoice.
+Using a number twice. The second invoice can look like a copy of one already paid.
+Not saying how to pay. Put the bank details or payment method on the invoice itself.
+Quick pre-send invoice checklist
+Business name, address, and tax ID if you need one
+Client name and email address
+Unique sequential invoice number
+Invoice issue date
+Itemized descriptions, quantities, units, and rates
+Taxes, discounts, and final total in the right currency
+Payment instructions and due date in notes
+Questions about creating an invoice
+Quick answers to the most common invoicing questions.
+What must be included on a professional invoice?
+A professional invoice should include your business name and contact details, your client’s details, a unique invoice number, the invoice date, an itemized list of goods or services with prices, applicable taxes or discounts, the total amount due, and payment instructions in the notes.
+How should I number my invoices?
+Use a simple sequential format that never repeats, such as INV-2026-001, INV-2026-002, and so on. Consistent numbering makes it easy for both you and your client to reference specific bills later.
+Should I send an invoice as a PDF or a web link?
+Both work well together. A secure read-only web link lets your client view the invoice immediately on any device, while a PDF copy gives them a fixed document to download for their records.
+Can I edit an invoice if I spot a mistake?
+Yes, in Invoice Engine you can open any saved invoice from your dashboard, update line items, dates, or notes, and immediately download an updated PDF.
+Related invoicing guides
+Invoice generator with no sign-up
+Fill in an invoice and download the PDF without an account.
+Invoice vs Receipt
+Understand when to send an invoice and when a client needs a receipt instead.
+Free invoice templates
+Freelance, hourly and product sales invoices to fill in online or in Excel.
+Skip the manual formatting
+Fill in the form, check the preview and download the PDF. No account needed.
+Make an invoiceLog in
+Your client never needs an account.
+Invoice Engine
+Invoicing, simplified. A free online invoice generator for freelancers and businesses anywhere.
+Guides
+No-Signup Invoice Generator
+PDF Invoice Generator
+How to Create an Invoice
+Invoice Generator for Freelancers
+Invoice vs Receipt
+Invoice Templates
+Product
+FAQ
+Log in
+Create an account
+Company
+About
+Contact
+Privacy
+Terms
+© 2026 Invoice Engine
+Built by Dheeraj Panyam

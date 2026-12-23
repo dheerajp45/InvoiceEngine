@@ -1,0 +1,124 @@
+{
+  "target": "https://invoice-engine.app",
+  "robots_url": "https://invoice-engine.app/robots.txt",
+  "declared": [
+    {
+      "url": "https://invoice-engine.app/sitemap.xml",
+      "query_redacted": false
+    }
+  ],
+  "found": [
+    {
+      "url": "https://invoice-engine.app/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    }
+  ],
+  "checked": [
+    {
+      "url": "https://invoice-engine.app/sitemap.xml",
+      "query_redacted": false,
+      "source": "robots.txt",
+      "status_code": 200,
+      "kind": "urlset",
+      "valid": true,
+      "error": null
+    },
+    {
+      "url": "https://invoice-engine.app/sitemap_index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://invoice-engine.app/sitemap-index.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    },
+    {
+      "url": "https://invoice-engine.app/wp-sitemap.xml",
+      "query_redacted": false,
+      "source": "common_path",
+      "status_code": 404,
+      "kind": null,
+      "valid": false,
+      "error": "HTTP 404"
+    }
+  ],
+  "warnings": [],
+  "error": null,
+  "expanded": {
+    "files": [
+      {
+        "url": "https://invoice-engine.app/sitemap.xml",
+        "query_redacted": false,
+        "source": "robots.txt",
+        "status_code": 200,
+        "kind": "urlset",
+        "valid": true,
+        "error": null,
+        "gzip": false,
+        "bytes": 1498,
+        "decompressed_bytes": null,
+        "url_count": 14,
+        "child_count": 0,
+        "invalid_loc_count": 0,
+        "duplicate_count": 0,
+        "lastmod_count": 14,
+        "lastmod_invalid_count": 0,
+        "lastmod_oldest": "2026-12-23",
+        "lastmod_newest": "2026-12-23",
+        "lastmod_most_common": "2026-12-23",
+        "lastmod_identical_share": 1.0,
+        "cross_host_url_count": 0,
+        "cross_host_url_examples": [],
+        "redacted_url_count": 0,
+        "redacted_url_examples": [],
+        "findings": [],
+        "sample_urls": [
+          "https://invoice-engine.app",
+          "https://invoice-engine.app/free-invoice-generator",
+          "https://invoice-engine.app/pdf-invoice-generator",
+          "https://invoice-engine.app/invoice-generator-for-freelancers",
+          "https://invoice-engine.app/how-to-create-an-invoice",
+          "https://invoice-engine.app/invoice-vs-receipt",
+          "https://invoice-engine.app/invoice-templates",
+          "https://invoice-engine.app/invoice-templates/freelance",
+          "https://invoice-engine.app/invoice-templates/hourly",
+          "https://invoice-engine.app/invoice-templates/product-sales",
+          "https://invoice-engine.app/about",
+          "https://invoice-engine.app/contact",
+          "https://invoice-engine.app/privacy",
+          "https://invoice-engine.app/terms"
+        ]
+      }
+    ],
+    "totals": {
+      "sitemap_files": 1,
+      "total_urls": 14,
+      "unique_urls": 14,
+      "duplicates_within_files": 0,
+      "duplicates_across_files": 0,
+      "invalid_locs": 0
+    },
+    "children": {
+      "limit": 50,
+      "listed": 0,
+      "fetched": 0,
+      "skipped": 0
+    },
+    "truncated": false,
+    "sample_size": 20
+  }
+}

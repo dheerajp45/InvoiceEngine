@@ -1,0 +1,368 @@
+{
+ "scores": {
+  "content_quality": 80,
+  "on_page_seo": 87,
+  "ai_citation_readiness": 78,
+  "eeat": {
+   "experience": 50,
+   "expertise": 68,
+   "authoritativeness": 25,
+   "trustworthiness": 80,
+   "weighted": 57
+  }
+ },
+ "pages_reviewed": 14,
+ "metadata_template": {
+  "site_risk": "low",
+  "templated_ratio": 0.0,
+  "shared_cta_phrases": {},
+  "note": "3 brand-suffix flags on contact/privacy/terms are false positives: the name is part of a natural sentence"
+ },
+ "fact_contradictions": [
+  {
+   "severity": "medium",
+   "pages": [
+    "/"
+   ],
+   "detail": "\"the way your client reads them\" vs \"the way it is read at home\" (the latter matches PRODUCT.md)"
+  },
+  {
+   "severity": "low",
+   "pages": [
+    "/how-to-create-an-invoice"
+   ],
+   "detail": "INV-2026-001 vs INV-2026-0042 numbering format"
+  }
+ ],
+ "findings": [
+  {
+   "id": "C1",
+   "severity": "medium",
+   "category": "trust",
+   "title": "No email or private contact channel",
+   "pages": [
+    "/contact",
+    "/privacy",
+    "/terms"
+   ],
+   "evidence": "/contact offers only \"Message Dheeraj Panyam on LinkedIn, or find me on GitHub\" and dheerajp.in; /privacy sends data requests (including from people named on an invoice) to that page. LinkedIn needs an account and GitHub has no private messages.",
+   "recommendation": "Publish a support/privacy email address on /contact and name the operator in the privacy and terms body text."
+  },
+  {
+   "id": "C2",
+   "severity": "medium",
+   "category": "overclaim",
+   "title": "Home heading implies an existing user base",
+   "pages": [
+    "/"
+   ],
+   "evidence": "H2 \"Who uses Invoice Engine\". PRODUCT.md: no user counts, testimonials or case studies exist. The cards describe intended audiences only.",
+   "recommendation": "Rename to \"Who it is for\"."
+  },
+  {
+   "id": "C3",
+   "severity": "medium",
+   "category": "factual-consistency",
+   "title": "\"Formatted the way your client reads them\" overstates number formatting",
+   "pages": [
+    "/"
+   ],
+   "evidence": "Home bullet: \"150+ currencies, with numbers formatted the way your client reads them\". PRODUCT.md: format follows the currency home locale or the business override, not the reader. The same page says \"each written the way it is read at home\".",
+   "recommendation": "\"150+ currencies, each written the way it is read where the currency is used\"."
+  },
+  {
+   "id": "C4",
+   "severity": "low",
+   "category": "overclaim",
+   "title": "\"Tidy history of what was sent\" suggests send tracking",
+   "pages": [
+    "/free-invoice-generator"
+   ],
+   "evidence": "\"a reliable way to issue clear invoices and keep a tidy history of what was sent\". PRODUCT.md: no invoice status or tracking.",
+   "recommendation": "\"...and keep a tidy list of the invoices they have made\"."
+  },
+  {
+   "id": "C5",
+   "severity": "low",
+   "category": "disclosure",
+   "title": "Email confirmation requirement missing where emailing is promised",
+   "pages": [
+    "/",
+    "/pdf-invoice-generator",
+    "/invoice-generator-for-freelancers"
+   ],
+   "evidence": "Home step 3: \"A free account ... lets you copy a share link or email the PDF\". Only /free-invoice-generator says \"Yes, once you confirm your email\".",
+   "recommendation": "Add \"after confirming your email\" once on the home page."
+  },
+  {
+   "id": "C6",
+   "severity": "low",
+   "category": "consistency",
+   "title": "Invoice-number format differs between guide and app",
+   "pages": [
+    "/how-to-create-an-invoice"
+   ],
+   "evidence": "FAQ suggests \"INV-2026-001\"; the page example and templates use INV-2026-0042 / -0014, matching the app auto-number INV-YYYY-0001.",
+   "recommendation": "Use INV-2026-0001 in the FAQ."
+  },
+  {
+   "id": "C7",
+   "severity": "low",
+   "category": "duplication",
+   "title": "Same worked example on two pages",
+   "pages": [
+    "/how-to-create-an-invoice",
+    "/invoice-templates/freelance"
+   ],
+   "evidence": "The \"Website redesign, milestone 2\" invoice (INV-2026-0014, parties, two lines, totals, note) is verbatim on both.",
+   "recommendation": "Give the guide its own example, or shorten it and keep the existing link to the template."
+  },
+  {
+   "id": "C8",
+   "severity": "low",
+   "category": "eeat",
+   "title": "Byline and update date on only some pages",
+   "pages": [
+    "/free-invoice-generator",
+    "/pdf-invoice-generator",
+    "/invoice-templates",
+    "/invoice-templates/freelance",
+    "/invoice-templates/hourly",
+    "/invoice-templates/product-sales"
+   ],
+   "evidence": "\"By Dheeraj Panyam ... Updated 23 December 2026\" appears on the freelancers, how-to and invoice-vs-receipt pages; about, contact, privacy and terms show a date. Templates give tax-handling advice with no byline.",
+   "recommendation": "Add the same byline to the three template pages."
+  },
+  {
+   "id": "C9",
+   "severity": "low",
+   "category": "usefulness",
+   "title": "Invoice vs receipt: weak table row and FAQ answer",
+   "pages": [
+    "/invoice-vs-receipt"
+   ],
+   "evidence": "\"Typical use case | Freelance projects, B2B services, retainers | Retail purchases, completed client payments\" adds little; FAQ \"Can an invoice be used as a receipt?\" never says yes or no directly.",
+   "recommendation": "Open the answer with \"Not on its own, unless it is marked paid with the date and amount\" and drop or tighten the row."
+  },
+  {
+   "id": "O1",
+   "severity": "medium",
+   "category": "headings",
+   "title": "Sample invoice fields are marked up as page headings",
+   "pages": [
+    "/how-to-create-an-invoice",
+    "/invoice-templates/freelance",
+    "/invoice-templates/hourly",
+    "/invoice-templates/product-sales"
+   ],
+   "evidence": "H2 \"Website redesign, milestone 2\", \"Consulting, 1 to 15 December\", \"Wholesale order 1182\", followed by H3 \"From\", \"Bill to\", \"Note\".",
+   "recommendation": "Render the sample invoice titles and labels as non-heading elements, or head the block \"Sample invoice\"."
+  },
+  {
+   "id": "O2",
+   "severity": "medium",
+   "category": "internal-links",
+   "title": "Home body does not link to templates, PDF generator or invoice vs receipt",
+   "pages": [
+    "/"
+   ],
+   "evidence": "Contextual links on / are only /how-to-create-an-invoice, /invoice-generator-for-freelancers, /free-invoice-generator and signup/signin. The other hubs are reachable only from the footer.",
+   "recommendation": "Add one contextual link to /invoice-templates and one to /pdf-invoice-generator."
+  },
+  {
+   "id": "O3",
+   "severity": "low",
+   "category": "internal-links",
+   "title": "About and contact have no in-body link to the product",
+   "pages": [
+    "/about",
+    "/contact"
+   ],
+   "evidence": "Body links on /about go to external profiles and /contact only.",
+   "recommendation": "Link \"make a PDF without an account\" on /about to /free-invoice-generator."
+  },
+  {
+   "id": "O4",
+   "severity": "medium",
+   "category": "crawlability",
+   "title": "The invoice form is absent from server HTML",
+   "pages": [
+    "/free-invoice-generator",
+    "/pdf-invoice-generator",
+    "/",
+    "/invoice-templates/freelance"
+   ],
+   "evidence": "Raw HTML of /free-invoice-generator contains 0 input/select/textarea elements (same on /, /pdf-invoice-generator and /invoice-templates/freelance) although the copy says \"Fill in the invoice below\".  Rendered DOM not checked here.",
+   "recommendation": "Confirm with a rendered check; consider server-rendering the form shell."
+  },
+  {
+   "id": "O5",
+   "severity": "low",
+   "category": "meta",
+   "title": "Two template descriptions read long or awkward",
+   "pages": [
+    "/invoice-templates/hourly",
+    "/invoice-templates/product-sales"
+   ],
+   "evidence": "Hourly description is 166 characters; product-sales ends \"online with no signup, or in Excel or PDF\".",
+   "recommendation": "See fixes/04-titles-and-descriptions.csv."
+  },
+  {
+   "id": "O6",
+   "severity": "low",
+   "category": "cannibalisation",
+   "title": "Three pages target closely overlapping \"free / no signup / PDF\" intent",
+   "pages": [
+    "/",
+    "/free-invoice-generator",
+    "/pdf-invoice-generator"
+   ],
+   "evidence": "All three embed the same try-it form and lead with no-signup PDF. Titles and H1s are distinct.",
+   "recommendation": "Keep them; check Search Console for query overlap before merging anything, and keep each page body specific to its angle."
+  }
+ ],
+ "pages": {
+  "https://invoice-engine.app": {
+   "title_len": 56,
+   "description_len": 138,
+   "extracted_words": 898,
+   "overall_quality": 87,
+   "repetition": 16,
+   "information_density": 0.659,
+   "flags": []
+  },
+  "https://invoice-engine.app/free-invoice-generator": {
+   "title_len": 61,
+   "description_len": 156,
+   "extracted_words": 420,
+   "overall_quality": 71,
+   "repetition": 10,
+   "information_density": 0.158,
+   "flags": [
+    "low-density"
+   ]
+  },
+  "https://invoice-engine.app/pdf-invoice-generator": {
+   "title_len": 55,
+   "description_len": 142,
+   "extracted_words": 360,
+   "overall_quality": 74,
+   "repetition": 9,
+   "information_density": 0.259,
+   "flags": []
+  },
+  "https://invoice-engine.app/invoice-generator-for-freelancers": {
+   "title_len": 55,
+   "description_len": 144,
+   "extracted_words": 519,
+   "overall_quality": 86,
+   "repetition": 7,
+   "information_density": 0.706,
+   "flags": []
+  },
+  "https://invoice-engine.app/how-to-create-an-invoice": {
+   "title_len": 56,
+   "description_len": 149,
+   "extracted_words": 823,
+   "overall_quality": 94,
+   "repetition": 12,
+   "information_density": 0.945,
+   "flags": []
+  },
+  "https://invoice-engine.app/invoice-vs-receipt": {
+   "title_len": 60,
+   "description_len": 148,
+   "extracted_words": 539,
+   "overall_quality": 82,
+   "repetition": 9,
+   "information_density": 0.551,
+   "flags": []
+  },
+  "https://invoice-engine.app/invoice-templates": {
+   "title_len": 53,
+   "description_len": 150,
+   "extracted_words": 263,
+   "overall_quality": 74,
+   "repetition": 6,
+   "information_density": 0.299,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "https://invoice-engine.app/invoice-templates/freelance": {
+   "title_len": 62,
+   "description_len": 148,
+   "extracted_words": 360,
+   "overall_quality": 92,
+   "repetition": 10,
+   "information_density": 1.0,
+   "flags": []
+  },
+  "https://invoice-engine.app/invoice-templates/hourly": {
+   "title_len": 59,
+   "description_len": 166,
+   "extracted_words": 341,
+   "overall_quality": 92,
+   "repetition": 6,
+   "information_density": 1.0,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "https://invoice-engine.app/invoice-templates/product-sales": {
+   "title_len": 66,
+   "description_len": 153,
+   "extracted_words": 350,
+   "overall_quality": 92,
+   "repetition": 9,
+   "information_density": 1.0,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "https://invoice-engine.app/about": {
+   "title_len": 22,
+   "description_len": 146,
+   "extracted_words": 209,
+   "overall_quality": 73,
+   "repetition": 3,
+   "information_density": 0.238,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "https://invoice-engine.app/contact": {
+   "title_len": 24,
+   "description_len": 110,
+   "extracted_words": 120,
+   "overall_quality": 76,
+   "repetition": 3,
+   "information_density": 0.413,
+   "flags": [
+    "thin-content"
+   ]
+  },
+  "https://invoice-engine.app/privacy": {
+   "title_len": 31,
+   "description_len": 136,
+   "extracted_words": 518,
+   "overall_quality": 69,
+   "repetition": 7,
+   "information_density": 0.02,
+   "flags": [
+    "low-density"
+   ]
+  },
+  "https://invoice-engine.app/terms": {
+   "title_len": 29,
+   "description_len": 133,
+   "extracted_words": 307,
+   "overall_quality": 71,
+   "repetition": 4,
+   "information_density": 0.129,
+   "flags": [
+    "low-density"
+   ]
+  }
+ }
+}

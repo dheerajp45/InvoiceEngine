@@ -1,0 +1,83 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 1226,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 821,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I write 1 hour 30 minutes on an invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write 1.5 as the quantity and hrs as the unit. Divide the minutes by 60 to get the decimal: 30 ÷ 60 = 0.5."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I attach a timesheet to an hourly invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Attach one if your contract asks for it or the client is new. Otherwise, a line per type of work plus the dates covered is usually enough, with a note that a timesheet is available."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I bill days instead of hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The unit is free text, so type days, half-days, sessions or visits, and set the price for one of them."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 405,
+      "valid": true,
+      "types": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://invoice-engine.app"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Invoice templates",
+            "item": "https://invoice-engine.app/invoice-templates"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Hourly invoice template",
+            "item": "https://invoice-engine.app/invoice-templates/hourly"
+          }
+        ]
+      }
+    }
+  ]
+}

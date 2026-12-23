@@ -1,0 +1,156 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 3770,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 1317,
+      "valid": true,
+      "types": [
+        "Offer",
+        "Organization",
+        "Person",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://invoice-engine.app/#organization",
+            "name": "Invoice Engine",
+            "url": "https://invoice-engine.app",
+            "logo": "https://invoice-engine.app/icon-512.png",
+            "founder": {
+              "@id": "https://invoice-engine.app/#creator"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://invoice-engine.app/#website",
+            "name": "Invoice Engine",
+            "url": "https://invoice-engine.app",
+            "publisher": {
+              "@id": "https://invoice-engine.app/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Invoice Engine",
+            "url": "https://invoice-engine.app",
+            "description": "Make an invoice and download the PDF with no signup. Any unit, 150+ currencies. A free account adds saved invoices, share links and email.",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@id": "https://invoice-engine.app/#creator"
+            },
+            "publisher": {
+              "@id": "https://invoice-engine.app/#organization"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://invoice-engine.app/#creator",
+            "name": "Dheeraj Panyam",
+            "jobTitle": "Full-Stack Developer",
+            "url": "https://invoice-engine.app/about",
+            "sameAs": [
+              "https://dheerajp.in",
+              "https://www.linkedin.com/in/dheerajpanyam",
+              "https://github.com/dheerajp45"
+            ],
+            "knowsAbout": [
+              "Next.js",
+              "TypeScript",
+              "PostgreSQL",
+              "Prisma",
+              "Full-Stack Development"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 2453,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Invoice Engine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Invoice Engine is a free online invoice generator for freelancers, shops, and small businesses anywhere in the world. You add items by quantity, unit, and price per unit, and it works out tax, discount, and the total. Then you download a PDF, share a read-only link, or email the invoice to your client."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. You can make an invoice and download the PDF right on this page without signing up. A free account (email, or Google if you prefer) lets you save invoices, share a link and email clients, and the invoice you started comes with you. Your clients never need an account: they open your share link and download the PDF."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Invoice Engine free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Creating, editing, and duplicating invoices, PDF download, share links, and email are all free, with no upgrade prompts and no subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download invoices as PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, every invoice you create can be downloaded as a print-ready PDF in one click. Clients who open your public share link can also download the same PDF directly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share an invoice with a client without giving them account access?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, each invoice has a dedicated read-only share link that anyone with the URL can view. Your client does not need an Invoice Engine account to open the invoice or download the PDF. You can also email the invoice from the app, with the PDF attached and a link to view it online."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my invoice data private?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, your workspace and invoices are tied to your account, so only you can create, edit, or delete them. Clients can only view a specific invoice if you choose to share its unique read-only link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What details can I put on an invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can include your business name, address, tax ID, and currency, plus customer contact details, invoice number, invoice date, line items with quantities, units, and prices per unit, tax, discount, and a note."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

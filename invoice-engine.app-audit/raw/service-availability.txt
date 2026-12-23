@@ -1,0 +1,33 @@
+== backlinks_auth
+  [MISSING] Bing Webmaster Tools API
+         No Bing Webmaster API key found. Set BING_WEBMASTER_API_KEY environment variable or add 'bing_api_key' to C:\Users\dheer\.config\claude-seo\backlinks-api.json
+         Get free key at https://www.bing.com/webmasters
+  [OK] Common Crawl Web Graph
+         Cached domains: 0
+  [OK] Backlink Verification Crawler
+
+Tip: Add Bing Webmaster API key for registered-property link data. Free at https://www.bing.com/webmasters
+== google_auth
+         1. Run: python scripts/google_auth.py --auth --creds /path/to/client_secret.json
+         2. Or add 'service_account_path' to C:\Users\dheer\.config\claude-seo\google-api.json
+  [MISSING] GA4 Data API v1beta
+         No OAuth token or service account found. Either:
+         1. Run: python scripts/google_auth.py --auth --creds /path/to/client_secret.json
+         2. Or add 'service_account_path' to C:\Users\dheer\.config\claude-seo\google-api.json
+
+Tip: Create config at C:\Users\dheer\.config\claude-seo\google-api.json with at minimum an 'api_key' field. Run with --setup for full instructions.
+== matomo_auth
+Config directory: C:\Users\dheer\.config\claude-seo (does not exist)
+
+  [MISSING] Matomo Reporting API
+         Instance: -
+         Site ID: -
+         Error: No Matomo URL configured or URL is invalid. Set MATOMO_URL environment variable or add 'matomo_url' to C:\Users\dheer\.config\claude-seo\matomo.json. URL must start with http:// or https://.
+
+Tip: Configure Matomo via extensions/matomo/install.sh to unlock organic traffic, top landing pages, device and country breakdowns, and referrer analysis. Works alongside GA4 or as a replacement.
+== drift
+  "url": "https://invoice-engine.app/",
+  "baselines": [],
+  "comparisons": [],
+  "note": "No database found. Run `drift baseline` first."
+}

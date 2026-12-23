@@ -1,0 +1,128 @@
+{
+  "category": "Schema / Structured Data",
+  "score": 88,
+  "pages_checked": 14,
+  "checks": [
+    {
+      "check": "JSON-LD syntax (14 sitemap pages)",
+      "result": "pass"
+    },
+    {
+      "check": "https://schema.org context",
+      "result": "pass"
+    },
+    {
+      "check": "Required properties for emitted types",
+      "result": "pass"
+    },
+    {
+      "check": "Absolute URLs",
+      "result": "pass"
+    },
+    {
+      "check": "ISO 8601 dates",
+      "result": "pass"
+    },
+    {
+      "check": "No placeholders",
+      "result": "pass"
+    },
+    {
+      "check": "No deprecated types",
+      "result": "pass"
+    },
+    {
+      "check": "No rating or review markup (nothing to verify by jurisdiction)",
+      "result": "pass"
+    },
+    {
+      "check": "FAQ markup matches visible text",
+      "result": "pass"
+    },
+    {
+      "check": "Raw and rendered homepage JSON-LD identical",
+      "result": "pass"
+    },
+    {
+      "check": "No Microdata or RDFa",
+      "result": "pass"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SCH-01",
+      "severity": "Info",
+      "title": "Homepage SoftwareApplication is not eligible for the software app rich result",
+      "evidence": "Google requires name, offers.price and aggregateRating or review. No rating or review exists. Do not add either without genuine, visible, independent user reviews.",
+      "recommendation": "No change now."
+    },
+    {
+      "id": "SCH-02",
+      "severity": "Low",
+      "title": "Article author is not linked to the creator entity",
+      "evidence": "The 3 guide pages emit an author Person without @id; the homepage Person is https://invoice-engine.app/#creator.",
+      "recommendation": "In buildArticleJsonLd (lib/seo.ts) add \"@id\": `${getSiteUrl()}/#creator` to author."
+    },
+    {
+      "id": "SCH-03",
+      "severity": "Low",
+      "title": "No BreadcrumbList on guide, generator and template hub pages",
+      "evidence": "Only the 3 template detail pages have BreadcrumbList. Missing on /free-invoice-generator, /pdf-invoice-generator, the 3 guides and /invoice-templates.",
+      "recommendation": "Reuse buildBreadcrumbJsonLd (add visible breadcrumbs with it). Breadcrumbs show on desktop results only."
+    },
+    {
+      "id": "SCH-04",
+      "severity": "Low",
+      "title": "Template breadcrumbs have no visible breadcrumb trail",
+      "evidence": "BreadcrumbList is emitted on /invoice-templates/{freelance,hourly,product-sales} with no visible breadcrumb navigation.",
+      "recommendation": "Add a visible Home > Invoice templates > page trail."
+    },
+    {
+      "id": "SCH-05",
+      "severity": "Low",
+      "title": "/about has no structured data",
+      "evidence": "It is the URL given for the Person and article author.",
+      "recommendation": "Optional: ProfilePage with mainEntity = Person (@id /#creator), dateModified 2026-12-23."
+    },
+    {
+      "id": "SCH-06",
+      "severity": "Low",
+      "title": "Article uses a single 1.9:1 site-wide image and date-only timestamps",
+      "evidence": "image is og-image.png (declared 1197x630) on all 3 guides; datePublished/dateModified have no time or timezone. Both are valid.",
+      "recommendation": "Optional: per-article images in 16:9, 4:3 and 1:1; full ISO 8601 with offset."
+    },
+    {
+      "id": "SCH-07",
+      "severity": "Low",
+      "title": "Homepage entity graph can be slightly richer",
+      "evidence": "Organization lacks description; SoftwareApplication lacks @id, image, featureList. No rich result effect.",
+      "recommendation": "Optional: replace the homepage @graph with fixes/01 and fixes/02."
+    },
+    {
+      "id": "SCH-08",
+      "severity": "Info",
+      "title": "FAQPage on 9 pages",
+      "evidence": "All 36 questions and answers match visible text. FAQ rich results were retired 7 May 2026; AI search benefit is unconfirmed.",
+      "recommendation": "Keep or remove; no action needed."
+    }
+  ],
+  "unconfirmed_facts": [
+    "Organization email or contact point (none published on the site; contact page lists LinkedIn and GitHub)",
+    "Organization's own social or directory profiles for sameAs (the listed profiles belong to the creator, not the product)",
+    "Organization founding date",
+    "Organization legal name and address",
+    "Genuine user ratings or reviews (none exist)"
+  ],
+  "fix_files": [
+    {
+      "path": "fixes/01-organization-schema.jsonld",
+      "replaces": "homepage @graph (with 02)",
+      "priority": "Low"
+    },
+    {
+      "path": "fixes/02-software-schema.jsonld",
+      "replaces": "homepage @graph (with 01)",
+      "priority": "Low"
+    }
+  ]
+}

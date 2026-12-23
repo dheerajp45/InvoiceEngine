@@ -1,0 +1,13 @@
+HTTP/1.1 307 Temporary Redirect
+Cache-Control: public, max-age=0, must-revalidate
+Content-Type: text/plain
+Date: Tue, 22 Dec 2026 20:40:14 GMT
+Location: /signin?next=%2Fsettings
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Vercel-Id: bom1::7m854-1797972014736-888a1edc9963
+Transfer-Encoding: chunked
+

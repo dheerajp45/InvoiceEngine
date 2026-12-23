@@ -1,0 +1,86 @@
+
+Skip to contentInvoice EngineTry itFAQLog inGet started
+Freelance invoice template
+Use this for project work at an agreed price. It bills one milestone and one agreed extra, says in the note what was already paid, and ends with clear payment terms.
+Fill it in onlineDownload for ExcelDownload sample PDF
+Free, with no account. The Excel file also opens in Google Sheets and LibreOffice.
+Sample, with made-up names and amounts
+Invoice
+Website redesign, milestone 2
+Number: INV-2026-0014
+Date: Dec 23, 2026
+From
+Mara Lindqvist Design
+14 Harbour Street, Studio 3
+Bill to
+Bright Lane Café
+accounts@example.com
+Homepage and menu page design, approved 18 Dec
+$1,200.00
+1 × $1,200.00
+Extra revision round, agreed by email 12 Dec
+$130.00
+2 hrs × $65.00
+ | Item | Qty | Unit | Price | Total
+ | Homepage and menu page design, approved 18 Dec | 1 | | $1,200.00 | $1,200.00
+ | Extra revision round, agreed by email 12 Dec | 2 | hrs | $65.00 | $130.00
+Subtotal$1,330.00
+Tax (0%)$0.00
+Discount (0%)-$0.00
+Total$1,330.00
+Note
+Milestone 1 was billed and paid on INV-2026-0009.
+Payment due within 14 days by bank transfer.
+Please use the invoice number as the payment reference.
+Fill it in here
+The items and note are filled in as an example. Change them, add your name and your client’s, then download the PDF. No signup.
+Getting this invoice right
+Name the milestone, not the activity
+“Homepage and menu page design, approved 18 Dec” can be checked against an email. “Design work” cannot, and whoever pays the bill may not be the person who hired you.
+Leave the unit blank for a fixed price
+A quantity of 1 with no unit reads as a flat fee. Keep hours for the extras, so the client sees which part was agreed up front and which part was added.
+Handle the deposit in the note
+Bill the deposit on its own invoice, then bill only what is left on the next one and quote the first invoice number in the note. Neither invoice then asks for the same money twice.
+Write a due date the client can act on
+“Payment due within 14 days” is clear. “Due on receipt” leaves the client to decide when that is.
+Freelance invoice template questions
+Short answers about filling it in.
+How do I show a deposit on a freelance invoice?
+Send the deposit as its own invoice before work starts. When you bill the rest, charge only the remaining amount and mention the deposit invoice number in the note.
+Should a freelancer charge tax on an invoice?
+Only if you are registered for a sales tax such as VAT or GST where you work, or are otherwise required to collect it. If not, leave the tax at 0%. Your tax authority or accountant can confirm which applies to you.
+Can I use this template without making an account?
+Yes. Fill it in on this page and download the PDF, or download the Excel file. An account is only needed to save invoices, share a link or email them from Invoice Engine.
+Related invoicing guides
+Hourly invoice template
+Time billed by the hour, with more than one rate and part hours.
+Product sales invoice template
+Goods sold by weight, piece or box, with tax and a discount.
+How to create an invoice
+What belongs on an invoice, step by step, with a worked example.
+All invoice templates
+Compare the three and pick the one that matches how you charge.
+Sending more than one?
+A free account saves your details and invoices, so the next one starts half done.
+Create a free accountLog in
+Your client never needs an account.
+Invoice Engine
+Invoicing, simplified. A free online invoice generator for freelancers and businesses anywhere.
+Guides
+No-Signup Invoice Generator
+PDF Invoice Generator
+How to Create an Invoice
+Invoice Generator for Freelancers
+Invoice vs Receipt
+Invoice Templates
+Product
+FAQ
+Log in
+Create an account
+Company
+About
+Contact
+Privacy
+Terms
+© 2026 Invoice Engine
+Built by Dheeraj Panyam

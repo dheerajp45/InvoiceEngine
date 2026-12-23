@@ -1,0 +1,36 @@
+Billing Basics
+Invoice vs Receipt — What’s the Difference?
+By Dheeraj Panyam, who builds Invoice Engine · Updated
+An invoice is a bill sent to request payment for goods or services, while a receipt is a confirmation issued after payment has been received. Knowing when to send each keeps client communication clear and your business records accurate.
+Invoice vs receipt at a glance
+| Aspect | Invoice | Receipt | 
+|---|---|---|
+| Purpose | Requests payment from a client | Confirms payment was received | 
+| When it is issued | Before payment is made | After payment is completed | 
+| Key details | Line items, taxes, total due, payment terms | Amount paid, payment date, payment method | 
+| Typical use case | Freelance projects, B2B services, retainers | Retail purchases, completed client payments | 
+When to send an invoice
+Send an invoice whenever a client needs to pay you for work completed, a project deposit, or a recurring service. Include a unique invoice number, itemized lines, taxes or discounts, and clear payment instructions in the notes.
+When to send a receipt
+Send a receipt only after funds have been received. Clients often request a receipt for expense reimbursement, tax deductions, or internal bookkeeping.
+One sale, both documents
+A café orders 10 kg of coffee beans at $18.00 a kilo. The names and numbers are made up.
+|  | The invoice | The receipt | 
+|---|---|---|
+| Sent | 3 March, with the delivery | 12 March, once the money arrives | 
+| Number | INV-2026-0051 | Its own number, quoting INV-2026-0051 | 
+| Says | 10 kg coffee beans × $18.00 | Payment for INV-2026-0051 | 
+| Amount | $180.00 due by 17 March | $180.00 paid, nothing left to pay | 
+| Payment details | Your bank details | Bank transfer, 12 March | 
+If the café had paid only $100.00, the receipt would show $100.00 received and $80.00 still owed. The invoice itself would not change.
+Which one to keep for your records
+Keep both. In the United States, for example, the IRS says documents for your expenses should show who was paid, how much, proof of payment, the date, and what was bought, and that you may need more than one document to cover all of it (IRS). An unpaid invoice shows what was bought but not that you paid.
+Quotes, pro forma invoices and credit notes
+| Document | What it does | When | 
+|---|---|---|
+| Quote | Offers a price. Nothing is owed yet. | Before the client agrees | 
+| Pro forma invoice | Previews the invoice, often so the buyer can approve or prepay it. | Before the sale is final | 
+| Invoice | Asks for payment. | When the goods or work are delivered, or as agreed | 
+| Credit note | Cancels all or part of an invoice. | After a return, a mistake or a price change | 
+| Receipt | Confirms payment. | After the money arrives | 
+Invoice Engine makes invoices. It does not make receipts or track payments. For a one-off, a short email that gives the invoice number, the amount, the date and how it was paid covers the basics.

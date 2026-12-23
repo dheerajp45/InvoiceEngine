@@ -1,0 +1,73 @@
+{
+  "block_count": 1,
+  "processed_count": 1,
+  "total_bytes": 1723,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 1723,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I download an invoice as a PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Fill in the form on this page and press Download PDF. You get a file named after your invoice number, with no account needed. If you have an account, every saved invoice has the same button."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can my clients download the PDF too?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, every shared invoice link includes a direct PDF download option. Clients can view the invoice in their browser and save a PDF copy without creating an account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my business details appear on the PDF invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, the business name, address and tax ID you enter appear under “From”. With an account they are filled in from your settings each time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are PDF invoices formatted consistently across devices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, PDFs are generated with a fixed document layout so typography, alignment, line items, and totals look identical on desktop, mobile, and printed paper."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What paper size is the PDF?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A4. To print on US Letter paper, choose “Fit to page” in the print window so the edges are not cut off."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the PDF after downloading it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Change the invoice here and download it again, rather than editing the file. If the client already has the first version, give the new one its own number or say in the note what it replaces."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

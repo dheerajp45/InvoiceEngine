@@ -1,0 +1,103 @@
+{
+  "category": "AI Search Readiness",
+  "subsection": "Agent readiness",
+  "agentic_fraction": "not measured (PSI HTTP 429; no local Lighthouse installed)",
+  "agent_ux_heuristic": {
+    "score": 100,
+    "status": "complete"
+  },
+  "llms_txt": "present, passes Lighthouse rules (static check)",
+  "crawlers": {
+    "training": "Allowed on public pages via * (GPTBot, ClaudeBot, CCBot; Google-Extended and Applebot-Extended control tokens not restricted)",
+    "search": "Allowed on public pages (OAI-SearchBot, Claude-SearchBot, PerplexityBot)",
+    "user_triggered": "Allowed on public pages (ChatGPT-User, Claude-User, Perplexity-User, Google-Agent); some may ignore robots.txt. /dashboard, /create, /settings, /invoice/x redirect 307 to sign-in when unauthenticated"
+  },
+  "what_works": [
+    "All textboxes, selects and buttons in the rendered try-it editor have accessible names (desktop and mobile); 0 unnamed interactive nodes of 45",
+    "1,112 words present without JavaScript",
+    "robots.txt 200 with private paths disallowed; private pages require sign-in",
+    "llms.txt served as text/plain",
+    "Unknown URLs return 404",
+    "Validation errors use role=alert"
+  ],
+  "not_tested": [
+    "Lighthouse Agentic Browsing",
+    "CLS",
+    "WAF treatment of agent user agents (not authorized)",
+    "Keyboard or focus behaviour and PDF download flow"
+  ],
+  "findings": [
+    {
+      "title": "Homepage invoice editor exists only after JavaScript runs",
+      "severity": "Low",
+      "description": "Server HTML has the section heading and intro, but an empty aria-hidden placeholder where the editor goes (try-it-section.tsx, useHydrated). Rendered browsers get the full form; fetchers without JavaScript see no fields. The 1,112-word server-rendered check passes.",
+      "recommendation": "Optional. Server-render the default fields, or at least a short text description of them in the placeholder slot (the current placeholder is aria-hidden).",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "curl the homepage and look for id=\"try-business\" or the fallback text."
+    },
+    {
+      "title": "No visible or announced confirmation after Download PDF (source review, not exercised)",
+      "severity": "Low",
+      "description": "downloadPdf() sets an error with role=alert on failure, but on success only the button label reverts. An agent or screen reader user gets no on-page success state.",
+      "recommendation": "Add a role=\"status\" message such as 'PDF downloaded: invoice-INV-0001.pdf'.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Download once manually and confirm the status text appears in the accessibility tree."
+    },
+    {
+      "title": "llms.txt passes the Lighthouse rules but has format notes",
+      "severity": "Low",
+      "description": "HTTP 200, 3.5 KB. 12 link lines use a dash instead of ':' before the notes, 9 list items have no link, 2 H2 sections have no links. Community proposal hygiene only; no ranking or citation effect.",
+      "recommendation": "Use '- [Name](url): notes' and move the feature and scope text above the first H2 as plain paragraphs or unlinked notes.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Rerun agentic_check.py; format_notes should be empty."
+    },
+    {
+      "title": "Repeated line-item fields share the same accessible names",
+      "severity": "Info",
+      "description": "With two or more items, each row is named 'Item / product', 'Qty', 'Unit', 'Price' with no per-row group. Only one row was in the rendered tree; this follows from InvoiceItemForm.tsx. Remove buttons are already numbered.",
+      "recommendation": "Optional: wrap each row in role=\"group\" with aria-label=\"Item N\".",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Add a second item and inspect the accessibility tree."
+    },
+    {
+      "title": "No Content-Signal preference",
+      "severity": "Info",
+      "description": "robots.txt has no Content-Signal line. Draft preference mechanism (Cloudflare policy; IETF individual draft expired 2026-04-04); Google states no action on it. Checked 2026-09-23.",
+      "recommendation": "Optional, after the owner decides a training policy. It does not change Allow or Disallow.",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Rerun agentic_check.py content-signal."
+    },
+    {
+      "title": "No Markdown version of pages (opportunity)",
+      "severity": "Info",
+      "description": "Accept: text/markdown returns text/html without Vary: Accept; /index.md is 404; no alternate link. No consumer agent is confirmed to request Markdown (checked 2026-09-23).",
+      "recommendation": "Optional; no action needed now.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Rerun agentic_check.py markdown-delivery."
+    },
+    {
+      "title": "No WebMCP tools (opportunity)",
+      "severity": "Info",
+      "description": "0 registerTool call sites in scanned scripts and no <form> elements. WebMCP is a W3C Community Group draft, not a standard (WebKit opposes, Mozilla neutral; checked 2026-09-23).",
+      "recommendation": "Optional. If pursued, register an imperative tool on document.modelContext that fills the draft through the same state handlers, keeping download, share and email user-confirmed.",
+      "effort": "Medium",
+      "surface": "Codebase/CMS",
+      "verify_check": "Lighthouse webmcp-registered-tools lists the tool."
+    },
+    {
+      "title": "No named AI-agent groups; ARD, API catalog, OAuth and agent-card files absent",
+      "severity": "Info",
+      "description": "All agents use the * group. The /.well-known probes return real 404s, and unknown URLs return 404. None of these files is needed without an API or agent service.",
+      "recommendation": "No action. If named robots groups are ever added, repeat every Disallow line in each: a named group replaces the * group (RFC 9309).",
+      "effort": "Low",
+      "surface": "Codebase/CMS",
+      "verify_check": "Rerun agentic_check.py."
+    }
+  ]
+}

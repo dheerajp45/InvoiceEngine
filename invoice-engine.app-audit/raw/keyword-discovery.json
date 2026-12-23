@@ -1,0 +1,1274 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC or DataForSEO for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "invoice templates",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 13,
+      "doc_frequency": 10,
+      "relevance_score": 94.5,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/freelance/download/pdf",
+        "https://invoice-engine.app/invoice-templates/freelance/download/xlsx",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/hourly/download/pdf",
+        "https://invoice-engine.app/invoice-templates/hourly/download/xlsx",
+        "https://invoice-engine.app/invoice-templates/product-sales",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/pdf",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/xlsx"
+      ]
+    },
+    {
+      "keyword": "invoice generator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 13,
+      "doc_frequency": 5,
+      "relevance_score": 69.75,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/pdf-invoice-generator"
+      ]
+    },
+    {
+      "keyword": "free invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 9,
+      "doc_frequency": 5,
+      "relevance_score": 46.12,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/invoice-templates"
+      ]
+    },
+    {
+      "keyword": "free account",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 8,
+      "doc_frequency": 6,
+      "relevance_score": 37.5,
+      "cluster": "free",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "invoice template",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 9,
+      "doc_frequency": 3,
+      "relevance_score": 36.75,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "download the pdf",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 7,
+      "relevance_score": 33.21,
+      "cluster": "download",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "free invoice generator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 4,
+      "relevance_score": 31.05,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers"
+      ]
+    },
+    {
+      "keyword": "150 currencies",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 7,
+      "relevance_score": 28.88,
+      "cluster": "currencies",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "product sales",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 4,
+      "relevance_score": 26.0,
+      "cluster": "sales",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates",
+        "https://invoice-engine.app/invoice-templates/product-sales",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/pdf",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/xlsx"
+      ]
+    },
+    {
+      "keyword": "account adds saved",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "account",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "adds saved invoices",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "invoices",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "free account adds",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "free",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "invoice and download",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "links and email",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "email",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "make an invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 25.88,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "free pdf",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 24.0,
+      "cluster": "pdf",
+      "urls": [
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "pdf excel",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 24.0,
+      "cluster": "pdf",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "account adds",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 22.5,
+      "cluster": "account",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "adds saved",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 22.5,
+      "cluster": "saved",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "saved invoices",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 22.5,
+      "cluster": "invoices",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "share links",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 22.5,
+      "cluster": "share",
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "free pdf excel",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 18.11,
+      "cluster": "pdf",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "invoice template free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 18.11,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "template free pdf",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 18.11,
+      "cluster": "pdf",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "invoice engine",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 4,
+      "relevance_score": 17.0,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/contact",
+        "https://invoice-engine.app/privacy",
+        "https://invoice-engine.app/terms"
+      ]
+    },
+    {
+      "keyword": "template free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 3,
+      "relevance_score": 15.75,
+      "cluster": "free",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "generator for freelancers",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "generator",
+      "urls": [
+        "https://invoice-engine.app/invoice-generator-for-freelancers"
+      ]
+    },
+    {
+      "keyword": "create an invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/how-to-create-an-invoice"
+      ]
+    },
+    {
+      "keyword": "invoice vs receipt",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-vs-receipt"
+      ]
+    },
+    {
+      "keyword": "pdf invoice generator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/pdf-invoice-generator"
+      ]
+    },
+    {
+      "keyword": "create free account",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "free",
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "free invoice templates",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates"
+      ]
+    },
+    {
+      "keyword": "freelance invoice template",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance"
+      ]
+    },
+    {
+      "keyword": "hourly invoice template",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/hourly"
+      ]
+    },
+    {
+      "keyword": "sales invoice template",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "step by step",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "step",
+      "urls": [
+        "https://invoice-engine.app/how-to-create-an-invoice"
+      ]
+    },
+    {
+      "keyword": "invoice vs",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-vs-receipt"
+      ]
+    },
+    {
+      "keyword": "pdf invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/pdf-invoice-generator"
+      ]
+    },
+    {
+      "keyword": "vs receipt",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 9.38,
+      "cluster": "vs",
+      "urls": [
+        "https://invoice-engine.app/invoice-vs-receipt"
+      ]
+    },
+    {
+      "keyword": "create free",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 9.0,
+      "cluster": "free",
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "freelance invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance"
+      ]
+    },
+    {
+      "keyword": "hourly invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/hourly"
+      ]
+    },
+    {
+      "keyword": "invoice step",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/how-to-create-an-invoice"
+      ]
+    },
+    {
+      "keyword": "sales invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 8.75,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "product sales invoice",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "reset your password",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 7.91,
+      "cluster": "reset",
+      "urls": [
+        "https://invoice-engine.app/password-reset-request"
+      ]
+    },
+    {
+      "keyword": "create account",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 7.5,
+      "cluster": "account",
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "keyword": "privacy policy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 6.88,
+      "cluster": "privacy",
+      "urls": [
+        "https://invoice-engine.app/privacy"
+      ]
+    },
+    {
+      "keyword": "tax and discount",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "tax",
+      "urls": [
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "keyword": "invoice templates pdf",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "invoice",
+      "urls": [
+        "https://invoice-engine.app/invoice-templates"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does invoice templates work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/invoice-templates",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/freelance/download/pdf",
+        "https://invoice-engine.app/invoice-templates/freelance/download/xlsx",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/hourly/download/pdf",
+        "https://invoice-engine.app/invoice-templates/hourly/download/xlsx",
+        "https://invoice-engine.app/invoice-templates/product-sales",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/pdf",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/xlsx"
+      ]
+    },
+    {
+      "question": "What is invoice templates?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/invoice-templates",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/freelance/download/pdf",
+        "https://invoice-engine.app/invoice-templates/freelance/download/xlsx",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/hourly/download/pdf",
+        "https://invoice-engine.app/invoice-templates/hourly/download/xlsx",
+        "https://invoice-engine.app/invoice-templates/product-sales",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/pdf",
+        "https://invoice-engine.app/invoice-templates/product-sales/download/xlsx"
+      ]
+    },
+    {
+      "question": "How does 150 currencies work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "question": "How does download the pdf work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "question": "What is 150 currencies?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "question": "What is download the pdf?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "question": "How does free account work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "question": "What is free account?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/password-reset-request",
+        "https://invoice-engine.app/signin",
+        "https://invoice-engine.app/signin?next=%2Fsettings",
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ]
+    },
+    {
+      "question": "How does free invoice work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/invoice-templates"
+      ]
+    },
+    {
+      "question": "How does invoice generator work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/pdf-invoice-generator"
+      ]
+    },
+    {
+      "question": "What is free invoice?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/invoice-templates"
+      ]
+    },
+    {
+      "question": "What is invoice generator?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/pdf-invoice-generator"
+      ]
+    },
+    {
+      "question": "How does free invoice generator work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers"
+      ]
+    },
+    {
+      "question": "What is free invoice generator?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/about",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers"
+      ]
+    },
+    {
+      "question": "How does invoice template work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "question": "What is invoice template?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ]
+    },
+    {
+      "question": "How to Create an Invoice (Step-by-Step) | Invoice Engine?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/how-to-create-an-invoice"
+      ]
+    },
+    {
+      "question": "How to Create an Invoice (Step-by-Step)?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/how-to-create-an-invoice"
+      ]
+    },
+    {
+      "question": "Invoice vs Receipt \u2014 What\u2019s the Difference?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://invoice-engine.app/invoice-vs-receipt"
+      ]
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "free pdf",
+      "page_count": 4,
+      "urls": [
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "invoice generator",
+      "page_count": 4,
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/free-invoice-generator",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/pdf-invoice-generator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "pdf excel",
+      "page_count": 4,
+      "urls": [
+        "https://invoice-engine.app/invoice-templates",
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "free invoice",
+      "page_count": 3,
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "https://invoice-engine.app/invoice-templates"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "free pdf excel",
+      "page_count": 3,
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "invoice template",
+      "page_count": 3,
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "invoice template free",
+      "page_count": 3,
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "template free",
+      "page_count": 3,
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "template free pdf",
+      "page_count": 3,
+      "urls": [
+        "https://invoice-engine.app/invoice-templates/freelance",
+        "https://invoice-engine.app/invoice-templates/hourly",
+        "https://invoice-engine.app/invoice-templates/product-sales"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "create account",
+      "page_count": 2,
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "create free",
+      "page_count": 2,
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "create free account",
+      "page_count": 2,
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "free account",
+      "page_count": 2,
+      "urls": [
+        "https://invoice-engine.app/signup",
+        "https://invoice-engine.app/signup?next=%2Fsettings"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "free invoice generator",
+      "page_count": 2,
+      "urls": [
+        "https://invoice-engine.app/",
+        "https://invoice-engine.app/invoice-generator-for-freelancers"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    }
+  ]
+}

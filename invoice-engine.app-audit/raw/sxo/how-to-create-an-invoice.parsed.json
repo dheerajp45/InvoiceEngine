@@ -1,0 +1,475 @@
+{
+  "title": "How to Create an Invoice (Step-by-Step) | Invoice Engine",
+  "meta_description": "How to write an invoice step by step, with a filled-in example, what the law can require, payment terms you can copy and mistakes that delay payment.",
+  "meta_robots": null,
+  "canonical": "https://invoice-engine.app/how-to-create-an-invoice",
+  "h1": [
+    "How to Create an Invoice (Step-by-Step)"
+  ],
+  "h2": [
+    "Step-by-step: creating a professional invoice",
+    "A filled-in example",
+    "Website redesign, milestone 2",
+    "What the law can require",
+    "Payment terms you can copy",
+    "Mistakes that delay payment",
+    "Quick pre-send invoice checklist",
+    "Questions about creating an invoice",
+    "Related invoicing guides",
+    "Skip the manual formatting"
+  ],
+  "h3": [
+    "1. Add your business header",
+    "2. Include your client\u2019s details",
+    "3. Assign a unique invoice number and date",
+    "4. Itemize your work clearly",
+    "5. Calculate subtotal, tax, discounts, and total",
+    "6. Add payment instructions in notes",
+    "7. Export as PDF or share a secure link",
+    "From",
+    "Bill to",
+    "Note",
+    "Invoice generator with no sign-up",
+    "Invoice vs Receipt",
+    "Free invoice templates"
+  ],
+  "heading_outline": [
+    {
+      "level": 1,
+      "text": "How to Create an Invoice (Step-by-Step)"
+    },
+    {
+      "level": 2,
+      "text": "Step-by-step: creating a professional invoice"
+    },
+    {
+      "level": 3,
+      "text": "1. Add your business header"
+    },
+    {
+      "level": 3,
+      "text": "2. Include your client\u2019s details"
+    },
+    {
+      "level": 3,
+      "text": "3. Assign a unique invoice number and date"
+    },
+    {
+      "level": 3,
+      "text": "4. Itemize your work clearly"
+    },
+    {
+      "level": 3,
+      "text": "5. Calculate subtotal, tax, discounts, and total"
+    },
+    {
+      "level": 3,
+      "text": "6. Add payment instructions in notes"
+    },
+    {
+      "level": 3,
+      "text": "7. Export as PDF or share a secure link"
+    },
+    {
+      "level": 2,
+      "text": "A filled-in example"
+    },
+    {
+      "level": 2,
+      "text": "Website redesign, milestone 2"
+    },
+    {
+      "level": 3,
+      "text": "From"
+    },
+    {
+      "level": 3,
+      "text": "Bill to"
+    },
+    {
+      "level": 3,
+      "text": "Note"
+    },
+    {
+      "level": 2,
+      "text": "What the law can require"
+    },
+    {
+      "level": 2,
+      "text": "Payment terms you can copy"
+    },
+    {
+      "level": 2,
+      "text": "Mistakes that delay payment"
+    },
+    {
+      "level": 2,
+      "text": "Quick pre-send invoice checklist"
+    },
+    {
+      "level": 2,
+      "text": "Questions about creating an invoice"
+    },
+    {
+      "level": 2,
+      "text": "Related invoicing guides"
+    },
+    {
+      "level": 3,
+      "text": "Invoice generator with no sign-up"
+    },
+    {
+      "level": 3,
+      "text": "Invoice vs Receipt"
+    },
+    {
+      "level": 3,
+      "text": "Free invoice templates"
+    },
+    {
+      "level": 2,
+      "text": "Skip the manual formatting"
+    }
+  ],
+  "images": [
+    {
+      "src": "https://invoice-engine.app/logo-icon-landing.svg",
+      "alt": "",
+      "width": "32",
+      "height": "32",
+      "loading": null,
+      "lazy_method": "none",
+      "resolved_src": null,
+      "srcset_candidates": [],
+      "decorative": true,
+      "image_class": "decorative",
+      "classification_reason": "labeled-control-empty-alt"
+    },
+    {
+      "src": "https://invoice-engine.app/logo-icon-landing.svg",
+      "alt": "",
+      "width": "32",
+      "height": "32",
+      "loading": null,
+      "lazy_method": "none",
+      "resolved_src": null,
+      "srcset_candidates": [],
+      "decorative": true,
+      "image_class": "decorative",
+      "classification_reason": "labeled-control-empty-alt"
+    }
+  ],
+  "images_summary": {
+    "total": 2,
+    "content": {
+      "total": 0,
+      "with_alt": 0,
+      "empty_alt": 0,
+      "missing_alt": 0
+    },
+    "control": {
+      "total": 0,
+      "with_alt": 0,
+      "empty_alt": 0,
+      "missing_alt": 0
+    },
+    "decorative": {
+      "total": 2,
+      "with_alt": 0,
+      "empty_alt": 2,
+      "missing_alt": 0
+    }
+  },
+  "links": {
+    "internal": [
+      {
+        "href": "https://invoice-engine.app/",
+        "text": "Invoice Engine",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/#try-it",
+        "text": "Try it",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/#faq",
+        "text": "FAQ",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/signin",
+        "text": "Log in",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/signup",
+        "text": "Get started",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/about",
+        "text": "Dheeraj Panyam",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/free-invoice-generator#try-it",
+        "text": "Make an invoice, no signup",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/pdf-invoice-generator",
+        "text": "Learn about PDF export",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/invoice-templates/freelance",
+        "text": "use this example as a template",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/free-invoice-generator",
+        "text": "Invoice generator with no sign-upFill in an invoice and download the PDF without an account.",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/invoice-vs-receipt",
+        "text": "Invoice vs ReceiptUnderstand when to send an invoice and when a client needs a receipt instead.",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/invoice-templates",
+        "text": "Free invoice templatesFreelance, hourly and product sales invoices to fill in online or in Excel.",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/free-invoice-generator#try-it",
+        "text": "Make an invoice",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/signin",
+        "text": "Log in",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/",
+        "text": "Invoice Engine",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/free-invoice-generator",
+        "text": "No-Signup Invoice Generator",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/pdf-invoice-generator",
+        "text": "PDF Invoice Generator",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/how-to-create-an-invoice",
+        "text": "How to Create an Invoice",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "text": "Invoice Generator for Freelancers",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/invoice-vs-receipt",
+        "text": "Invoice vs Receipt",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/invoice-templates",
+        "text": "Invoice Templates",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/#faq",
+        "text": "FAQ",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/signin",
+        "text": "Log in",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/signup",
+        "text": "Create an account",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/about",
+        "text": "About",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/contact",
+        "text": "Contact",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/privacy",
+        "text": "Privacy",
+        "rel": []
+      },
+      {
+        "href": "https://invoice-engine.app/terms",
+        "text": "Terms",
+        "rel": []
+      }
+    ],
+    "external": [
+      {
+        "href": "https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include",
+        "text": "GOV.UK",
+        "rel": [
+          "noopener"
+        ]
+      },
+      {
+        "href": "https://europa.eu/youreurope/business/taxation/vat/charging-deducting-vat/index_en.htm",
+        "text": "Your Europe",
+        "rel": [
+          "noopener"
+        ]
+      },
+      {
+        "href": "https://www.irs.gov/businesses/small-businesses-self-employed/what-kind-of-records-should-i-keep",
+        "text": "IRS",
+        "rel": [
+          "noopener"
+        ]
+      },
+      {
+        "href": "https://dheerajp.in",
+        "text": "Dheeraj Panyam",
+        "rel": [
+          "noopener"
+        ]
+      }
+    ]
+  },
+  "schema": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "How to Create an Invoice (Step-by-Step)",
+      "description": "How to write an invoice step by step, with a worked example, what the law can require and mistakes that delay payment.",
+      "mainEntityOfPage": "https://invoice-engine.app/how-to-create-an-invoice",
+      "image": "https://invoice-engine.app/og-image.png",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Dheeraj Panyam",
+        "url": "https://invoice-engine.app/about",
+        "sameAs": [
+          "https://dheerajp.in"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://invoice-engine.app/#organization",
+        "name": "Invoice Engine",
+        "url": "https://invoice-engine.app"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What must be included on a professional invoice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A professional invoice should include your business name and contact details, your client\u2019s details, a unique invoice number, the invoice date, an itemized list of goods or services with prices, applicable taxes or discounts, the total amount due, and payment instructions in the notes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I number my invoices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a simple sequential format that never repeats, such as INV-2026-001, INV-2026-002, and so on. Consistent numbering makes it easy for both you and your client to reference specific bills later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I send an invoice as a PDF or a web link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both work well together. A secure read-only web link lets your client view the invoice immediately on any device, while a PDF copy gives them a fixed document to download for their records."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit an invoice if I spot a mistake?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, in Invoice Engine you can open any saved invoice from your dashboard, update line items, dates, or notes, and immediately download an updated PDF."
+          }
+        }
+      ]
+    }
+  ],
+  "schema_invalid": {
+    "count": 0,
+    "samples": []
+  },
+  "open_graph": {
+    "og:title": "How to Create an Invoice (Step-by-Step) | Invoice Engine",
+    "og:description": "How to write an invoice step by step, with a filled-in example, what the law can require, payment...",
+    "og:url": "https://invoice-engine.app/how-to-create-an-invoice",
+    "og:site_name": "Invoice Engine",
+    "og:locale": "en_US",
+    "og:image": "https://invoice-engine.app/og-image.png",
+    "og:image:width": "1197",
+    "og:image:height": "630",
+    "og:image:alt": "Invoice Engine \u2013 Free online invoice generator",
+    "og:type": "website"
+  },
+  "twitter_card": {
+    "twitter:card": "summary_large_image",
+    "twitter:title": "How to Create an Invoice (Step-by-Step) | Invoice Engine",
+    "twitter:description": "How to write an invoice step by step, with a filled-in example, what the law can require, payment...",
+    "twitter:image": "https://invoice-engine.app/og-image.png"
+  },
+  "word_count": 1134,
+  "hreflang": [],
+  "hidden_text": {
+    "chars": 6,
+    "by_source": {
+      "comment": 3,
+      "template": 0,
+      "noscript": 0,
+      "hidden_attr": 3,
+      "aria_hidden": 0,
+      "inline_style": 0,
+      "sr_only_class": 0
+    },
+    "collapsed_chars": 0,
+    "samples": [
+      {
+        "source": "hidden_attr",
+        "chars": 3,
+        "text": "$ /$"
+      },
+      {
+        "source": "comment",
+        "chars": 2,
+        "text": "/$"
+      },
+      {
+        "source": "comment",
+        "chars": 1,
+        "text": "$"
+      }
+    ]
+  }
+}

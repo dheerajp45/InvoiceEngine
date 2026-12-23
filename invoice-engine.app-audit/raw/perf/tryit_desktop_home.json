@@ -1,0 +1,479 @@
+[
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "section_top",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1388,
+   "secTop": 0,
+   "secH": 1010,
+   "nextTop": 1010
+  },
+  "after": {
+   "y": 1388,
+   "secTop": 0,
+   "secH": 1569,
+   "nextTop": 1569
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "inside",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1838,
+   "secTop": -450,
+   "secH": 1010,
+   "nextTop": 560
+  },
+  "after": {
+   "y": 1838,
+   "secTop": -450,
+   "secH": 1569,
+   "nextTop": 1119
+  },
+  "cls": 0.1587,
+  "shifts": [
+   {
+    "t": 4004.4000000059605,
+    "v": 0.15871208008639057,
+    "input": false,
+    "y": 1838,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       560,
+       1280,
+       380
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1847,
+   "secTop": -459,
+   "secH": 1010,
+   "nextTop": 551
+  },
+  "after": {
+   "y": 1847,
+   "secTop": -459,
+   "secH": 1569,
+   "nextTop": 1110
+  },
+  "cls": 0.1625,
+  "shifts": [
+   {
+    "t": 3963,
+    "v": 0.16247105040422616,
+    "input": false,
+    "y": 1847,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       551,
+       1280,
+       389
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "below",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2417,
+   "secTop": -1029,
+   "secH": 1010,
+   "nextTop": -19
+  },
+  "after": {
+   "y": 2417,
+   "secTop": -1029,
+   "secH": 1569,
+   "nextTop": 540
+  },
+  "cls": 0.3926,
+  "shifts": [
+   {
+    "t": 3862.7000000029802,
+    "v": 0.39260356652949246,
+    "input": false,
+    "y": 2417,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       0,
+       1280,
+       655
+      ],
+      "to": [
+       35,
+       540,
+       1280,
+       400
+      ]
+     },
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"Who uses Invoice EngineOne simple model,\" in section",
+      "from": [
+       35,
+       655,
+       1280,
+       285
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "div.relative.mt-4.flex.flex-wrap \"2Download PDFCopy linkEmail3\" in section",
+      "from": [
+       179,
+       447,
+       406,
+       30
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "div.relative.mt-4.border-t.border-gray-100 \"4Saved to your dashboard \u00b7 only you can \" in section",
+      "from": [
+       179,
+       493,
+       406,
+       29
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "span.absolute.-right-8.top-1.flex \"3\" in section",
+      "from": [
+       590,
+       448,
+       30,
+       30
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "inside",
+  "anchor": false,
+  "draft": false,
+  "before": {
+   "y": 1838,
+   "secTop": -450,
+   "secH": 1010,
+   "nextTop": 560
+  },
+  "after": {
+   "y": 1838,
+   "secTop": -450,
+   "secH": 1569,
+   "nextTop": 1119
+  },
+  "cls": 0.1587,
+  "shifts": [
+   {
+    "t": 3954.8999999910593,
+    "v": 0.15871208008639057,
+    "input": false,
+    "y": 1838,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       560,
+       1280,
+       380
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "bottom_edge",
+  "anchor": false,
+  "draft": false,
+  "before": {
+   "y": 1847,
+   "secTop": -459,
+   "secH": 1010,
+   "nextTop": 551
+  },
+  "after": {
+   "y": 1847,
+   "secTop": -459,
+   "secH": 1569,
+   "nextTop": 1110
+  },
+  "cls": 0.1625,
+  "shifts": [
+   {
+    "t": 3882.5999999940395,
+    "v": 0.16247105040422616,
+    "input": false,
+    "y": 1847,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       551,
+       1280,
+       389
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "below",
+  "anchor": false,
+  "draft": false,
+  "before": {
+   "y": 2417,
+   "secTop": -1029,
+   "secH": 1010,
+   "nextTop": -19
+  },
+  "after": {
+   "y": 2417,
+   "secTop": -1029,
+   "secH": 1569,
+   "nextTop": 540
+  },
+  "cls": 0.3926,
+  "shifts": [
+   {
+    "t": 3864.300000011921,
+    "v": 0.39260356652949246,
+    "input": false,
+    "y": 2417,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       0,
+       1280,
+       655
+      ],
+      "to": [
+       35,
+       540,
+       1280,
+       400
+      ]
+     },
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"Who uses Invoice EngineOne simple model,\" in section",
+      "from": [
+       35,
+       655,
+       1280,
+       285
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "div.relative.mt-4.flex.flex-wrap \"2Download PDFCopy linkEmail3\" in section",
+      "from": [
+       179,
+       447,
+       406,
+       30
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "div.relative.mt-4.border-t.border-gray-100 \"4Saved to your dashboard \u00b7 only you can \" in section",
+      "from": [
+       179,
+       493,
+       406,
+       29
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "span.absolute.-right-8.top-1.flex \"3\" in section",
+      "from": [
+       590,
+       448,
+       30,
+       30
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "hash",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1308,
+   "secTop": 80,
+   "secH": 1010,
+   "nextTop": 1090
+  },
+  "after": {
+   "y": 1308,
+   "secTop": 80,
+   "secH": 1569,
+   "nextTop": 1649
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/",
+  "profile": "desktop",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": 5,
+  "before": {
+   "y": 1847,
+   "secTop": -459,
+   "secH": 1010,
+   "nextTop": 551
+  },
+  "after": {
+   "y": 1847,
+   "secTop": -459,
+   "secH": 2505,
+   "nextTop": 2046
+  },
+  "cls": 0.3924,
+  "shifts": [
+   {
+    "t": 3840.7999999970198,
+    "v": 0.39237194641449963,
+    "input": false,
+    "y": 1847,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       35,
+       551,
+       1280,
+       389
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

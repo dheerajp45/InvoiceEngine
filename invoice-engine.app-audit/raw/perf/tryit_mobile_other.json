@@ -1,0 +1,239 @@
+[
+ {
+  "path": "/free-invoice-generator",
+  "profile": "mobile",
+  "pos": "section_top",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 542,
+   "secTop": 0,
+   "secH": 1218,
+   "nextTop": 1266
+  },
+  "after": {
+   "y": 542,
+   "secTop": 0,
+   "secH": 2808,
+   "nextTop": 2856
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/free-invoice-generator",
+  "profile": "mobile",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1273,
+   "secTop": -731,
+   "secH": 1218,
+   "nextTop": 535
+  },
+  "after": {
+   "y": 1273,
+   "secTop": -731,
+   "secH": 2808,
+   "nextTop": 2125
+  },
+  "cls": 0.3709,
+  "shifts": [
+   {
+    "t": 3755.5,
+    "v": 0.3708530805687204,
+    "input": false,
+    "y": 1273,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"What you get without an accountEverythin\" in main#main-content",
+      "from": [
+       0,
+       531,
+       390,
+       313
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/free-invoice-generator",
+  "profile": "mobile",
+  "pos": "below",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1795,
+   "secTop": -1253,
+   "secH": 1218,
+   "nextTop": 13
+  },
+  "after": {
+   "y": 1795,
+   "secTop": -1253,
+   "secH": 2808,
+   "nextTop": 1603
+  },
+  "cls": 0.9893,
+  "shifts": [
+   {
+    "t": 3663.2999999970198,
+    "v": 0.9893364928909952,
+    "input": false,
+    "y": 1795,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"What you get without an accountEverythin\" in main#main-content",
+      "from": [
+       0,
+       9,
+       390,
+       835
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/invoice-templates/freelance",
+  "profile": "mobile",
+  "pos": "section_top",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1537,
+   "secTop": 0,
+   "secH": 1192,
+   "nextTop": 1240
+  },
+  "after": {
+   "y": 1537,
+   "secTop": 0,
+   "secH": 3032,
+   "nextTop": 3080
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/invoice-templates/freelance",
+  "profile": "mobile",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2242,
+   "secTop": -705,
+   "secH": 1192,
+   "nextTop": 535
+  },
+  "after": {
+   "y": 2242,
+   "secTop": -705,
+   "secH": 3032,
+   "nextTop": 2375
+  },
+  "cls": 0.3661,
+  "shifts": [
+   {
+    "t": 3767.300000011921,
+    "v": 0.36611374407582936,
+    "input": false,
+    "y": 2242,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"Getting this invoice rightName the miles\" in main#main-content",
+      "from": [
+       0,
+       535,
+       390,
+       309
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/invoice-templates/freelance",
+  "profile": "mobile",
+  "pos": "below",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2764,
+   "secTop": -1227,
+   "secH": 1192,
+   "nextTop": 13
+  },
+  "after": {
+   "y": 2764,
+   "secTop": -1227,
+   "secH": 3032,
+   "nextTop": 1853
+  },
+  "cls": 0.9846,
+  "shifts": [
+   {
+    "t": 3713.9000000059605,
+    "v": 0.9845971563981043,
+    "input": false,
+    "y": 2764,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"Getting this invoice rightName the miles\" in main#main-content",
+      "from": [
+       0,
+       13,
+       390,
+       592
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "section#template-faq.mx-auto.w-full.max-w-4xl.px-4 \"Freelance invoice template questionsShor\" in section#template-faq",
+      "from": [
+       0,
+       605,
+       390,
+       239
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

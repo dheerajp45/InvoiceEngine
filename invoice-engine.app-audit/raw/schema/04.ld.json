@@ -1,0 +1,92 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 1929,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 687,
+      "valid": true,
+      "types": [
+        "Article",
+        "Organization",
+        "Person"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Invoice Generator for Freelancers",
+        "description": "How freelancers can bill hourly, fixed-price, retainer and deposit work, with example lines and payment wording.",
+        "mainEntityOfPage": "https://invoice-engine.app/invoice-generator-for-freelancers",
+        "image": "https://invoice-engine.app/og-image.png",
+        "datePublished": "2026-12-22",
+        "dateModified": "2026-12-23",
+        "author": {
+          "@type": "Person",
+          "name": "Dheeraj Panyam",
+          "url": "https://invoice-engine.app/about",
+          "sameAs": [
+            "https://dheerajp.in"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://invoice-engine.app/#organization",
+          "name": "Invoice Engine",
+          "url": "https://invoice-engine.app"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 1242,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can freelancers use Invoice Engine for hourly and fixed-price work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, every line item supports flexible quantities, units (such as hours, days, or deliverables), and unit prices. That makes it easy to bill hourly consulting, monthly retainers, or fixed-scope projects on the same invoice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I bill repeat clients faster?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your dashboard and duplicate a previous invoice in one click. Update the invoice number, date, and line items, then download the new PDF or share the link."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I add my own business details and currency?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, your business settings store your personal or studio name, address, tax ID, and preferred currency so every invoice includes them automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my freelance clients need to sign up to view an invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, clients open your read-only share link directly in their browser and can download the PDF copy without creating an account."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+Freelance invoice template
+Use this for project work at an agreed price. It bills one milestone and one agreed extra, says in the note what was already paid, and ends with clear payment terms.
+Free, with no account. The Excel file also opens in Google Sheets and LibreOffice.
+Sample, with made-up names and amounts
+Invoice
+Website redesign, milestone 2
+Number: INV-2026-0014
+Date: Dec 23, 2026
+From
+Mara Lindqvist Design
+14 Harbour Street, Studio 3
+Bill to
+Bright Lane Café
+accounts@example.com
+- Homepage and menu page design, approved 18 Dec $1,200.00 1 × $1,200.00
+- Extra revision round, agreed by email 12 Dec $130.00 2 hrs × $65.00
+| Item | Qty | Unit | Price | Total | 
+|---|---|---|---|---|
+| Homepage and menu page design, approved 18 Dec | 1 |  | $1,200.00 | $1,200.00 | 
+| Extra revision round, agreed by email 12 Dec | 2 | hrs | $65.00 | $130.00 | 
+Note
+Milestone 1 was billed and paid on INV-2026-0009. Payment due within 14 days by bank transfer. Please use the invoice number as the payment reference.
+Fill it in here
+The items and note are filled in as an example. Change them, add your name and your client’s, then download the PDF. No signup.
+Getting this invoice right
+- Name the milestone, not the activity
+  “Homepage and menu page design, approved 18 Dec” can be checked against an email. “Design work” cannot, and whoever pays the bill may not be the person who hired you.
+- Leave the unit blank for a fixed price
+  A quantity of 1 with no unit reads as a flat fee. Keep hours for the extras, so the client sees which part was agreed up front and which part was added.
+- Handle the deposit in the note
+  Bill the deposit on its own invoice, then bill only what is left on the next one and quote the first invoice number in the note. Neither invoice then asks for the same money twice.
+- Write a due date the client can act on
+  “Payment due within 14 days” is clear. “Due on receipt” leaves the client to decide when that is.

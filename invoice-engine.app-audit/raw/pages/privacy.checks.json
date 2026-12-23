@@ -1,0 +1,104 @@
+{
+  "url": "https://invoice-engine.app/privacy",
+  "source": "file",
+  "status_code": null,
+  "headers_available": true,
+  "facts": {
+    "title": "Privacy Policy | Invoice Engine",
+    "title_length": 31,
+    "title_count": 1,
+    "meta_description": "What Invoice Engine stores with and without an account, who can see your invoices, which services handle the data, and how to delete it.",
+    "meta_description_length": 136,
+    "h1": [
+      "Privacy policy"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "https://invoice-engine.app/privacy",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": null,
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": "utf-8",
+    "has_viewport": true,
+    "images": {
+      "total": 2,
+      "content_total": 0,
+      "control_total": 0,
+      "decorative_total": 2,
+      "missing_alt": 0,
+      "control_missing_alt": 0,
+      "decorative_missing_alt": 0,
+      "empty_alt": 2,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 21,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 34,
+      "query_params": []
+    },
+    "html_bytes": 37691,
+    "dom": {
+      "nodes": 186,
+      "max_depth": 12,
+      "max_children": 40,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:title": "Privacy Policy | Invoice Engine",
+      "og:description": "What Invoice Engine stores with and without an account, who can see your invoices, which services...",
+      "og:url": "https://invoice-engine.app/privacy",
+      "og:site_name": "Invoice Engine",
+      "og:locale": "en_US",
+      "og:image": "https://invoice-engine.app/og-image.png",
+      "og:image:width": "1197",
+      "og:image:height": "630",
+      "og:image:alt": "Invoice Engine \u2013 Free online invoice generator",
+      "og:type": "website"
+    },
+    "jsonld_blocks": 0,
+    "jsonld_invalid": 0,
+    "word_count": 496,
+    "words_measured": true,
+    "title_relevance": 0.75,
+    "description_relevance": 0.82
+  },
+  "findings": [],
+  "not_checked": [],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 0,
+    "Low": 0,
+    "total": 0,
+    "checks_run": 49
+  }
+}

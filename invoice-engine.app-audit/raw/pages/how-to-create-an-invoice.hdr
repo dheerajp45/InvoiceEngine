@@ -1,0 +1,22 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Age: 109
+Cache-Control: public, max-age=0, must-revalidate
+Content-Disposition: inline
+Content-Length: 89368
+Content-Type: text/html; charset=utf-8
+Date: Tue, 22 Dec 2026 20:39:33 GMT
+Etag: "07b8e8cd931820bcb8d2b13cc4d7c01a"
+Referrer-Policy: strict-origin-when-cross-origin
+Server: Vercel
+Strict-Transport-Security: max-age=63072000
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Matched-Path: /how-to-create-an-invoice
+X-Nextjs-Prerender: 1
+X-Nextjs-Stale-Time: 300
+X-Vercel-Cache: HIT
+X-Vercel-Id: bom1::7m854-1797971973913-6618e2c3c5f1
+

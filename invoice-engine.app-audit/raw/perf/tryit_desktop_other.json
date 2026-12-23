@@ -1,0 +1,254 @@
+[
+ {
+  "path": "/free-invoice-generator",
+  "profile": "desktop",
+  "pos": "section_top",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 411,
+   "secTop": -0.0,
+   "secH": 1010,
+   "nextTop": 1058
+  },
+  "after": {
+   "y": 411,
+   "secTop": -0.0,
+   "secH": 1569,
+   "nextTop": 1617
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/free-invoice-generator",
+  "profile": "desktop",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 870,
+   "secTop": -459,
+   "secH": 1010,
+   "nextTop": 599
+  },
+  "after": {
+   "y": 870,
+   "secTop": -459,
+   "secH": 1569,
+   "nextTop": 1158
+  },
+  "cls": 0.1009,
+  "shifts": [
+   {
+    "t": 3701.4000000059605,
+    "v": 0.10086570352858769,
+    "input": false,
+    "y": 870,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"What you get without an accountEverythin\" in main#main-content",
+      "from": [
+       227,
+       595,
+       896,
+       346
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/free-invoice-generator",
+  "profile": "desktop",
+  "pos": "below",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1440,
+   "secTop": -1029,
+   "secH": 1010,
+   "nextTop": 29
+  },
+  "after": {
+   "y": 1440,
+   "secTop": -1029,
+   "secH": 1569,
+   "nextTop": 588
+  },
+  "cls": 0.2675,
+  "shifts": [
+   {
+    "t": 3810.4000000059605,
+    "v": 0.26751338761929777,
+    "input": false,
+    "y": 1440,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"What you get without an accountEverythin\" in main#main-content",
+      "from": [
+       227,
+       25,
+       896,
+       916
+      ],
+      "to": [
+       227,
+       584,
+       896,
+       357
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/invoice-templates/freelance",
+  "profile": "desktop",
+  "pos": "section_top",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1199,
+   "secTop": -0.0,
+   "secH": 1010,
+   "nextTop": 1058
+  },
+  "after": {
+   "y": 1199,
+   "secTop": -0.0,
+   "secH": 1803,
+   "nextTop": 1851
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/invoice-templates/freelance",
+  "profile": "desktop",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1658,
+   "secTop": -459,
+   "secH": 1010,
+   "nextTop": 599
+  },
+  "after": {
+   "y": 1658,
+   "secTop": -459,
+   "secH": 1803,
+   "nextTop": 1392
+  },
+  "cls": 0.1414,
+  "shifts": [
+   {
+    "t": 3755.6000000089407,
+    "v": 0.14142955841578378,
+    "input": false,
+    "y": 1658,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"Getting this invoice rightName the miles\" in main#main-content",
+      "from": [
+       227,
+       599,
+       896,
+       342
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/invoice-templates/freelance",
+  "profile": "desktop",
+  "pos": "below",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2228,
+   "secTop": -1029,
+   "secH": 1010,
+   "nextTop": 29
+  },
+  "after": {
+   "y": 2228,
+   "secTop": -1029,
+   "secH": 1803,
+   "nextTop": 822
+  },
+  "cls": 0.3778,
+  "shifts": [
+   {
+    "t": 3716.5,
+    "v": 0.3778367381723725,
+    "input": false,
+    "y": 2228,
+    "src": [
+     {
+      "el": "div.mx-auto.w-full.max-w-4xl.px-4 \"Getting this invoice rightName the miles\" in main#main-content",
+      "from": [
+       227,
+       29,
+       896,
+       410
+      ],
+      "to": [
+       227,
+       822,
+       896,
+       119
+      ]
+     },
+     {
+      "el": "section#template-faq.mx-auto.w-full.max-w-4xl.px-4 \"Freelance invoice template questionsShor\" in section#template-faq",
+      "from": [
+       227,
+       439,
+       896,
+       486
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "el": "section.mx-auto.w-full.max-w-4xl.px-4 \"Related invoicing guidesHourly invoice t\" in section",
+      "from": [
+       227,
+       925,
+       896,
+       16
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

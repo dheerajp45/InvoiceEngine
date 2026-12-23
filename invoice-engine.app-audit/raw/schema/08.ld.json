@@ -1,0 +1,83 @@
+{
+  "block_count": 2,
+  "processed_count": 2,
+  "total_bytes": 1398,
+  "truncated": false,
+  "blocks": [
+    {
+      "index": 1,
+      "size_bytes": 987,
+      "valid": true,
+      "types": [
+        "Answer",
+        "FAQPage",
+        "Question"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I show a deposit on a freelance invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the deposit as its own invoice before work starts. When you bill the rest, charge only the remaining amount and mention the deposit invoice number in the note."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should a freelancer charge tax on an invoice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you are registered for a sales tax such as VAT or GST where you work, or are otherwise required to collect it. If not, leave the tax at 0%. Your tax authority or accountant can confirm which applies to you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this template without making an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Fill it in on this page and download the PDF, or download the Excel file. An account is only needed to save invoices, share a link or email them from Invoice Engine."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "size_bytes": 411,
+      "valid": true,
+      "types": [
+        "BreadcrumbList",
+        "ListItem"
+      ],
+      "types_truncated": false,
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://invoice-engine.app"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Invoice templates",
+            "item": "https://invoice-engine.app/invoice-templates"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Freelance invoice template",
+            "item": "https://invoice-engine.app/invoice-templates/freelance"
+          }
+        ]
+      }
+    }
+  ]
+}

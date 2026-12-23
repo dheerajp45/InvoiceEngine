@@ -1,0 +1,27 @@
+{
+  "category": "Sitemap",
+  "audited": "2026-12-23",
+  "status": "pass",
+  "sitemap_url": "https://invoice-engine.app/sitemap.xml",
+  "url_count": 14,
+  "bytes": 1498,
+  "checks": {
+    "valid_xml": "pass",
+    "declared_in_robots": "pass",
+    "limits": "pass",
+    "status_200": "14/14",
+    "canonical_match": "14/14",
+    "noindexed_listed": 0,
+    "redirected_listed": 0,
+    "lastmod": "pass (14/14 2026-12-23, confirmed real change date)",
+    "deprecated_tags": "none",
+    "missing_indexable_pages": [],
+    "extra_pages": [],
+    "location_page_gate": "not_applicable"
+  },
+  "excluded_crawled_urls": {"noindex_downloads": 6, "noindex_auth_pages": 4, "redirect_settings": 1},
+  "issues": [
+    {"severity": "Info", "title": "crawl-summary records /settings as 200 but it returns 307; its duplicate title/H1/description with /signin are false positives"},
+    {"severity": "Info", "title": "lastmod dates are hand-maintained in lib/seo.ts PUBLIC_PAGES"}
+  ]
+}

@@ -1,0 +1,300 @@
+{
+ "category": "AI Search Readiness",
+ "geo_score": 64,
+ "score_type": "heuristic checklist, not a predicted citation rate",
+ "dimensions": {
+  "citability": {
+   "score": 72,
+   "weight": 25
+  },
+  "structural_readability": {
+   "score": 82,
+   "weight": 20
+  },
+  "multi_modal": {
+   "score": 30,
+   "weight": 15
+  },
+  "authority_brand": {
+   "score": 35,
+   "weight": 20
+  },
+  "technical_accessibility": {
+   "score": 92,
+   "weight": 20
+  }
+ },
+ "ai_crawlers": {
+  "OAI-SearchBot": "allowed (ChatGPT search)",
+  "Claude-SearchBot": "allowed (Claude search)",
+  "PerplexityBot": "allowed (Perplexity search)",
+  "Googlebot": "allowed (Google Search and AI Overviews)",
+  "bingbot": "allowed (Bing and Copilot)",
+  "GPTBot": "allowed (OpenAI training)",
+  "ClaudeBot": "allowed (Anthropic training)",
+  "Google-Extended": "allowed (Gemini training and grounding)",
+  "Applebot-Extended": "allowed (Apple training)",
+  "CCBot": "allowed (Common Crawl)",
+  "cohere-ai": "allowed (training)"
+ },
+ "llms_txt": "present (200, text/plain, 3511 bytes); no score weight",
+ "rsl": "missing",
+ "findings": [
+  {
+   "severity": "High",
+   "finding": "Brand not present in any of the 4 non-brand queries (WebSearch proxy). Guides are dated 2026-12-22, so the site is very new."
+  },
+  {
+   "severity": "High",
+   "finding": "No independent third-party mention or review surfaced; corroboration is the owner's own properties plus an auto-generated diagram page."
+  },
+  {
+   "severity": "Medium",
+   "finding": "Brand name collides with EInvoice Engine, a DeroPay module, a ClawHub skill and several GitHub repos; own homepage ranked last (9th of 9) for the exact name."
+  },
+  {
+   "severity": "Medium",
+   "finding": "No content images, product screenshots or video on any crawled page (images_content_total 0)."
+  },
+  {
+   "severity": "Medium",
+   "finding": "GitHub repo dheerajp45/InvoiceEngine has no description or topics."
+  },
+  {
+   "severity": "Low",
+   "finding": "Article author objects carry only dheerajp.in in sameAs and do not reference the homepage Person @id (#creator); SoftwareApplication has no sameAs to the repo."
+  },
+  {
+   "severity": "Low",
+   "finding": "Job title varies: Full-Stack Developer (site schema, GitHub README), Full-Stack Developer Intern (dheerajp.in), Backend-focused full-stack engineer (GitHub bio). Not a factual conflict."
+  },
+  {
+   "severity": "Low",
+   "finding": "Homepage has no visible author or updated date in the body text (footer credit only); about, contact and guides do. A 22-item currency sample list sits high in the extracted text ahead of the definition."
+  },
+  {
+   "severity": "Info",
+   "finding": "No RSL licence (/license.xml 404). Optional; a licensing decision, not a visibility fix."
+  },
+  {
+   "severity": "Info",
+   "finding": "llms.txt present and consistent with the site; no score weight and no Google ranking effect."
+  }
+ ],
+ "assistant_visibility": {
+  "label": "Search & Entity Grounding Check (WebSearch Proxy)",
+  "tested_date": "2026-12-23",
+  "recheck_date": "2027-01-22",
+  "disclaimer": "Point-in-time, directional only. Search and AI answers are non-deterministic and vary by model, session and location (this tool is US-only). This is a WebSearch proxy, not live assistant results.",
+  "appeared": "2/6",
+  "domain_cited": "2/6",
+  "queries": [
+   {
+    "query": "Invoice Engine",
+    "query_type": "Brand",
+    "appeared": true,
+    "domain_cited": true,
+    "sources_cited": [
+     "https://www.capterra.com/p/10296022/EInvoice-Engine/",
+     "https://github.com/danbws/invoice-engine",
+     "https://github.com/davidtorcivia/invoice-machine",
+     "https://github.com/npodrascanin9/Invoice-Engine",
+     "https://github.com/lokesh-pa/INV-Engine",
+     "https://deropay.derod.org/dero-pay/invoice-engine",
+     "https://gitdiagram.com/dheerajp45/invoiceengine",
+     "https://clawhub.ai/1kalin/skills/afrexai-invoice-engine",
+     "https://invoice-engine.app/"
+    ],
+    "factual_errors": "None observed",
+    "notes": "Own homepage listed 9th of 9 links. Answer said the name is not one well-known product and described the site, crediting Dheeraj."
+   },
+   {
+    "query": "Invoice Engine invoice-engine.app review Dheeraj Panyam",
+    "query_type": "Brand",
+    "appeared": true,
+    "domain_cited": true,
+    "sources_cited": [
+     "https://www.getapp.co.uk/software/2407326/einvoice-engine",
+     "https://gitdiagram.com/dheerajp45/invoiceengine",
+     "https://invoice-engine.app/",
+     "https://www.capterra.com/p/10296022/EInvoice-Engine/",
+     "https://www.capterra.co.uk/software/1351155/EInvoice-Engine",
+     "https://github.com/ArnavvDeora/invoice-engine",
+     "https://www.g2.com/products/invoiceapp/reviews",
+     "https://checkthat.ai/brands/engine/reviews",
+     "https://apps.shopify.com/reviews/1129518"
+    ],
+    "factual_errors": "None observed",
+    "notes": "Homepage 3rd of 9. No independent reviews found. EInvoice Engine is a different product."
+   },
+   {
+    "query": "free invoice generator no sign up",
+    "query_type": "Category",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "https://invoicer.ai/invoice-generator",
+     "https://www.flowlu.com/tools/invoice-generator/",
+     "https://invoicequick.com/invoice-generator",
+     "https://www.portant.co/invoice-generator/",
+     "https://nethustler.com/tools/invoice-generator/",
+     "https://easyinvoicepdf.com/invoice-generator-no-login",
+     "https://invoices.tools/",
+     "https://plaininvoice.com/",
+     "http://cedarbill.com/tools/invoice-generator",
+     "https://fastinvoicebuilder.com/"
+    ],
+    "factual_errors": "None observed",
+    "notes": "Not present."
+   },
+   {
+    "query": "best free invoice generator for freelancers",
+    "query_type": "Category",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "https://www.deel.com/blog/best-free-invoice-generator-for-freelancers/",
+     "https://invoicemaker.com/blog/best-invoice-maker-for-freelancers/",
+     "https://breet.io/blog/best-free-online-invoice-generators",
+     "https://www.smallbusinesstools.org/guides/best-free-invoice-generators",
+     "https://plainvoices.com/blog/best-free-invoice-generator/",
+     "https://devnitys.com/blog/best-free-invoice-generator",
+     "https://invoicegenapp.com/blog/best-free-invoice-generators",
+     "https://epageusa.com/blog/best-free-invoice-generators-2026",
+     "https://freelancedesk.online/blog/best-free-invoice-generator-freelancers-2026",
+     "https://dev.to/invoicegenerator/quick-online-invoice-generator-a-free-professional-tool-for-freelancers-3afj"
+    ],
+    "factual_errors": "None observed",
+    "notes": "Not present. Results are listicles, many vendor-published. Answer named Zoho Invoice, Wave, Invoice-Generator.com."
+   },
+   {
+    "query": "how to create an invoice and download it as PDF without creating an account",
+    "query_type": "Use-Case",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "https://invoicemakerfree.org/",
+     "https://www.portant.co/invoice-generator/",
+     "https://invoices.tools/",
+     "https://easyinvoicepdf.com/invoice-generator-no-login",
+     "https://bizinvoicegen.com/",
+     "https://getinvoicemaker.com/",
+     "https://invoiceforpros.com/free-invoice-generator",
+     "https://getsolotools.com/",
+     "https://valuefy.app/tools/invoice-generator/"
+    ],
+    "factual_errors": "None observed",
+    "notes": "Not present."
+   },
+   {
+    "query": "invoice generator that works with any currency and custom units like hours, kg or days",
+    "query_type": "Use-Case",
+    "appeared": false,
+    "domain_cited": false,
+    "sources_cited": [
+     "https://nethustler.com/tools/invoice-generator/",
+     "https://nixx.dev/invoice-generator",
+     "https://www.sampleyogi.com/samples/invoice-generic",
+     "https://simplereceiptmaker.com/invoice-generator/",
+     "https://www.cgvizstudio.com/tools/invoice-maker",
+     "https://invoice-generator.com/",
+     "https://keygrow.co/tools/invoice-generator",
+     "https://www.portant.co/invoice-generator/",
+     "https://gpt.space/tools/invoice-maker",
+     "https://oio.app/tools/invoice-generator"
+    ],
+    "factual_errors": "None observed",
+    "notes": "Not present. Answer said it found no listing that clearly promises both any currency and free-text units, which is this product's stated strength."
+   }
+  ]
+ },
+ "offsite_entity": {
+  "matrix": [
+   {
+    "platform": "dheerajp.in",
+    "url": "https://dheerajp.in",
+    "links_to_site": true,
+    "name_match": true,
+    "facts_status": "Consistent, minor title variation",
+    "notes": "Lists Invoice Engine as Live, links site and repo. Title: Full-Stack Developer Intern at BBETTER."
+   },
+   {
+    "platform": "GitHub profile",
+    "url": "https://github.com/dheerajp45",
+    "links_to_site": true,
+    "name_match": true,
+    "facts_status": "Consistent, minor title variation",
+    "notes": "Website field is dheerajp.in; profile README links invoice-engine.app. Bio: Backend-focused full-stack engineer."
+   },
+   {
+    "platform": "GitHub repository",
+    "url": "https://github.com/dheerajp45/InvoiceEngine",
+    "links_to_site": true,
+    "name_match": true,
+    "facts_status": "Incomplete",
+    "notes": "Homepage field and README link the site. No description, no topics. README calls it a hands-on Next.js learning project."
+   },
+   {
+    "platform": "LinkedIn",
+    "url": "https://www.linkedin.com/in/dheerajpanyam",
+    "links_to_site": null,
+    "name_match": null,
+    "facts_status": "Unverified",
+    "notes": "HTTP 999 to automated fetch. Check by hand: headline, website link, Invoice Engine entry."
+   },
+   {
+    "platform": "GitDiagram (auto-generated third party)",
+    "url": "https://gitdiagram.com/dheerajp45/invoiceengine",
+    "links_to_site": null,
+    "name_match": true,
+    "facts_status": "Not independently verified",
+    "notes": "Surfaced in both brand queries; page not opened."
+   },
+   {
+    "platform": "EInvoice Engine (namesake)",
+    "url": "https://www.capterra.com/p/10296022/EInvoice-Engine/",
+    "links_to_site": false,
+    "name_match": false,
+    "facts_status": "Different product",
+    "notes": "Source of brand ambiguity; also on GetApp and Capterra UK."
+   }
+  ],
+  "fact_contradictions": [],
+  "variations": [
+   "Job title varies: Full-Stack Developer (site schema, GitHub README), Full-Stack Developer Intern (dheerajp.in), Backend-focused full-stack engineer (GitHub bio). Not a factual conflict."
+  ]
+ },
+ "platform_readiness": {
+  "google_ai_overviews": "Crawlable, server-rendered; weak authority signals",
+  "chatgpt_search": "OAI-SearchBot allowed; weak third-party corroboration",
+  "perplexity": "PerplexityBot allowed; weak third-party corroboration",
+  "bing_copilot": "bingbot allowed; Bing index status not checked"
+ },
+ "recommendations": [
+  {
+   "change": "Get genuine independent mentions: list on relevant software directories and launch sites, answer real user questions where self-promotion is allowed with disclosure, ask real users for honest reviews",
+   "surface": "Off-Site Accounts",
+   "effort": "Ongoing, several hours to start"
+  },
+  {
+   "change": "Add real product screenshots (form, live preview, finished PDF) with alt text to home and generator pages; optionally a short demo video on YouTube",
+   "surface": "Codebase/CMS + Off-Site Accounts",
+   "effort": "2-4 h screenshots; video extra"
+  },
+  {
+   "change": "Set the GitHub repo description and topics, using the same one-line brand description; check LinkedIn headline, website and project entry by hand",
+   "surface": "Off-Site Accounts",
+   "effort": "30 min"
+  },
+  {
+   "change": "Unify author schema on the @id #creator with all three sameAs; add the repo URL to SoftwareApplication sameAs",
+   "surface": "Codebase/CMS",
+   "effort": "1 h"
+  },
+  {
+   "change": "Publish a specific, checkable reference on currency and unit formatting (how amounts are written per currency, with sources and examples), and state the free/no-account facts near the top of the home page",
+   "surface": "Codebase/CMS",
+   "effort": "3-5 h"
+  }
+ ]
+}

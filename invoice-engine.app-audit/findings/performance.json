@@ -1,0 +1,28 @@
+{
+ "url": "https://invoice-engine.app/",
+ "date": "2026-12-23",
+ "category": "Performance",
+ "score": 74,
+ "score_basis": "Analyst judgement from lab data; not a Lighthouse/PSI score. No field data.",
+ "field_data": null,
+ "lab_median": {
+  "mobile": {
+   "/": {"ttfb_ms":617,"lcp_ms":2652,"tbt_ms":1154,"cls_load":0,"kb":279,"requests":26},
+   "/free-invoice-generator": {"ttfb_ms":626,"lcp_ms":2316,"tbt_ms":484,"cls_load":0,"kb":246,"requests":18},
+   "/how-to-create-an-invoice": {"ttfb_ms":624,"lcp_ms":2448,"tbt_ms":453,"cls_load":0,"kb":314,"requests":40},
+   "/invoice-templates/freelance": {"ttfb_ms":619,"lcp_ms":2608,"tbt_ms":748,"cls_load":0,"kb":282,"requests":27}
+  },
+  "desktop": {
+   "/": {"ttfb_ms":92,"lcp_ms":532,"tbt_ms":51,"cls_load":0.0009,"kb":279,"requests":26},
+   "/free-invoice-generator": {"ttfb_ms":96,"lcp_ms":464,"tbt_ms":19,"cls_load":0,"kb":308,"requests":35},
+   "/how-to-create-an-invoice": {"ttfb_ms":92,"lcp_ms":400,"tbt_ms":0,"cls_load":0,"kb":313,"requests":40},
+   "/invoice-templates/freelance": {"ttfb_ms":117,"lcp_ms":456,"tbt_ms":11,"cls_load":0,"kb":282,"requests":27}
+  }
+ },
+ "findings": [
+  {"id":"PERF-01","severity":"High","title":"Try-it placeholder much shorter than hydrated form causes layout shift","evidence":"896 vs 2486 px at 390 wide, 704 vs 1263 px at lg; reload while scrolled below: CLS 1.0 mobile, 0.28-0.39 desktop; 0 on normal load at top","fix":"Server-render the form with default/template draft; apply saved draft after mount"},
+  {"id":"PERF-02","severity":"Medium","title":"Mobile startup main-thread blocking","evidence":"TBT medians 453-1154 ms, tasks up to about 1 s at 4x CPU (lab proxy, not INP)","fix":"Profile the long task; reduce and split hydration"},
+  {"id":"PERF-03","severity":"Low","title":"Mobile LCP near 2.5 s on / and freelance template","evidence":"medians 2652 and 2608 ms, text LCP equal to FCP","fix":"Test CSS inlining; confirm with field data"},
+  {"id":"PERF-04","severity":"Low","title":"Link prefetching adds requests","evidence":"/ goes from 26 to 68 requests, 279 to 376 KB on scroll","fix":"prefetch={false} on footer links"}
+ ]
+}

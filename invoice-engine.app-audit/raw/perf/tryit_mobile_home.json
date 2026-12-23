@@ -1,0 +1,359 @@
+[
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "section_top",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2056,
+   "secTop": -0.0,
+   "secH": 1218,
+   "nextTop": 1218
+  },
+  "after": {
+   "y": 2056,
+   "secTop": -0.0,
+   "secH": 2808,
+   "nextTop": 2807
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "inside",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2506,
+   "secTop": -450,
+   "secH": 1218,
+   "nextTop": 768
+  },
+  "after": {
+   "y": 2506,
+   "secTop": -450,
+   "secH": 2808,
+   "nextTop": 2357
+  },
+  "cls": 0.09,
+  "shifts": [
+   {
+    "t": 3879.5,
+    "v": 0.09004739336492891,
+    "input": false,
+    "y": 2506,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       768,
+       390,
+       76
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 2787,
+   "secTop": -731,
+   "secH": 1218,
+   "nextTop": 487
+  },
+  "after": {
+   "y": 2787,
+   "secTop": -731,
+   "secH": 2808,
+   "nextTop": 2076
+  },
+  "cls": 0.423,
+  "shifts": [
+   {
+    "t": 4140.800000011921,
+    "v": 0.42298578199052134,
+    "input": false,
+    "y": 2787,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       487,
+       390,
+       357
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "below",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 3309,
+   "secTop": -1253,
+   "secH": 1218,
+   "nextTop": -35
+  },
+  "after": {
+   "y": 3309,
+   "secTop": -1253,
+   "secH": 2808,
+   "nextTop": 1554
+  },
+  "cls": 1,
+  "shifts": [
+   {
+    "t": 3862.0999999940395,
+    "v": 1,
+    "input": false,
+    "y": 3309,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       0,
+       390,
+       844
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "inside",
+  "anchor": false,
+  "draft": false,
+  "before": {
+   "y": 2506,
+   "secTop": -450,
+   "secH": 1218,
+   "nextTop": 768
+  },
+  "after": {
+   "y": 2506,
+   "secTop": -450,
+   "secH": 2808,
+   "nextTop": 2357
+  },
+  "cls": 0.09,
+  "shifts": [
+   {
+    "t": 3820.2000000029802,
+    "v": 0.09004739336492891,
+    "input": false,
+    "y": 2506,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       768,
+       390,
+       76
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "bottom_edge",
+  "anchor": false,
+  "draft": false,
+  "before": {
+   "y": 2787,
+   "secTop": -731,
+   "secH": 1218,
+   "nextTop": 487
+  },
+  "after": {
+   "y": 2787,
+   "secTop": -731,
+   "secH": 2808,
+   "nextTop": 2076
+  },
+  "cls": 0.423,
+  "shifts": [
+   {
+    "t": 3954.300000011921,
+    "v": 0.42298578199052134,
+    "input": false,
+    "y": 2787,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       487,
+       390,
+       357
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "below",
+  "anchor": false,
+  "draft": false,
+  "before": {
+   "y": 3309,
+   "secTop": -1253,
+   "secH": 1218,
+   "nextTop": -35
+  },
+  "after": {
+   "y": 3309,
+   "secTop": -1253,
+   "secH": 2808,
+   "nextTop": 1554
+  },
+  "cls": 1,
+  "shifts": [
+   {
+    "t": 3841.7000000029802,
+    "v": 1,
+    "input": false,
+    "y": 3309,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       0,
+       390,
+       844
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "hash",
+  "anchor": true,
+  "draft": false,
+  "before": {
+   "y": 1976,
+   "secTop": 80,
+   "secH": 1218,
+   "nextTop": 1298
+  },
+  "after": {
+   "y": 1976,
+   "secTop": 80,
+   "secH": 2808,
+   "nextTop": 2887
+  },
+  "cls": 0,
+  "shifts": []
+ },
+ {
+  "path": "/",
+  "profile": "mobile",
+  "pos": "bottom_edge",
+  "anchor": true,
+  "draft": 5,
+  "before": {
+   "y": 2787,
+   "secTop": -731,
+   "secH": 1218,
+   "nextTop": 487
+  },
+  "after": {
+   "y": 2787,
+   "secTop": -731,
+   "secH": 3760,
+   "nextTop": 3028
+  },
+  "cls": 0.423,
+  "shifts": [
+   {
+    "t": 3928.1000000089407,
+    "v": 0.42298578199052134,
+    "input": false,
+    "y": 2787,
+    "src": [
+     {
+      "el": "section.mx-auto.w-full.max-w-7xl.px-4 \"What you get, freeThe parts of invoicing\" in section",
+      "from": [
+       0,
+       487,
+       390,
+       357
+      ],
+      "to": [
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]
