@@ -28,7 +28,8 @@ export const runtime = "nodejs";
  */
 
 const SERVER_INSTRUCTIONS = `Invoice Engine makes professional invoices with a downloadable PDF, in any currency, without an account.
-Use create_invoice when the user wants an invoice. Always show the user both links it returns and pass on every note in the result (expiry, saving, missing business details, daily limit). Do not leave notes out.`;
+Use create_invoice when the user wants an invoice. Always show the user both links it returns and pass on every note in the result (expiry, saving, missing business details, daily limit, currency). Do not leave notes out.
+Currency rule: use the prices and the currency exactly as the user gave them. Never convert prices between currencies unless the user clearly asks you to convert. If the prices are in one currency but the user mentions another (for example "$80/hr, in INR"), do not guess: ask whether they want the invoice in the currency of the prices, or converted. If they ask for a conversion, tell them the exchange rate you used.`;
 
 const itemSchema = z.object({
   name: z.string().trim().min(1).max(200).describe("What was sold or done, e.g. 'Logo design'"),
@@ -39,7 +40,7 @@ const itemSchema = z.object({
     .max(MAX_UNIT_LENGTH)
     .optional()
     .describe("Optional unit like 'hrs', 'days', 'pcs', 'kg'. Leave out for a flat fee."),
-  price: z.number().min(0).max(1_000_000_000).describe("Price for ONE unit, in the invoice currency"),
+  price: z.number().min(0).max(1_000_000_000).describe("Price for ONE unit, exactly the number the user said. Never convert it to another currency unless the user clearly asked for a conversion."),
 });
 
 const inputSchema = z.object({
@@ -51,7 +52,7 @@ const inputSchema = z.object({
     .trim()
     .length(3)
     .optional()
-    .describe("ISO 4217 code like USD, EUR, INR, GBP. Default USD. Use the user's currency if they mention one."),
+    .describe("ISO 4217 code of the currency the user's prices are in, e.g. '$' = USD, '€' = EUR, '₹' = INR, '£' = GBP. Leave out if the user gave no currency (USD is used). Never pick a currency to convert into unless the user clearly asked."),
   tax: z.number().min(0).max(100).optional().describe("Tax as a PERCENT of the subtotal, e.g. 18 for 18%. Default 0."),
   discount: z.number().min(0).max(100).optional().describe("Discount as a PERCENT of the subtotal, e.g. 10 for 10%. Default 0."),
   invoiceName: z.string().trim().max(200).optional().describe("Optional title, e.g. 'Website redesign – March'"),
@@ -159,6 +160,11 @@ async function createInvoiceTool(args: CreateInvoiceArgs, caller: Caller) {
     `Not saved to an account yet. Both links expire in 24 hours (${formatUtc(expiresAt)} UTC); after that the invoice is deleted.`,
     `To keep it, open the view link and click "Save to my account" (free signup). Saved invoices never expire and can be edited, shared and emailed to the client.`,
   ];
+  notes.push(
+    args.currency
+      ? `Amounts are in ${currency}, exactly as given. Invoice Engine does not convert currencies.`
+      : `No currency was given, so USD was used. If the user wants another currency, ask which one and call create_invoice again.`
+  );
   if (!args.businessName) {
     notes.push(
       `The sender's business name, address and tax ID are NOT on this invoice. If the user wants them added, ask for them and call create_invoice again (that uses one more of today's free invoices). It's optional: they can also add them after saving, in Settings.`
@@ -207,6 +213,7 @@ async function handlerFor(request: Request) {
           description:
             "Create a professional invoice and get a PDF download link plus a link to view and save it on Invoice Engine. " +
             "No account needed. Needs the client's name and at least one line item. " +
+            "Use prices and currency exactly as the user gave them; never convert between currencies unless the user clearly asks. " +
             "The sender's business name/address/tax ID are optional: if the user hasn't given them, you may ask once whether they want them on the invoice, but don't insist. " +
             `Free use is limited to ${GUEST_DAILY_LIMIT} invoices a day. Invoices expire after 24 hours unless saved to an account. ` +
             "Always show the user both links and every note in the result.",
