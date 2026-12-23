@@ -119,3 +119,22 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+/// An invoice made from an AI chat (MCP) without an account. Kept for 24
+/// hours so the guest can download it or save it to an account.
+model GuestDraft {
+  /// Random, unguessable id used in the preview and PDF links.
+  id               String    @id
+  /// The draft in the same shape as the try-it draft (lib/try-draft.ts).
+  data             Json
+  /// SHA-256 of the caller's IP plus a secret, for the daily limit. Never the raw IP.
+  ipHash           String
+  /// Set once the draft is saved into an account.
+  claimedInvoiceId String?
+  claimedByUserId  String?
+  createdAt        DateTime  @default(now())
+  expiresAt        DateTime
+
+  @@index([ipHash, createdAt])
+  @@index([expiresAt])
+}
