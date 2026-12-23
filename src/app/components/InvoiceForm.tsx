@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type {
   CreateInvoiceInput,
   InvoiceActionResult,
-} from "@/app/actions/invoice";
+} from "../../../lib/invoice-service";
 import InvoiceItemForm, { UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
 import { rememberUnits, uniqueUnits, useRecentUnits } from "../../../lib/recent-units";
 import InvoiceDocument, {

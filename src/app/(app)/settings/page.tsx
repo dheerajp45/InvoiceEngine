@@ -41,9 +41,10 @@ export default async function SettingsPage({
   const hasPassword = Boolean(
     accounts?.some((account) => account.providerId === "credential")
   );
-  const hasGoogle = Boolean(
-    accounts?.some((account) => account.providerId === "google")
-  );
+  // Better Auth 1.7 unlinks by its own account id, not the provider name.
+  const googleAccountId =
+    accounts?.find((account) => account.providerId === "google")?.id ?? null;
+  const hasGoogle = Boolean(googleAccountId);
   const recentlySignedIn = signedInWithin15Minutes(session.session.createdAt);
 
   const [business, invoiceCount] = await Promise.all([
@@ -106,6 +107,7 @@ export default async function SettingsPage({
             emailVerified={Boolean(session.user.emailVerified)}
             hasPassword={hasPassword}
             hasGoogle={hasGoogle}
+            googleAccountId={googleAccountId}
             googleError={google === "error"}
           />
         </div>

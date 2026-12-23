@@ -1,6 +1,7 @@
 "use client";
 
-import { updateInvoice, type CreateInvoiceInput } from "@/app/actions/invoice";
+import { updateInvoice } from "@/app/actions/invoice";
+import type { CreateInvoiceInput } from "../../../lib/invoice-service";
 import InvoiceForm, { EMPTY_ITEM } from "@/app/components/InvoiceForm";
 import type { BusinessDisplayData } from "@/app/components/InvoiceDocument";
 import type { Item } from "@/app/types/invoice";

@@ -7,9 +7,21 @@ import { authErrorMessage, isRateLimited } from "../../../../lib/auth-errors";
 import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
 import { withNext } from "../../../../lib/safe-next";
+import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
 
-export default function SignInForm({ next = "/dashboard" }: { next?: string }) {
+export default function SignInForm({
+  next = "/dashboard",
+  oauthQuery = null,
+}: {
+  next?: string;
+  /** Set when an AI tool opened this page to connect (lib/oauth-flow.ts). */
+  oauthQuery?: string | null;
+}) {
   const router = useRouter();
+  const clientName = useOAuthClientName(
+    oauthQuery ? new URLSearchParams(oauthQuery).get("client_id") : null,
+    false
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,6 +38,9 @@ export default function SignInForm({ next = "/dashboard" }: { next?: string }) {
       { email, password, rememberMe: false },
       {
         onSuccess: () => {
+          // Connecting an AI tool: Better Auth sends the browser on to the
+          // consent step itself, so don't navigate away.
+          if (oauthQuery) return;
           router.push(next);
         },
         onError: (ctx) => {
@@ -50,14 +65,21 @@ export default function SignInForm({ next = "/dashboard" }: { next?: string }) {
 
   return (
     <AuthPageShell
-      title="Log in"
-      subtitle="Welcome back. Log in to manage your invoices."
+      title={oauthQuery ? `Log in to connect ${clientName}` : "Log in"}
+      subtitle={
+        oauthQuery
+          ? `${clientName} wants to use your Invoice Engine account to make invoices. Log in, then you'll choose whether to allow it.`
+          : "Welcome back. Log in to manage your invoices."
+      }
       error={error}
       googleCallbackURL={next}
       footer={
         <>
           Don&apos;t have an account?{" "}
-          <Link href={withNext("/signup", next)} className="font-medium text-gray-900 underline">
+          <Link
+            href={oauthQuery ? `/signup?${oauthQuery}` : withNext("/signup", next)}
+            className="font-medium text-gray-900 underline"
+          >
             Sign up
           </Link>
         </>

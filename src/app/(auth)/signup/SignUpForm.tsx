@@ -7,9 +7,21 @@ import { authErrorMessage } from "../../../../lib/auth-errors";
 import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
 import { withNext } from "../../../../lib/safe-next";
+import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
 
-export default function SignUpForm({ next = "/dashboard" }: { next?: string }) {
+export default function SignUpForm({
+  next = "/dashboard",
+  oauthQuery = null,
+}: {
+  next?: string;
+  /** Set when an AI tool opened this page to connect (lib/oauth-flow.ts). */
+  oauthQuery?: string | null;
+}) {
   const router = useRouter();
+  const clientName = useOAuthClientName(
+    oauthQuery ? new URLSearchParams(oauthQuery).get("client_id") : null,
+    false
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,6 +40,9 @@ export default function SignUpForm({ next = "/dashboard" }: { next?: string }) {
       {
         // Signed in straight away; a confirmation email goes out quietly.
         onSuccess: () => {
+          // Connecting an AI tool: Better Auth sends the browser on to the
+          // consent step itself, so don't navigate away.
+          if (oauthQuery) return;
           router.push(next);
         },
         onError: (ctx) => {
@@ -40,14 +55,21 @@ export default function SignUpForm({ next = "/dashboard" }: { next?: string }) {
 
   return (
     <AuthPageShell
-      title="Create account"
-      subtitle="Your first invoice is about a minute away. Google is optional: email and a password work just as well."
+      title={oauthQuery ? `Create an account to connect ${clientName}` : "Create account"}
+      subtitle={
+        oauthQuery
+          ? `It's free. After that, you'll choose whether ${clientName} can make invoices in your account.`
+          : "Your first invoice is about a minute away. Google is optional: email and a password work just as well."
+      }
       error={error}
       googleCallbackURL={next}
       footer={
         <>
           Already have an account?{" "}
-          <Link href={withNext("/signin", next)} className="font-medium text-gray-900 underline">
+          <Link
+            href={oauthQuery ? `/signin?${oauthQuery}` : withNext("/signin", next)}
+            className="font-medium text-gray-900 underline"
+          >
             Log in
           </Link>
         </>

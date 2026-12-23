@@ -11,6 +11,8 @@ type SignInMethodsProps = {
   emailVerified: boolean;
   hasPassword: boolean;
   hasGoogle: boolean;
+  /** Better Auth's id for the linked Google account, used to disconnect it. */
+  googleAccountId: string | null;
   /** Set when Google sent the person back with an error after "Connect". */
   googleError?: boolean;
 };
@@ -22,6 +24,7 @@ export default function SignInMethods({
   emailVerified,
   hasPassword,
   hasGoogle,
+  googleAccountId,
   googleError,
 }: SignInMethodsProps) {
   const router = useRouter();
@@ -52,8 +55,13 @@ export default function SignInMethods({
     setBusy("disconnect");
     setError(null);
     setNeedsLogin(false);
+    if (!googleAccountId) {
+      setBusy(null);
+      router.refresh();
+      return;
+    }
     const { error: unlinkError } = await authClient.unlinkAccount({
-      providerId: "google",
+      accountId: googleAccountId,
     });
     setBusy(null);
     if (unlinkError) {

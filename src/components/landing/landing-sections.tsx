@@ -286,7 +286,7 @@ export function AiToolsSection() {
             id="ai-tools-heading"
             align="left"
             title="Use with your AI tools like ChatGPT, Claude"
-            description="Connect Invoice Engine to your AI chat once, then ask for an invoice in plain words. You get the PDF and a link to save it. Free, no account needed."
+            description="Connect Invoice Engine to your AI chat and sign in once. Then ask for an invoice in plain words: it's saved to your account and you get the PDF link. Free with your account."
           />
           <Link
             href="/connect"
@@ -320,7 +320,7 @@ export function AiToolsSection() {
               </div>
               <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">
                 <span className="rounded-full bg-gray-900 px-3 py-1.5 text-white">Download PDF</span>
-                <span className="rounded-full border border-gray-200 px-3 py-1.5 text-gray-900">View &amp; save</span>
+                <span className="rounded-full border border-gray-200 px-3 py-1.5 text-gray-900">Open in Invoice Engine</span>
               </div>
             </div>
           </div>

@@ -1,12 +1,52 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
+import { jwt } from "better-auth/plugins";
+import { mcp } from "@better-auth/mcp";
+import { cimd } from "@better-auth/cimd";
+import { fetchClientMetadataResource } from "@better-auth/cimd/node";
 // import { PrismaClient } from "@/generated/prisma/client";
 import { prisma } from "./prisma"
 import { resend } from "./resend";
 
 
+const APP_URL = (process.env.BETTER_AUTH_URL ?? "http://localhost:3000").replace(/\/$/, "");
+
+/** The MCP server AI tools connect to; access tokens are bound to this URL. */
+export const MCP_RESOURCE = `${APP_URL}/api/mcp`;
+
 export const auth = betterAuth({
     baseURL: process.env.BETTER_AUTH_URL,
+    // The JWT plugin signs MCP access tokens only: no browser session JWTs.
+    disabledPaths: ["/token"],
+    plugins: [
+      jwt({ disableSettingJwtHeader: true }),
+      // Sign-in for AI tools (ChatGPT, Claude, ...) connecting to /api/mcp:
+      // they open /signin, then /consent, and get a token for MCP_RESOURCE.
+      mcp({
+        loginPage: "/signin",
+        consentPage: "/consent",
+        resource: MCP_RESOURCE,
+        // Listed explicitly: left out, allowedScopes is saved as null, which
+        // Prisma rejects for a String[] column. These are all the scopes.
+        resources: [
+          {
+            identifier: MCP_RESOURCE,
+            name: "Invoice Engine",
+            allowedScopes: ["openid", "profile", "email", "offline_access"],
+          },
+        ],
+        // MCP apps register themselves: CIMD (below) for newer clients,
+        // open dynamic registration for the rest.
+        allowDynamicClientRegistration: true,
+        allowUnauthenticatedClientRegistration: true,
+        // Lets /signin show which AI tool is connecting before login.
+        allowPublicClientPrelogin: true,
+      }),
+      cimd({
+        fetchClientMetadataResource,
+        metadataProfile: "mcp-2026-07-28",
+      }),
+    ],
     database: prismaAdapter(prisma, {
         provider: "postgresql", 
     }),
