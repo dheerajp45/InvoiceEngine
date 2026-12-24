@@ -8,15 +8,20 @@ import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
 import { withNext } from "../../../../lib/safe-next";
 import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
+import { ConnectingAppBanner, PasswordStaysHereNote } from "@/app/components/auth/ConnectingApp";
+import type { ClientOrigin } from "../../../../lib/oauth-client-trust";
 
 export default function SignInForm({
   next = "/dashboard",
   oauthQuery = null,
+  origin = null,
   initialError = null,
 }: {
   next?: string;
   /** Set when an AI tool opened this page to connect (lib/oauth-flow.ts). */
   oauthQuery?: string | null;
+  /** Where the connecting app sends people back to (connect mode only). */
+  origin?: ClientOrigin | null;
   /** A message for ?error= after a failed Google login. */
   initialError?: string | null;
 }) {
@@ -68,12 +73,26 @@ export default function SignInForm({
 
   return (
     <AuthPageShell
-      title={oauthQuery ? `Log in to connect ${clientName}` : "Log in"}
+      title={oauthQuery ? `Log in to continue to ${clientName}` : "Log in"}
       subtitle={
-        oauthQuery
-          ? `${clientName} wants to use your Invoice Engine account to make invoices. Log in, then you'll choose whether to allow it.`
-          : "Welcome back. Log in to manage your invoices."
+        oauthQuery ? (
+          <>
+            Log in so {clientName} can make invoices in your Invoice Engine account. Next
+            you&apos;ll review exactly what it can do.{" "}
+            <span className="font-medium text-gray-900">
+              Nothing is connected until you click Allow.
+            </span>
+          </>
+        ) : (
+          "Welcome back. Log in to manage your invoices."
+        )
       }
+      banner={
+        oauthQuery && origin ? (
+          <ConnectingAppBanner appName={clientName} origin={origin} step="login" />
+        ) : null
+      }
+      afterForm={oauthQuery ? <PasswordStaysHereNote appName={clientName} /> : null}
       error={error}
       googleCallbackURL={next}
       googleErrorCallbackURL={oauthQuery ? `/signin?${oauthQuery}` : withNext("/signin", next)}
@@ -129,7 +148,11 @@ export default function SignInForm({
         </div>
 
         <button type="submit" disabled={loading} className="btn-primary w-full">
-          {loading ? "Logging in..." : "Log in with email"}
+          {loading
+            ? "Logging in..."
+            : oauthQuery
+              ? "Log in and review access"
+              : "Log in with email"}
         </button>
       </form>
     </AuthPageShell>

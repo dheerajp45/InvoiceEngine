@@ -5,6 +5,7 @@ import { auth } from "../../../../lib/auth";
 import { safeNextPath } from "../../../../lib/safe-next";
 import { oauthQueryFrom } from "../../../../lib/oauth-flow";
 import { googleLoginErrorMessage } from "../../../../lib/auth-errors";
+import { clientOrigin } from "../../../../lib/oauth-client-trust";
 import SignInForm from "./SignInForm";
 
 export const metadata = privatePageMetadata("Log in", "/signin");
@@ -33,6 +34,7 @@ export default async function SignInPage({
     <SignInForm
       next={next}
       oauthQuery={oauthQuery}
+      origin={oauthQuery ? clientOrigin(params.redirect_uri) : null}
       initialError={googleLoginErrorMessage(params.error)}
     />
   );
