@@ -106,7 +106,7 @@ export function renderEmail({
           </td>
         </tr>
         <tr>
-          <td style="background:#ffffff;border:1px solid ${RULE};border-radius:14px;border-top:4px solid ${BRAND};padding:30px 28px 14px;">
+          <td style="background:#ffffff;border:1px solid ${RULE};border-radius:14px;padding:30px 28px 14px;">
             <h1 style="margin:0 0 16px;font-size:22px;line-height:30px;font-weight:700;color:${INK};">${escapeHtml(heading)}</h1>
             ${bodyHtml}
             ${button ? buttonHtml(button) : ""}
