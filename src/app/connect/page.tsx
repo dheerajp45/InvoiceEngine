@@ -7,6 +7,8 @@ import { MarketingPageShell } from "@/components/landing/marketing-page-shell";
 import { CopyText } from "@/components/landing/copy-text";
 import { CodeBlock } from "@/components/landing/code-block";
 import { ConnectSignedInBanner } from "@/components/landing/connect-signed-in-banner";
+import { AuthAwareLink } from "@/components/landing/auth-aware-cta";
+import { ChatGptIcon, ClaudeIcon } from "@/components/landing/ai-brand-icons";
 import { GuideByline, GuideSection, JsonLd } from "@/components/landing/guide-parts";
 import { RelatedGuides } from "@/components/landing/marketing-page-shell";
 import { MCP_DAILY_LIMIT } from "../../../lib/mcp-limits";
@@ -65,22 +67,47 @@ const MORE_PROMPTS = [
   "Change the due date on INV-2026-0004 to 30 January",
 ] as const;
 
+const SETUP_STEPS = [
+  {
+    title: "Add the connector in your AI tool",
+    body: "Paste the connector URL above into ChatGPT or Claude and name it Invoice Engine. The exact menus for each app are below.",
+  },
+  {
+    title: "Connect, then sign in once",
+    body: "Your AI tool opens Invoice Engine so you can log in or create a free account. You see exactly what it will be allowed to do, then click Allow.",
+  },
+  {
+    title: "Ask for an invoice in plain words",
+    body: "Try: “Make an invoice for Acme Corp, 10 hours of logo design at $80 an hour, 18% tax.” You get the totals and a PDF link back in the chat.",
+  },
+  {
+    title: "Find it in your dashboard",
+    body: "Every invoice made in chat is saved to your account and marked as made in chat. Download, share or edit it there, and disconnect the app any time.",
+  },
+] as const;
+
+const CAN_DO = [
+  { title: "Create invoices in your account", detail: `Up to ${MCP_DAILY_LIMIT} a day from AI chat` },
+  { title: "See and search your invoices", detail: "So it can find the right one" },
+  { title: "Copy (duplicate) an invoice", detail: "The copy is a new invoice you control" },
+  { title: "Edit an invoice", detail: "It confirms the change with you first" },
+  { title: "Total your invoices by currency", detail: "Currencies are never added together" },
+] as const;
+
+const CANNOT_DO = [
+  { title: "Delete your invoices", detail: "Only you can remove them, on the site" },
+  { title: "Email your clients", detail: "Sending stays in your hands" },
+  { title: "Change your settings, password or account", detail: "Your account stays yours" },
+] as const;
+
 const GOOD_TO_KNOW = [
   {
     title: "Sign in once",
-    body: "The first time you use it, your AI tool opens Invoice Engine to log in (or create a free account) and asks you to allow access. After that it usually stays connected. You may be asked to sign in again after you change your password, disconnect it, or the AI tool resets its connection.",
+    body: "After you click Allow it usually stays connected. You may be asked to sign in again after you change your password, disconnect it, or the AI tool resets its connection.",
   },
   {
     title: "Everything is saved",
     body: "Invoices made in chat go straight into your account and dashboard, like the ones you make on the site.",
-  },
-  {
-    title: "What it can and can’t do",
-    body: "It can create, list, open, copy and edit your invoices, and total them by currency. It can’t delete invoices, email your clients or change your settings. Do those on the site.",
-  },
-  {
-    title: "Daily limit",
-    body: `Up to ${MCP_DAILY_LIMIT} invoices from AI chat per 24 hours, to stop runaway requests. On the website there is no limit.`,
   },
   {
     title: "Your currency, as you say it",
@@ -162,7 +189,7 @@ const RELATED_GUIDES = [
 
 function Steps({ steps }: { steps: readonly React.ReactNode[] }) {
   return (
-    <ol className="list-decimal space-y-2 pl-5">
+    <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-gray-600">
       {steps.map((step, index) => (
         <li key={index}>{step}</li>
       ))}
@@ -174,36 +201,187 @@ function Strong({ children }: { children: React.ReactNode }) {
   return <strong className="font-semibold text-gray-900">{children}</strong>;
 }
 
+function InlineCode({ children }: { children: React.ReactNode }) {
+  return (
+    <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.8125rem] text-gray-900">
+      {children}
+    </code>
+  );
+}
+
+/** One AI app's setup card: its mark, its name, then the exact steps. */
+function AppCard({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="flex items-center gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white">
+          {icon}
+        </span>
+        <h3 className="text-lg font-semibold tracking-tight text-gray-900">{title}</h3>
+      </div>
+      <div className="mt-4 space-y-3 text-sm leading-relaxed text-gray-600">{children}</div>
+    </section>
+  );
+}
+
+function CrossIcon({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={className} aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+  );
+}
+
 export default function ConnectPage() {
   return (
     <MarketingPageShell>
-      <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+      <article className="mx-auto w-full max-w-5xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
         <ConnectSignedInBanner mcpUrl={MCP_URL} />
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">
-          AI tools
+          Use with your AI tools
         </p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+        <h1 className="mt-2 max-w-3xl text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
           {TITLE}
         </h1>
 
         <GuideByline path="/connect" headline={TITLE} description={DESCRIPTION} />
 
-        <p className="mt-5 text-lg leading-relaxed text-gray-600">
-          Use Invoice Engine as an AI invoice generator: connect it to your AI
-          app and sign in once. Then ask for an invoice in plain words: it is
-          saved to your account and you get the PDF link in the chat. Free with
-          an Invoice Engine account.
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-gray-600">
+          Use Invoice Engine as an AI invoice generator: connect it to ChatGPT
+          or Claude, sign in once, and make, find, copy and edit invoices by
+          chatting. Every invoice is saved to your account and you get the PDF
+          link in the chat. Free with an Invoice Engine account.
         </p>
 
-        <section aria-labelledby="connector-url" className="mt-8 space-y-3">
-          <h2 id="connector-url" className="text-sm font-semibold text-gray-900">
-            Your connector URL
+        <section
+          aria-labelledby="connector-url"
+          className="mt-8 max-w-3xl rounded-2xl bg-gray-900 p-5 sm:p-6"
+        >
+          <h2
+            id="connector-url"
+            className="text-xs font-semibold uppercase tracking-wider text-teal-200"
+          >
+            Your connector URL: paste this into your AI tool
           </h2>
-          <CopyText text={MCP_URL} label="Copy URL" />
-          <p className="text-sm text-gray-500">
-            Paste this into your AI app. The steps for each app are below. You
-            sign in the first time you use it.
+          <div className="mt-3">
+            <CopyText text={MCP_URL} label="Copy URL" tone="dark" />
+          </div>
+          <p className="mt-3 text-sm text-gray-300">
+            You sign in the first time you use it. The steps for each app are
+            below.
           </p>
+        </section>
+
+        <section aria-labelledby="setup-steps" className="mt-14">
+          <h2 id="setup-steps" className="text-2xl font-bold tracking-tight text-gray-900">
+            Set up in about two minutes
+          </h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+            {SETUP_STEPS.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="text-base font-semibold text-gray-900">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-600">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 rounded-xl border border-brand-line bg-brand-soft px-4 py-3 text-sm leading-relaxed text-gray-700">
+            <Strong>Stuck?</Strong>{" "}
+            ChatGPT and Claude rename these menus from
+            time to time. If sign-in stalls, remove and re-add the connector,
+            then click Refresh in your AI tool&apos;s connector settings.
+          </p>
+        </section>
+
+        <section aria-labelledby="app-steps" className="mt-14">
+          <h2 id="app-steps" className="text-2xl font-bold tracking-tight text-gray-900">
+            Steps for your app
+          </h2>
+          <div className="mt-6 grid items-start gap-4 lg:grid-cols-2">
+            <AppCard icon={<ChatGptIcon className="size-5 text-gray-900" />} title="ChatGPT">
+              <Steps
+                steps={[
+                  <>Open <Strong>Settings → Apps &amp; Connectors → Advanced settings</Strong> and turn on <Strong>Developer mode</Strong>.</>,
+                  <>Click <Strong>Create</Strong> to add a connector. Name it <Strong>Invoice Engine</Strong>, paste the connector URL and choose <Strong>OAuth</Strong>.</>,
+                  <>If ChatGPT warns about custom connectors, tick that you trust it and continue. Click <Strong>Connect</Strong> and sign in.</>,
+                  <>In a new chat, turn on Invoice Engine from the <Strong>+</Strong> (tools) menu and ask for an invoice.</>,
+                ]}
+              />
+              <p className="text-gray-500">
+                <Strong>If you don’t see Developer mode:</Strong> your plan or
+                workspace may not offer custom connectors yet, or an admin may
+                have turned them off. You can still{" "}
+                <Link
+                  href="/free-invoice-generator#try-it"
+                  className="font-medium text-brand underline underline-offset-2 hover:text-brand-strong"
+                >
+                  make the invoice on the site
+                </Link>
+                , or use Claude instead.
+              </p>
+            </AppCard>
+
+            <AppCard icon={<ClaudeIcon className="size-5" />} title="Claude.ai and Claude Desktop">
+              <Steps
+                steps={[
+                  <>Open <Strong>Settings → Connectors</Strong> and click <Strong>Add custom connector</Strong>.</>,
+                  <>Name it <Strong>Invoice Engine</Strong>, paste the connector URL and click <Strong>Add</Strong>, then <Strong>Connect</Strong> and sign in.</>,
+                  <>In a new chat, check that Invoice Engine is switched on in the tools menu, then ask for an invoice.</>,
+                ]}
+              />
+              <p className="text-gray-500">
+                A connector added on claude.ai also shows up in Claude Desktop
+                when you use the same account.
+              </p>
+            </AppCard>
+
+            <AppCard icon={<ClaudeIcon className="size-5" />} title="Claude Code">
+              <p>Run this once in your terminal, then start a new Claude Code session:</p>
+              <CopyText text={CLAUDE_CODE_COMMAND} label="Copy" />
+              <p>
+                Then type <InlineCode>/mcp</InlineCode>, pick invoice-engine and
+                choose <Strong>Authenticate</Strong> to sign in in your browser.
+              </p>
+            </AppCard>
+
+            <AppCard
+              icon={
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" className="size-5 text-gray-700" aria-hidden="true">
+                  <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z M4 7.5 12 12l8-4.5M12 12v9" />
+                </svg>
+              }
+              title="Cursor and other MCP apps"
+            >
+              <p>
+                Add Invoice Engine to the app’s MCP settings, then sign in when
+                the app asks. In Cursor, that’s <InlineCode>~/.cursor/mcp.json</InlineCode>:
+              </p>
+              <CodeBlock>{GENERIC_CONFIG}</CodeBlock>
+              <p>
+                Apps that can only run local (stdio) servers can connect through{" "}
+                <InlineCode>mcp-remote</InlineCode>, which needs Node.js:
+              </p>
+              <CodeBlock>{STDIO_CONFIG}</CodeBlock>
+            </AppCard>
+          </div>
         </section>
 
         <GuideSection title="How it works">
@@ -228,88 +406,60 @@ export default function ConnectPage() {
           </ul>
         </GuideSection>
 
-        <GuideSection title="Signing in">
-          <p>The first time your AI tool uses Invoice Engine:</p>
-          <Steps
-            steps={[
-              <>Your AI tool shows a <Strong>Connect</Strong> or <Strong>Sign in</Strong> button. Click it.</>,
-              <>Invoice Engine opens. <Strong>Log in</Strong>, or create a free account. Google works too.</>,
-              <>Check what the tool will be allowed to do and click <Strong>Allow</Strong>.</>,
-              <>You’re sent back to your chat, connected. You usually won’t need to sign in again, unless you disconnect, change your password or the AI tool resets its connection.</>,
-            ]}
-          />
-        </GuideSection>
-
-        <GuideSection title="ChatGPT">
-          <Steps
-            steps={[
-              <>Open <Strong>Settings → Apps &amp; Connectors → Advanced settings</Strong> and turn on <Strong>Developer mode</Strong>.</>,
-              <>Click <Strong>Create</Strong> to add a connector. Name it <Strong>Invoice Engine</Strong>, paste the connector URL and choose <Strong>OAuth</Strong> for authentication.</>,
-              <>If ChatGPT warns about custom connectors, tick that you trust it and continue. Then click <Strong>Connect</Strong> and sign in as described above.</>,
-              <>In a new chat, turn on Invoice Engine from the <Strong>+</Strong> (tools) menu and ask for an invoice.</>,
-            ]}
-          />
-          <p className="text-sm text-gray-500">
-            ChatGPT renames these menus from time to time, and custom connectors
-            may depend on your plan. If the tool is missing or seems out of date,
-            open the connector in Settings and click Refresh.
+        <section
+          id="permissions"
+          aria-labelledby="permissions-heading"
+          className="mt-14 scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8"
+        >
+          <h2 id="permissions-heading" className="text-2xl font-bold tracking-tight text-gray-900">
+            What connecting allows, and what it never does
+          </h2>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-gray-600">
+            Before you click Allow, you see this same list. Up to{" "}
+            {MCP_DAILY_LIMIT} invoices a day can be made from AI chat, to stop
+            runaway requests; on the website there is no limit. Disconnecting in
+            Settings → Connected AI apps, or in your AI tool, stops access
+            straight away. Your invoices stay put.
           </p>
-          <p className="text-sm text-gray-500">
-            <Strong>If you don’t see Developer mode:</Strong> your ChatGPT plan
-            or workspace may not offer custom connectors yet, or an admin may
-            have turned them off. You can still{" "}
-            <Link
-              href="/free-invoice-generator#try-it"
-              className="font-medium text-brand underline underline-offset-2 hover:text-brand-strong"
-            >
-              make the invoice on the site
-            </Link>
-            , or use Claude or Cursor instead.
-          </p>
-        </GuideSection>
-
-        <GuideSection title="Claude.ai and Claude Desktop">
-          <Steps
-            steps={[
-              <>Open <Strong>Settings → Connectors</Strong> and click <Strong>Add custom connector</Strong>.</>,
-              <>Name it <Strong>Invoice Engine</Strong>, paste the connector URL and click <Strong>Add</Strong>, then <Strong>Connect</Strong> and sign in.</>,
-              <>In a new chat, check that Invoice Engine is switched on in the tools menu, then ask for an invoice.</>,
-            ]}
-          />
-          <p className="text-sm text-gray-500">
-            A connector added on claude.ai also shows up in Claude Desktop when
-            you use the same account.
-          </p>
-        </GuideSection>
-
-        <GuideSection title="Claude Code">
-          <p>Run this once in your terminal, then start a new Claude Code session:</p>
-          <CopyText text={CLAUDE_CODE_COMMAND} label="Copy" />
-          <p>
-            Then type <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-900">/mcp</code>,
-            pick invoice-engine and choose <Strong>Authenticate</Strong> to sign in in your browser.
-          </p>
-        </GuideSection>
-
-        <GuideSection title="Cursor and other MCP apps">
-          <p>
-            Add Invoice Engine to the app’s MCP settings, then sign in when the
-            app asks. In Cursor, that’s{" "}
-            <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-900">
-              ~/.cursor/mcp.json
-            </code>
-            :
-          </p>
-          <CodeBlock>{GENERIC_CONFIG}</CodeBlock>
-          <p>
-            Apps that can only run local (stdio) servers can connect through{" "}
-            <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-900">
-              mcp-remote
-            </code>
-            , which needs Node.js:
-          </p>
-          <CodeBlock>{STDIO_CONFIG}</CodeBlock>
-        </GuideSection>
+          <div className="mt-6 grid gap-8 sm:grid-cols-2">
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                The app will be able to
+              </h3>
+              <ul className="mt-4 space-y-4">
+                {CAN_DO.map((item) => (
+                  <li key={item.title} className="flex gap-3">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
+                      <CheckIcon className="size-4" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-gray-900">{item.title}</span>
+                      <span className="block text-sm text-gray-500">{item.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                It won&apos;t be able to
+              </h3>
+              <ul className="mt-4 space-y-4">
+                {CANNOT_DO.map((item) => (
+                  <li key={item.title} className="flex gap-3">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-600">
+                      <CrossIcon className="size-4" />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-semibold text-gray-900">{item.title}</span>
+                      <span className="block text-sm text-gray-500">{item.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <GuideSection title="Good to know">
           <dl className="grid gap-4 sm:grid-cols-2">
@@ -328,16 +478,22 @@ export default function ConnectPage() {
         </GuideSection>
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Link
-            href="/signup?next=/connect"
-            className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
-          >
-            Create a free account
-            <ArrowRightIcon />
-          </Link>
+          <AuthAwareLink
+            signedOut={{
+              href: "/signup?next=/connect",
+              label: (
+                <>
+                  Create a free account
+                  <ArrowRightIcon />
+                </>
+              ),
+            }}
+            signedIn={null}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+          />
           <Link
             href="/free-invoice-generator#try-it"
-            className="text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-gray-600 transition-colors hover:text-gray-900"
           >
             Or make an invoice on the site, no signup
           </Link>
