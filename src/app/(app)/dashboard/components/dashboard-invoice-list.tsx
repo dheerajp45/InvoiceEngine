@@ -6,7 +6,7 @@ import {
   formatDisplayDate,
 } from "@/app/components/InvoiceDocument";
 import { InvoiceRowMenu } from "./invoice-row-menu";
-import { AiMadeBadge } from "@/app/components/AiMadeBadge";
+import { MadeVia } from "@/app/components/MadeVia";
 
 export type DashboardInvoiceRow = {
   id: string;
@@ -18,8 +18,10 @@ export type DashboardInvoiceRow = {
   total: number;
   /** Resolved invoice currency (invoice override or business default). */
   currency: string;
-  /** Made by a connected AI app (createdVia "ai_chat"). */
-  madeInAiChat?: boolean;
+  /** Invoice.createdVia: "ai_chat" (made by a connected AI app) or "web". */
+  createdVia: string;
+  /** e.g. "Logo design · 12 hrs × $40.00 + 2 more" (empty when no items). */
+  itemSummary: string;
 };
 
 type DashboardInvoiceListProps = {
@@ -98,15 +100,12 @@ export function DashboardInvoiceList({
                     {amount}
                   </span>
                 </div>
-                <p className="mt-0.5 truncate text-sm text-gray-500">
-                  {inv.madeInAiChat ? (
-                    <span className="mr-1.5 align-middle">
-                      <AiMadeBadge />
-                    </span>
-                  ) : null}
-                  {inv.invoiceName}
+                <p className="mt-0.5 truncate text-sm text-gray-600">
+                  {inv.itemSummary || inv.invoiceName}
+                </p>
+                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-500">
+                  <MadeVia via={inv.createdVia} />
                   <span className="md:hidden">
-                    {" · "}
                     {inv.invoiceNumber} · {date}
                   </span>
                 </p>

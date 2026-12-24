@@ -42,7 +42,7 @@ export function InvoiceSearch({ defaultValue }: { defaultValue: string }) {
         e.preventDefault();
         go(value);
       }}
-      className="relative w-full sm:w-72"
+      className="relative w-full"
     >
       <svg
         viewBox="0 0 20 20"
@@ -58,7 +58,7 @@ export function InvoiceSearch({ defaultValue }: { defaultValue: string }) {
         name="q"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Search client, name or number"
+        placeholder="Search by client, invoice name or number"
         aria-label="Search invoices"
         aria-busy={pending}
         className="input pl-9 pr-9"

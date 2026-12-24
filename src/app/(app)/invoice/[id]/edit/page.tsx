@@ -28,7 +28,7 @@ export default async function EditInvoicePage({
   const [invoice, business] = await Promise.all([
     prisma.invoice.findFirst({
       where: { userId: session.user.id, id },
-      include: { items: true },
+      include: { items: { orderBy: { id: "asc" } } },
     }),
     ensureBusinessSettings(session.user.id),
   ]);
