@@ -14,7 +14,30 @@ export function oauthQueryFrom(params: QueryInput): string | null {
   }
   const query = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
-    if (typeof value === "string") query.set(key, value);
+    // ?error= is added by a failed Google login; it isn't part of the request.
+    if (key === "error") continue;
+    // Better Auth signs repeated keys (ba_param=...&ba_param=...), which Next
+    // hands over as arrays. Dropping them breaks the signature, so the
+    // connect can't resume after switching between log in and sign up.
+    if (typeof value === "string") query.append(key, value);
+    else if (Array.isArray(value)) value.forEach((v) => query.append(key, v));
   }
+  return query.toString();
+}
+
+/**
+ * Same as oauthQueryFrom, for a browser URL (client components). Leaves out
+ * keys that belong to the current page, like the password-reset token.
+ */
+export function oauthQueryFromSearch(
+  search: string | URLSearchParams,
+  omit: string[] = ["token", "error"]
+): string | null {
+  const params = new URLSearchParams(search);
+  if (!params.get("sig") || !params.get("client_id")) return null;
+  const query = new URLSearchParams();
+  params.forEach((value, key) => {
+    if (!omit.includes(key)) query.append(key, value);
+  });
   return query.toString();
 }

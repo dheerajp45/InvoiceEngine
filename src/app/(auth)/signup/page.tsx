@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../../lib/auth";
 import { safeNextPath } from "../../../../lib/safe-next";
 import { oauthQueryFrom } from "../../../../lib/oauth-flow";
+import { googleLoginErrorMessage } from "../../../../lib/auth-errors";
 import SignUpForm from "./SignUpForm";
 
 export const metadata = privatePageMetadata("Create a free account", "/signup");
@@ -25,5 +26,11 @@ export default async function SignUpPage({
     redirect(next);
   }
 
-  return <SignUpForm next={next} oauthQuery={oauthQuery} />;
+  return (
+    <SignUpForm
+      next={next}
+      oauthQuery={oauthQuery}
+      initialError={googleLoginErrorMessage(params.error)}
+    />
+  );
 }

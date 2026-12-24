@@ -3,11 +3,13 @@
 import { headers } from "next/headers";
 import { auth } from "../../../lib/auth";
 import { prisma } from "../../../lib/prisma";
-import { getNextInvoiceNumber } from "../../../lib/invoice-number";
+import { allocateInvoiceNumber } from "../../../lib/invoice-number";
 import {
   createInvoiceForUser,
   normalizeInvoiceInput,
   validateInvoiceInput,
+  isDuplicateInvoiceNumber,
+  duplicateNumberMessage,
   type CreateInvoiceInput,
   type InvoiceActionResult,
 } from "../../../lib/invoice-service";
@@ -86,7 +88,9 @@ export async function updateInvoice(
 
   // Replace items and update the invoice in one transaction, so a failed
   // update can't leave the invoice with no items.
-  const [, updatedInvoice] = await prisma.$transaction([
+  let updatedInvoice;
+  try {
+    [, updatedInvoice] = await prisma.$transaction([
     prisma.invoiceItem.deleteMany({
       where: { invoiceId: foundInvoice.id },
     }),
@@ -114,7 +118,13 @@ export async function updateInvoice(
         },
       },
     }),
-  ]);
+    ]);
+  } catch (error) {
+    if (isDuplicateInvoiceNumber(error)) {
+      return { ok: false, error: duplicateNumberMessage(invoiceNumber) };
+    }
+    throw error;
+  }
 
   return { ok: true, id: updatedInvoice.id };
 }
@@ -140,7 +150,7 @@ export async function duplicateInvoice(id: string) {
     throw new Error("Invoice not found");
   }
 
-  const invoiceNumber = await getNextInvoiceNumber(session.user.id);
+  const invoiceNumber = await allocateInvoiceNumber(session.user.id);
 
   const copy = await prisma.invoice.create({
     data: {

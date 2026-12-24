@@ -7,6 +7,7 @@ import { resend } from "../../../lib/resend";
 import { ensureBusinessSettings } from "../../../lib/business";
 import { checkRateLimit } from "../../../lib/rate-limit";
 import { renderInvoicePDF } from "@/app/components/InvoicePDF";
+import { escapeHtml } from "../../../lib/escape-html";
 
 export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
   const session = await auth.api.getSession({
@@ -29,7 +30,7 @@ export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
     throw new Error("Invoice id is required");
   }
 
-  const rate = checkRateLimit(
+  const rate = await checkRateLimit(
     `email:${session.user.id}`,
     10,
     60 * 60 * 1000
@@ -84,10 +85,10 @@ export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
     to: toEmail,
     subject: `Invoice ${invoice.invoiceNumber} from ${fromName}`,
     html: `
-      <p>Hi ${invoice.customerName},</p>
-      <p>Please find invoice <b>${invoice.invoiceNumber}</b> attached as a PDF.</p>
-      <p>You can also <a href="${invoiceLink}">view it online</a>.</p>
-      <p>Thanks,<br/>${fromName}</p>
+      <p>Hi ${escapeHtml(invoice.customerName)},</p>
+      <p>Please find invoice <b>${escapeHtml(invoice.invoiceNumber)}</b> attached as a PDF.</p>
+      <p>You can also <a href="${escapeHtml(invoiceLink)}">view it online</a>.</p>
+      <p>Thanks,<br/>${escapeHtml(fromName)}</p>
     `,
     attachments: [
       {

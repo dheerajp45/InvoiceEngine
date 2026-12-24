@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { authClient } from "../../../lib/auth-client";
 import { BrandLogo } from "@/app/components/BrandLogo";
-import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
+import { useOAuthClient } from "@/app/components/auth/OAuthClientName";
+import type { ClientOrigin } from "../../../lib/oauth-client-trust";
 import { MCP_DAILY_LIMIT } from "../../../lib/mcp-limits";
 
 const CAN = [
@@ -23,12 +24,15 @@ export default function ConsentForm({
   clientId,
   email,
   hasRequest,
+  origin,
 }: {
   clientId: string | null;
   email: string;
   hasRequest: boolean;
+  origin: ClientOrigin;
 }) {
-  const clientName = useOAuthClientName(hasRequest ? clientId : null, true);
+  const { name: clientName, loaded } = useOAuthClient(hasRequest ? clientId : null, true);
+  const unverified = origin.trust === "unknown";
   const [busy, setBusy] = useState<"allow" | "cancel" | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -74,6 +78,25 @@ export default function ConsentForm({
               <p className="mt-2 text-sm text-gray-600">
                 Signed in as <span className="font-medium text-gray-900">{email}</span>
               </p>
+              <p className="mt-1 text-sm text-gray-600">
+                Sends you back to{" "}
+                <span className="font-medium text-gray-900">
+                  {origin.returnHost ?? "an unknown address"}
+                </span>
+              </p>
+
+              {unverified ? (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+                >
+                  <p className="font-semibold">Unverified app</p>
+                  <p className="mt-1">
+                    Any app can call itself &ldquo;{clientName}&rdquo;. Only allow this if you
+                    started connecting from {origin.returnHost ?? "this app"} yourself.
+                  </p>
+                </div>
+              ) : null}
 
               <h2 className="mt-6 text-sm font-semibold text-gray-900">{clientName} will be able to:</h2>
               <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
@@ -96,7 +119,9 @@ export default function ConsentForm({
               </ul>
 
               <p className="mt-5 text-xs leading-relaxed text-gray-500">
-                You can disconnect it at any time from your AI tool&apos;s settings.
+                {clientName} will also see your name and email address. It keeps this
+                access while you&apos;re logged out of Invoice Engine, until you remove it in
+                your AI tool&apos;s settings or change your Invoice Engine password.
               </p>
 
               {error ? (
@@ -117,10 +142,10 @@ export default function ConsentForm({
                 <button
                   type="button"
                   onClick={() => answer(true)}
-                  disabled={busy !== null}
+                  disabled={busy !== null || !loaded}
                   className="btn-primary w-full"
                 >
-                  {busy === "allow" ? "Allowing..." : "Allow"}
+                  {busy === "allow" ? "Allowing..." : loaded ? "Allow" : "Loading..."}
                 </button>
               </div>
             </>

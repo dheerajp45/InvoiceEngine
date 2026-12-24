@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../../lib/auth";
 import { safeNextPath } from "../../../../lib/safe-next";
 import { oauthQueryFrom } from "../../../../lib/oauth-flow";
+import { googleLoginErrorMessage } from "../../../../lib/auth-errors";
 import SignInForm from "./SignInForm";
 
 export const metadata = privatePageMetadata("Log in", "/signin");
@@ -25,5 +26,11 @@ export default async function SignInPage({
     redirect(next);
   }
 
-  return <SignInForm next={next} oauthQuery={oauthQuery} />;
+  return (
+    <SignInForm
+      next={next}
+      oauthQuery={oauthQuery}
+      initialError={googleLoginErrorMessage(params.error)}
+    />
+  );
 }

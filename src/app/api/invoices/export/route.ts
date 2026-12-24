@@ -24,7 +24,7 @@ export async function GET() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const rate = checkRateLimit(`export:${session.user.id}`, 5, 60 * 60 * 1000);
+  const rate = await checkRateLimit(`export:${session.user.id}`, 5, 60 * 60 * 1000);
   if (!rate.ok) {
     return NextResponse.json(
       { error: `Too many downloads. Try again in ${rate.retryAfterSec} seconds.` },

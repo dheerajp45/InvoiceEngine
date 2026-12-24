@@ -12,10 +12,13 @@ import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
 export default function SignInForm({
   next = "/dashboard",
   oauthQuery = null,
+  initialError = null,
 }: {
   next?: string;
   /** Set when an AI tool opened this page to connect (lib/oauth-flow.ts). */
   oauthQuery?: string | null;
+  /** A message for ?error= after a failed Google login. */
+  initialError?: string | null;
 }) {
   const router = useRouter();
   const clientName = useOAuthClientName(
@@ -23,7 +26,7 @@ export default function SignInForm({
     false
   );
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -73,6 +76,7 @@ export default function SignInForm({
       }
       error={error}
       googleCallbackURL={next}
+      googleErrorCallbackURL={oauthQuery ? `/signin?${oauthQuery}` : withNext("/signin", next)}
       footer={
         <>
           Don&apos;t have an account?{" "}
@@ -107,7 +111,7 @@ export default function SignInForm({
               Password
             </label>
             <Link
-              href="/password-reset-request"
+              href={oauthQuery ? `/password-reset-request?${oauthQuery}` : "/password-reset-request"}
               className="text-xs font-medium text-brand hover:text-brand-strong"
             >
               Forgot password?

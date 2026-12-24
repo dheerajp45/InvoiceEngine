@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 export const runtime = "nodejs";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ publicId : string }> }
 ) {
 
@@ -23,6 +23,18 @@ export async function GET(
   }
 
   const business = await ensureBusinessSettings(invoice.userId);
+
+  // Rendering a PDF is slow, so a repeat download of an unchanged invoice
+  // gets a 304 instead of a fresh render. Editing the invoice or the business
+  // details changes the tag.
+  const etag = `"${invoice.id}-${invoice.updatedAt.getTime()}-${business.updatedAt.getTime()}"`;
+  const cacheHeaders = {
+    ETag: etag,
+    "Cache-Control": "public, max-age=0, must-revalidate",
+  };
+  if (request.headers.get("if-none-match") === etag) {
+    return new NextResponse(null, { status: 304, headers: cacheHeaders });
+  }
 
   const buffer = await renderInvoicePDF(
     {
@@ -52,6 +64,7 @@ export async function GET(
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,
+      ...cacheHeaders,
     },
   });
 }

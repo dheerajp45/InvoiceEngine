@@ -12,10 +12,13 @@ import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
 export default function SignUpForm({
   next = "/dashboard",
   oauthQuery = null,
+  initialError = null,
 }: {
   next?: string;
   /** Set when an AI tool opened this page to connect (lib/oauth-flow.ts). */
   oauthQuery?: string | null;
+  /** A message for ?error= after a failed Google login. */
+  initialError?: string | null;
 }) {
   const router = useRouter();
   const clientName = useOAuthClientName(
@@ -23,7 +26,7 @@ export default function SignUpForm({
     false
   );
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -63,6 +66,7 @@ export default function SignUpForm({
       }
       error={error}
       googleCallbackURL={next}
+      googleErrorCallbackURL={oauthQuery ? `/signup?${oauthQuery}` : withNext("/signup", next)}
       footer={
         <>
           Already have an account?{" "}

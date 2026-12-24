@@ -5,12 +5,14 @@ import { auth, MCP_RESOURCE } from "../../../../lib/auth";
 import { ensureBusinessSettings, isBusinessProfileComplete } from "../../../../lib/business";
 import { calculateInvoiceTotals, roundMoney } from "../../../../lib/invoice";
 import { createInvoiceForUser } from "../../../../lib/invoice-service";
-import { getNextInvoiceNumber } from "../../../../lib/invoice-number";
+import { allocateInvoiceNumber } from "../../../../lib/invoice-number";
 import { MCP_DAILY_LIMIT } from "../../../../lib/mcp-limits";
 import { formatMoney, isSupportedCurrency } from "../../../../lib/money";
 import { prisma } from "../../../../lib/prisma";
 import { getSiteUrl } from "../../../../lib/seo";
 import { MAX_UNIT_LENGTH } from "@/app/types/invoice";
+import { hasActiveConsent } from "../../../../lib/oauth-revoke";
+import { checkRateLimit } from "../../../../lib/rate-limit";
 
 export const runtime = "nodejs";
 
@@ -47,12 +49,36 @@ async function findInvoice(userId: string, ref: string) {
     include: { items: true },
   });
   if (byId) return byId;
-  // Invoice numbers aren't unique: take the newest with that number.
-  return prisma.invoice.findFirst({
+  // Older invoices can share a number. Only answer when it's unambiguous;
+  // otherwise the tools ask the AI to pick by id (see ambiguousNumber).
+  const matches = await prisma.invoice.findMany({
     where: { userId, invoiceNumber: { equals: value, mode: "insensitive" } },
     include: { items: true },
     orderBy: { createdAt: "desc" },
+    take: 5,
   });
+  return matches.length === 1 ? matches[0] : null;
+}
+
+/** When a number matches several invoices: a short list to choose from by id. */
+async function ambiguousNumber(userId: string, ref: string) {
+  const matches = await prisma.invoice.findMany({
+    where: { userId, invoiceNumber: { equals: ref.trim(), mode: "insensitive" } },
+    select: { id: true, customerName: true, invoiceDate: true, currency: true },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+  if (matches.length < 2) return null;
+  const rows = matches.map(
+    (m) => `- id ${m.id}: ${m.customerName}, ${day(m.invoiceDate)}${m.currency ? `, ${m.currency}` : ""}`
+  );
+  return text(
+    [
+      `Several invoices are numbered "${ref.trim()}". Ask the user which one they mean, then call again with its id:`,
+      ...rows,
+    ].join("\n"),
+    true
+  );
 }
 
 type InvoiceWithItems = NonNullable<Awaited<ReturnType<typeof findInvoice>>>;
@@ -79,6 +105,16 @@ async function aiInvoicesToday(userId: string) {
       createdAt: { gt: new Date(Date.now() - 24 * 60 * 60 * 1000) },
     },
   });
+}
+
+/**
+ * Takes one of today's AI invoices, atomically. The count above can't stop
+ * two calls at the same moment, and deleting invoices lowers it; this
+ * counter (lib/rate-limit.ts) does neither.
+ */
+async function reserveAiInvoice(userId: string) {
+  const rate = await checkRateLimit(`mcp-create:${userId}`, MCP_DAILY_LIMIT, 24 * 60 * 60 * 1000);
+  return rate.ok;
 }
 
 function limitReached(siteUrl: string) {
@@ -168,6 +204,10 @@ const createSchema = z.object({
     .optional()
     .describe("Optional. Leave out to use the account's next number, e.g. INV-2026-0007."),
   invoiceDate: isoDay().optional().describe("Invoice date as YYYY-MM-DD. Default today."),
+  allowDuplicate: z
+    .boolean()
+    .optional()
+    .describe("Leave out. Set true only if the user clearly asked for a second, identical invoice made in the last few minutes."),
   note: z
     .string()
     .trim()
@@ -175,6 +215,43 @@ const createSchema = z.object({
     .optional()
     .describe("Optional note: payment terms, due date, bank details, thank-you message"),
 });
+
+/**
+ * A retried tool call (timeout, dropped connection) would otherwise save the
+ * same invoice twice. Finds an identical AI-made invoice from the last few
+ * minutes.
+ */
+async function recentIdenticalInvoice(
+  userId: string,
+  args: z.infer<typeof createSchema>,
+  currency: string
+) {
+  const since = new Date(Date.now() - 5 * 60 * 1000);
+  const candidates = await prisma.invoice.findMany({
+    where: {
+      userId,
+      createdVia: "ai_chat",
+      createdAt: { gte: since },
+      customerName: args.customerName,
+      currency,
+    },
+    include: { items: true },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
+  const key = (items: { name: string; quantity: number; price: number }[]) =>
+    items.map((i) => `${i.name}|${i.quantity}|${roundMoney(i.price)}`).join("~");
+  const wanted = key(args.items);
+  return (
+    candidates.find(
+      (c) =>
+        key(c.items) === wanted &&
+        c.tax === (args.tax ?? 0) &&
+        c.discount === (args.discount ?? 0) &&
+        (!args.invoiceNumber || c.invoiceNumber === args.invoiceNumber)
+    ) ?? null
+  );
+}
 
 async function createInvoiceTool(args: z.infer<typeof createSchema>, ctx: Ctx) {
   const usedToday = await aiInvoicesToday(ctx.userId);
@@ -188,6 +265,23 @@ async function createInvoiceTool(args: z.infer<typeof createSchema>, ctx: Ctx) {
       true
     );
   }
+
+  if (!args.allowDuplicate) {
+    const existing = await recentIdenticalInvoice(ctx.userId, args, currency);
+    if (existing) {
+      return createdReply(
+        `This invoice was already created a moment ago (${existing.invoiceNumber}), so no duplicate was made.`,
+        existing,
+        currency,
+        ctx,
+        [
+          "If the user really wants a second identical invoice, ask them to confirm, then call create_invoice again with allowDuplicate: true.",
+        ]
+      );
+    }
+  }
+
+  if (!(await reserveAiInvoice(ctx.userId))) return limitReached(ctx.siteUrl);
 
   const result = await createInvoiceForUser(
     ctx.userId,
@@ -306,6 +400,8 @@ const getSchema = z.object({
 async function getInvoiceTool(args: z.infer<typeof getSchema>, ctx: Ctx) {
   const invoice = await findInvoice(ctx.userId, args.invoice);
   if (!invoice) {
+    const ambiguous = await ambiguousNumber(ctx.userId, args.invoice);
+    if (ambiguous) return ambiguous;
     return text(`No invoice "${args.invoice}" in the user's account. Use list_invoices to find it.`, true);
   }
   const business = await ensureBusinessSettings(ctx.userId);
@@ -350,14 +446,20 @@ async function duplicateInvoiceTool(args: z.infer<typeof duplicateSchema>, ctx: 
 
   const source = await findInvoice(ctx.userId, args.invoice);
   if (!source) {
+    const ambiguous = await ambiguousNumber(ctx.userId, args.invoice);
+    if (ambiguous) return ambiguous;
     return text(`No invoice "${args.invoice}" in the user's account. Use list_invoices to find it.`, true);
   }
   const newCustomer = Boolean(args.customerName);
 
+  if (!(await reserveAiInvoice(ctx.userId))) return limitReached(ctx.siteUrl);
+
   const copy = await prisma.invoice.create({
     data: {
-      invoiceName: source.invoiceName,
-      invoiceNumber: await getNextInvoiceNumber(ctx.userId),
+      // A copy for a different customer doesn't keep the old title or note,
+      // which often name the previous client or their payment details.
+      invoiceName: newCustomer ? `Invoice for ${args.customerName}` : source.invoiceName,
+      invoiceNumber: await allocateInvoiceNumber(ctx.userId),
       invoiceDate: new Date(args.invoiceDate ?? day(new Date())),
       customerName: args.customerName ?? source.customerName,
       // A different customer doesn't inherit the old one's contact details.
@@ -365,7 +467,7 @@ async function duplicateInvoiceTool(args: z.infer<typeof duplicateSchema>, ctx: 
       customerPhone: newCustomer ? null : source.customerPhone,
       tax: source.tax,
       discount: source.discount,
-      note: source.note,
+      note: newCustomer ? null : source.note,
       currency: source.currency,
       createdVia: "ai_chat",
       userId: ctx.userId,
@@ -473,6 +575,21 @@ function mcpHandlerFor(ctx: Ctx) {
   );
 }
 
+/** A 401 with the OAuth challenge, so the AI app knows to sign in again. */
+function unauthorized(message: string) {
+  const resourceMetadata = `${getSiteUrl()}/.well-known/oauth-protected-resource/api/mcp`;
+  return Response.json(
+    { jsonrpc: "2.0", error: { code: -32001, message }, id: null },
+    {
+      status: 401,
+      headers: {
+        "WWW-Authenticate": `Bearer error="invalid_token", resource_metadata="${resourceMetadata}"`,
+        "Access-Control-Expose-Headers": "WWW-Authenticate",
+      },
+    }
+  );
+}
+
 /** Every request needs an access token from signing in (mcp() in lib/auth.ts). */
 const handler = requireMcpAuth(
   auth,
@@ -482,13 +599,19 @@ const handler = requireMcpAuth(
       ? await prisma.user.findUnique({ where: { id: userId }, select: { id: true } })
       : null;
     if (!user) {
-      return Response.json(
-        {
-          jsonrpc: "2.0",
-          error: { code: -32001, message: "This Invoice Engine account no longer exists." },
-          id: null,
-        },
-        { status: 401 }
+      return unauthorized("This Invoice Engine account no longer exists.");
+    }
+    // Access tokens are checked locally, so a disconnected app's token would
+    // otherwise keep working until it expires. No consent = disconnected.
+    const clientId =
+      typeof claims.azp === "string"
+        ? claims.azp
+        : typeof claims.client_id === "string"
+          ? claims.client_id
+          : null;
+    if (!clientId || !(await hasActiveConsent(user.id, clientId))) {
+      return unauthorized(
+        "This app was disconnected from Invoice Engine. Connect it again to keep using it."
       );
     }
     return mcpHandlerFor({ userId: user.id, siteUrl: getSiteUrl() })(request);

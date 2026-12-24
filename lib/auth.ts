@@ -7,6 +7,9 @@ import { fetchClientMetadataResource } from "@better-auth/cimd/node";
 // import { PrismaClient } from "@/generated/prisma/client";
 import { prisma } from "./prisma"
 import { resend } from "./resend";
+import { escapeHtml } from "./escape-html";
+import { revokeAiAccess } from "./oauth-revoke";
+import { createAuthMiddleware } from "better-auth/api";
 
 
 const APP_URL = (process.env.BETTER_AUTH_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -62,7 +65,7 @@ export const auth = betterAuth({
           to: user.email,
           subject: "Confirm your email — Invoice Engine",
           html: `
-            <p>Hi ${user.name ?? "there"},</p>
+            <p>Hi ${escapeHtml(user.name || "there")},</p>
             <p>Please confirm your email address. You need this before you can email invoices to clients:</p>
             <p><a href="${url}">Confirm my email</a></p>
             <p>If you didn't create an account, you can ignore this email.</p>
@@ -75,13 +78,19 @@ export const auth = betterAuth({
         enabled:true,
         autoSignIn: true,
         requireEmailVerification: false,
+        // A reset is often done because someone else got in: sign out every
+        // browser and cut off connected AI apps too.
+        revokeSessionsOnPasswordReset: true,
+        onPasswordReset: async ({ user }) => {
+          await revokeAiAccess(user.id);
+        },
         sendResetPassword: async ({ user, url }) => {
           await resend.emails.send({
             from: process.env.EMAIL_FROM!,
             to: user.email,
             subject: "Reset your password — Invoice Engine",
             html: `
-              <p>Hi ${user.name ?? "there"},</p>
+              <p>Hi ${escapeHtml(user.name || "there")},</p>
               <p>Click the link below to reset your password:</p>
               <p><a href="${url}">Reset my password</a></p>
               <p>If you didn't request this, you can ignore this email.</p>
@@ -104,13 +113,12 @@ export const auth = betterAuth({
           requireLocalEmailVerified: true 
         },
       },
-    // In-memory, per server instance: limits reset on restart/redeploy and are
-    // not shared between serverless instances. Acceptable for this version.
-    // Password-reset responses stay generic, so a 429 never reveals whether
+    // Stored in Postgres (RateLimit model) so limits hold across Vercel's
+    // serverless instances and redeploys. Password-reset responses stay generic, so a 429 never reveals whether
     // an account exists.
     rateLimit: {
       enabled: true,
-      storage: "memory",
+      storage: "database",
       window: 60,
       max: 100,
       customRules: {
@@ -126,9 +134,34 @@ export const auth = betterAuth({
       // need a sign-in from the last 15 minutes.
       freshAge: 60 * 15,
     },
+    hooks: {
+      // Changing the password from Settings also cuts off connected AI apps.
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/change-password") return;
+        const userId = ctx.context.session?.user.id;
+        const failed = ctx.context.returned instanceof Error;
+        if (userId && !failed) await revokeAiAccess(userId);
+      }),
+    },
+    databaseHooks: {
+      user: {
+        create: { before: async (user) => ({ data: { ...user, name: cleanName(user.name) } }) },
+        update: {
+          before: async (user) =>
+            typeof user.name === "string"
+              ? { data: { ...user, name: cleanName(user.name) } }
+              : { data: user },
+        },
+      },
+    },
     user: {
       // Invoices, items, settings, sessions and accounts cascade in the database.
       deleteUser: { enabled: true },
     },
     secret:process.env.BETTER_AUTH_SECRET
 });
+
+/** Names go into emails: drop angle brackets and cap the length. */
+function cleanName(name: unknown): string {
+  return String(name ?? "").replace(/[<>]/g, "").trim().slice(0, 100);
+}

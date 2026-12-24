@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "../../../../lib/auth-client";
 import { authErrorMessage } from "../../../../lib/auth-errors";
+import { oauthQueryFromSearch } from "../../../../lib/oauth-flow";
 import {
   AuthPageShell,
   authPrimaryButtonClass,
@@ -14,6 +15,10 @@ export default function PasswordResetForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
+  // Set when the reset started while connecting an AI tool: log in afterwards
+  // resumes that connect instead of a plain sign-in.
+  const oauthQuery = oauthQueryFromSearch(searchParams);
+  const signinHref = oauthQuery ? `/signin?${oauthQuery}` : "/signin";
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
@@ -60,7 +65,7 @@ export default function PasswordResetForm() {
 
     setMessage("Password reset successfully. Redirecting to sign in...");
     setLoading(false);
-    setTimeout(() => router.push("/signin"), 2000);
+    setTimeout(() => router.push(signinHref), 2000);
   }
 
   return (
@@ -73,7 +78,7 @@ export default function PasswordResetForm() {
       footer={
         <>
           Remember your password?{" "}
-          <Link href="/signin" className="font-medium text-gray-900 underline">
+          <Link href={signinHref} className="font-medium text-gray-900 underline">
             Log in
           </Link>
         </>
@@ -83,7 +88,7 @@ export default function PasswordResetForm() {
         <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
           This reset link is invalid or expired.{" "}
           <Link
-            href="/password-reset-request"
+            href={oauthQuery ? `/password-reset-request?${oauthQuery}` : "/password-reset-request"}
             className="font-medium text-red-900 underline"
           >
             Request a new link

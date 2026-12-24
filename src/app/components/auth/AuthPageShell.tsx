@@ -13,6 +13,7 @@ type AuthPageShellProps = {
   showGoogle?: boolean;
   /** Where Google sends the person back to after signing in. */
   googleCallbackURL?: string;
+  googleErrorCallbackURL?: string;
 };
 
 const inputFocusClass = "focus:border-brand focus:ring-brand/20";
@@ -64,6 +65,7 @@ export function AuthPageShell({
   message,
   showGoogle = true,
   googleCallbackURL,
+  googleErrorCallbackURL,
 }: AuthPageShellProps) {
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
@@ -108,7 +110,10 @@ export function AuthPageShell({
           {showGoogle ? (
             <>
               <div className="mt-6">
-                <GoogleButton callbackURL={googleCallbackURL} />
+                <GoogleButton
+                  callbackURL={googleCallbackURL}
+                  errorCallbackURL={googleErrorCallbackURL}
+                />
               </div>
 
               <div className="my-6">
