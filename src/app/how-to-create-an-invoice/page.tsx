@@ -4,6 +4,7 @@ import { LandingCta } from "@/components/landing/landing-cta";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon, CheckIcon } from "@/components/landing/landing-icons";
 import {
+  CONNECT_GUIDE_LINK,
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
@@ -12,14 +13,17 @@ import {
   GuideByline,
   GuideSection,
   SourceLink,
+  JsonLd,
 } from "@/components/landing/guide-parts";
 import { INVOICE_TEMPLATES } from "../../../lib/invoice-templates";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
+const DESCRIPTION =
+  "How to write an invoice step by step, with a filled-in example, what the law can require, payment terms you can copy and mistakes that delay payment.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "How to Create an Invoice (Step-by-Step)",
-  description:
-    "How to write an invoice step by step, with a filled-in example, what the law can require, payment terms you can copy and mistakes that delay payment.",
+  description: DESCRIPTION,
   path: "/how-to-create-an-invoice",
 });
 
@@ -49,7 +53,7 @@ const FAQ_ITEMS: readonly FaqItem[] = [
 const RELATED_GUIDES = [
   {
     href: "/free-invoice-generator",
-    title: "Invoice generator with no sign-up",
+    title: "Free invoice generator with no sign-up",
     description:
       "Fill in an invoice and download the PDF without an account.",
   },
@@ -65,6 +69,7 @@ const RELATED_GUIDES = [
     description:
       "Freelance, hourly and product sales invoices to fill in online or in Excel.",
   },
+  CONNECT_GUIDE_LINK,
 ] as const;
 
 const INVOICE_STEPS = [
@@ -124,7 +129,7 @@ export default function HowToCreateAnInvoicePage() {
         <GuideByline
           path="/how-to-create-an-invoice"
           headline="How to Create an Invoice (Step-by-Step)"
-          description="How to write an invoice step by step, with a worked example, what the law can require and mistakes that delay payment."
+          description={DESCRIPTION}
         />
 
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
@@ -300,12 +305,7 @@ export default function HowToCreateAnInvoicePage() {
         ctaLabel="Make an invoice"
         ctaHref="/free-invoice-generator#try-it"
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildFaqJsonLd(FAQ_ITEMS)),
-        }}
-      />
+      <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
     </MarketingPageShell>
   );
 }

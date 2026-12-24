@@ -4,17 +4,18 @@ import { LandingCta } from "@/components/landing/landing-cta";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon, CheckIcon } from "@/components/landing/landing-icons";
 import {
+  CONNECT_GUIDE_LINK,
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
-import { GuideSection, GuideTable } from "@/components/landing/guide-parts";
+import { GuideSection, GuideTable, JsonLd } from "@/components/landing/guide-parts";
 import { TryItSection } from "@/components/landing/try-it-section";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Invoice Generator with No Sign-Up (Free PDF)",
+  title: "Free Invoice Generator, No Sign-Up (PDF)",
   description:
-    "Fill in an invoice on this page and download the PDF. No sign-up, no email address, no cost. Any unit and 150+ currencies, with tax and discount worked out.",
+    "Free invoice generator with no sign-up: fill in the invoice and download the PDF. No email address, any unit, 150+ currencies, tax worked out.",
   path: "/free-invoice-generator",
 });
 
@@ -64,6 +65,13 @@ const RELATED_GUIDES = [
     description:
       "A step-by-step checklist of every field to include before sending an invoice.",
   },
+  {
+    href: "/invoice-generator-for-freelancers",
+    title: "Invoice Generator for Freelancers",
+    description:
+      "Bill by the hour, day or project, with your own units and a share link for clients.",
+  },
+  CONNECT_GUIDE_LINK,
 ] as const;
 
 const INCLUDED_FEATURES = [
@@ -84,7 +92,7 @@ export default function FreeInvoiceGeneratorPage() {
           No account needed
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-          Invoice generator with no sign-up
+          Free invoice generator with no sign-up
         </h1>
 
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
@@ -196,6 +204,16 @@ export default function FreeInvoiceGeneratorPage() {
             sharing—so your billing workflow stays lightweight and easy to use
             on desktop or mobile.
           </p>
+          <p className="text-base leading-relaxed text-gray-600">
+            Prefer to describe the work in a chat? Use Invoice Engine as an{" "}
+            <Link
+              href="/connect"
+              className="font-medium text-brand underline underline-offset-2 hover:text-brand-strong"
+            >
+              AI invoice generator for ChatGPT and Claude
+            </Link>
+            , with a free account.
+          </p>
         </section>
         </div>
       </article>
@@ -212,12 +230,7 @@ export default function FreeInvoiceGeneratorPage() {
         description="A free account keeps your details and invoices, so next month’s is a copy with a new date."
         ctaLabel="Create a free account"
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildFaqJsonLd(FAQ_ITEMS)),
-        }}
-      />
+      <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
     </MarketingPageShell>
   );
 }

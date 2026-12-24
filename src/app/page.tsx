@@ -14,6 +14,7 @@ import {
 import { MidnightMist } from "@/components/landing/midnight-mist";
 import { MobileCtaBar } from "@/components/landing/mobile-cta-bar";
 import { TryItSection } from "@/components/landing/try-it-section";
+import { JsonLd } from "@/components/landing/guide-parts";
 import {
   buildCanonical,
   buildFaqJsonLd,
@@ -56,16 +57,8 @@ export default function HomePage() {
       </main>
       <LandingFooter />
       <MobileCtaBar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(getHomeJsonLd()) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildFaqJsonLd(HOME_FAQ_ITEMS)),
-        }}
-      />
+      <JsonLd data={getHomeJsonLd()} />
+      <JsonLd data={buildFaqJsonLd(HOME_FAQ_ITEMS)} />
     </MidnightMist>
   );
 }

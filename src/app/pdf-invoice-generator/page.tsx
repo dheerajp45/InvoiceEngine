@@ -4,17 +4,20 @@ import { LandingCta } from "@/components/landing/landing-cta";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon, CheckIcon } from "@/components/landing/landing-icons";
 import {
+  CONNECT_GUIDE_LINK,
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
-import { GuideSection } from "@/components/landing/guide-parts";
+import { GuideSection, JsonLd } from "@/components/landing/guide-parts";
 import { TryItSection } from "@/components/landing/try-it-section";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
+const DESCRIPTION =
+  "Type your invoice, check the preview and download a print-ready A4 PDF. Free, with no signup. Tax, discount and totals are worked out for you.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "PDF Invoice Generator: Free, No Signup",
-  description:
-    "Type your invoice, check the preview and download a print-ready A4 PDF. Free, with no signup. Tax, discount and totals are worked out for you.",
+  description: DESCRIPTION,
   path: "/pdf-invoice-generator",
 });
 
@@ -59,7 +62,7 @@ const ALL_FAQ_ITEMS: readonly FaqItem[] = [...FAQ_ITEMS, ...PDF_FAQ_EXTRA];
 const RELATED_GUIDES = [
   {
     href: "/free-invoice-generator",
-    title: "Invoice generator with no sign-up",
+    title: "Free invoice generator with no sign-up",
     description:
       "See what you can do without an account, and what a free one adds.",
   },
@@ -69,6 +72,7 @@ const RELATED_GUIDES = [
     description:
       "Bill hourly or project work clearly and send client-ready links in seconds.",
   },
+  CONNECT_GUIDE_LINK,
 ] as const;
 
 const PDF_BENEFITS = [
@@ -212,12 +216,7 @@ export default function PdfInvoiceGeneratorPage() {
         description="A free account saves each invoice, so you can download the PDF again whenever you need it."
         ctaLabel="Create a free account"
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildFaqJsonLd(ALL_FAQ_ITEMS)),
-        }}
-      />
+      <JsonLd data={buildFaqJsonLd(ALL_FAQ_ITEMS)} />
     </MarketingPageShell>
   );
 }

@@ -4,6 +4,7 @@ import { LandingCta } from "@/components/landing/landing-cta";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon } from "@/components/landing/landing-icons";
 import {
+  CONNECT_GUIDE_LINK,
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
@@ -12,13 +13,16 @@ import {
   GuideSection,
   GuideTable,
   SourceLink,
+  JsonLd,
 } from "@/components/landing/guide-parts";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
+const DESCRIPTION =
+  "An invoice asks for payment. A receipt proves it was made. See both for the same sale, what each should show, and where quotes and credit notes fit.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Invoice vs Receipt — What’s the Difference?",
-  description:
-    "An invoice asks for payment. A receipt proves it was made. See both for the same sale, what each should show, and where quotes and credit notes fit.",
+  description: DESCRIPTION,
   path: "/invoice-vs-receipt",
 });
 
@@ -54,7 +58,7 @@ const RELATED_GUIDES = [
   },
   {
     href: "/free-invoice-generator",
-    title: "Invoice generator with no sign-up",
+    title: "Free invoice generator with no sign-up",
     description:
       "Fill in an invoice and download the PDF without an account.",
   },
@@ -64,6 +68,7 @@ const RELATED_GUIDES = [
     description:
       "Freelance, hourly and product sales invoices to fill in online or in Excel.",
   },
+  CONNECT_GUIDE_LINK,
 ] as const;
 
 const COMPARISON_ROWS = [
@@ -103,7 +108,7 @@ export default function InvoiceVsReceiptPage() {
         <GuideByline
           path="/invoice-vs-receipt"
           headline="Invoice vs Receipt: What’s the Difference?"
-          description="The difference between an invoice and a receipt, shown with one sale from start to finish, and how quotes and credit notes fit in."
+          description={DESCRIPTION}
         />
 
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
@@ -248,12 +253,7 @@ export default function InvoiceVsReceiptPage() {
         ctaLabel="Make an invoice"
         ctaHref="/free-invoice-generator#try-it"
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildFaqJsonLd(FAQ_ITEMS)),
-        }}
-      />
+      <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
     </MarketingPageShell>
   );
 }

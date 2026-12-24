@@ -7,7 +7,7 @@ import { buildPageMetadata } from "../../../lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "What Invoice Engine stores with and without an account, who can see your invoices, which services handle the data, and how to delete it.",
+    "What Invoice Engine stores with and without an account, who can see your invoices, what connected AI tools can do, and how to delete your data.",
   path: "/privacy",
 });
 
@@ -53,7 +53,12 @@ export default function PrivacyPage() {
             </li>
             <li>
               for each login session, the IP address and browser type, to keep the
-              account secure.
+              account secure;
+            </li>
+            <li>
+              if you connect an AI tool, a record that you allowed it, which app
+              it is and the access tokens it uses, so it can reach your account
+              until you disconnect it.
             </li>
           </ul>
           <p>
@@ -64,10 +69,43 @@ export default function PrivacyPage() {
         </GuideSection>
         <GuideSection title="Who can see an invoice">
           <p>
-            Only you, unless you share it. Anyone who has an invoice’s share link
-            can open it and download the PDF without logging in, so treat the
-            link like the document itself. Shared invoices ask search engines not
-            to list them.
+            You, any AI tool you connect to your account (see below), and anyone
+            you give a share link to. Anyone who has an invoice’s share link can
+            open it and download the PDF without logging in, so treat the link
+            like the document itself. Shared invoices ask search engines not to
+            list them.
+          </p>
+        </GuideSection>
+        <GuideSection title="AI tools you connect">
+          <p>
+            You can connect an AI tool such as ChatGPT, Claude or Cursor to your
+            account. Nothing is shared with it until you log in and press Allow
+            on the Invoice Engine screen that names the app.
+          </p>
+          <p>Once you allow it, the AI tool can:</p>
+          <ul className="list-disc space-y-2.5 pl-5">
+            <li>see your name and email address;</li>
+            <li>
+              create, read, search, copy and edit your invoices, including your
+              clients’ names, email addresses and phone numbers and what you
+              billed, and total them by currency;
+            </li>
+            <li>
+              keep that access while you are logged out of Invoice Engine, until
+              it is disconnected.
+            </li>
+          </ul>
+          <p>
+            It can’t delete invoices, email your clients, or change your
+            settings, password or account. What the AI tool does with the
+            invoice details it reads is covered by that tool’s own privacy
+            policy, not this one.
+          </p>
+          <p>
+            To disconnect an AI tool, use Settings → Connected AI apps, or remove
+            Invoice Engine in the AI tool’s connector settings. Changing or
+            resetting your Invoice Engine password disconnects every AI tool at
+            once. Invoices it made stay in your account.
           </p>
         </GuideSection>
         <GuideSection title="Services that handle data for us">

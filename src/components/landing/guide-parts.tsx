@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
   formatPageDate,
   PUBLIC_PAGES,
   siteConfig,
@@ -18,15 +19,22 @@ export function JsonLd({ data }: { data: object }) {
   );
 }
 
-/** Who wrote the guide and when it last changed, plus matching Article data. */
+/**
+ * Who wrote the guide and when it last changed, plus matching Article and
+ * Home > page BreadcrumbList data. Pass the same description as the page's
+ * meta description so both say the same thing.
+ */
 export function GuideByline({
   path,
   headline,
   description,
+  breadcrumb,
 }: {
   path: PublicPath;
   headline: string;
   description: string;
+  /** Short name for the breadcrumb trail; defaults to the headline. */
+  breadcrumb?: string;
 }) {
   const { updated } = PUBLIC_PAGES[path];
   return (
@@ -41,6 +49,12 @@ export function GuideByline({
       , who builds Invoice Engine · Updated{" "}
       <time dateTime={updated}>{formatPageDate(updated)}</time>
       <JsonLd data={buildArticleJsonLd({ path, headline, description })} />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: breadcrumb ?? headline, path },
+        ])}
+      />
     </p>
   );
 }

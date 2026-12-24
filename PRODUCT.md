@@ -73,7 +73,7 @@ Growth is expected to come only from organic discovery: search (SEO), answer eng
 ## Brand Commitments
 
 - **Name**: Invoice Engine. **Domain**: invoice-engine.app.
-- **Existing assets**: `public/logo.svg`, `public/logo-landing.svg`, `public/logo-icon-landing.svg`, `public/tab-icon.png` (master for `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`), `public/og-image.png`.
+- **Existing assets**: `public/logo.svg`, `public/logo-landing.svg`, `public/logo-icon-landing.svg`, `design/tab-icon.png` (kept out of `public/`; master for `favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`), `public/og-image.png`.
 - **Current tagline**: "Invoicing, simplified."
 - **Creator** (in site config and structured data): Dheeraj Panyam.
 

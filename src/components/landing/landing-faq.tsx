@@ -31,7 +31,7 @@ export const HOME_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "Is my invoice data private?",
     answer:
-      "Yes, your workspace and invoices are tied to your account, so only you can create, edit, or delete them. Clients can only view a specific invoice if you choose to share its unique read-only link.",
+      "Yes. Your invoices are tied to your account. Only you can see them, plus any AI tool such as ChatGPT or Claude that you choose to connect, which you can disconnect at any time in Settings. Clients can only view a specific invoice if you share its read-only link.",
   },
   {
     question: "What details can I put on an invoice?",
