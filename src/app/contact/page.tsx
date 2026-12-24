@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuideSection, SourceLink, TextPage } from "@/components/landing/guide-parts";
+import { GuideSection, JsonLd, SourceLink, TextPage } from "@/components/landing/guide-parts";
 import { MarketingPageShell } from "@/components/landing/marketing-page-shell";
-import { buildPageMetadata, siteConfig } from "../../../lib/seo";
+import { buildPageMetadata, buildTrustPageJsonLd, siteConfig } from "../../../lib/seo";
+
+const DESCRIPTION =
+  "How to reach the developer of Invoice Engine with a question, a bug report, a correction or a privacy request.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
-  description:
-    "How to reach the developer of Invoice Engine with a question, a bug report, a correction or a privacy request.",
+  description: DESCRIPTION,
   path: "/contact",
 });
 
@@ -59,6 +61,14 @@ export default function ContactPage() {
           </ul>
         </GuideSection>
       </TextPage>
+      <JsonLd
+        data={buildTrustPageJsonLd({
+          type: "ContactPage",
+          name: "Contact Invoice Engine",
+          description: DESCRIPTION,
+          path: "/contact",
+        })}
+      />
     </MarketingPageShell>
   );
 }

@@ -41,7 +41,7 @@ const FEATURES = [
   {
     title: "Every invoice, kept private",
     description:
-      "Search, edit, duplicate or delete past invoices from your dashboard. Only you can see them unless you share a link.",
+      "Search, edit, duplicate or delete past invoices from your dashboard. Only you, and any AI tool you connect, can see them unless you share a link.",
   },
 ] as const;
 
@@ -285,14 +285,19 @@ export function AiToolsSection() {
           <SectionHeading
             id="ai-tools-heading"
             align="left"
-            title="Use with your AI tools like ChatGPT, Claude"
+            title="AI invoice generator for ChatGPT and Claude"
             description="Connect Invoice Engine to your AI chat and sign in once. Then ask for an invoice in plain words: it's saved to your account and you get the PDF link. Free with your account."
           />
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-600">
+            Describe the work in ChatGPT, Claude or Cursor and the AI invoice
+            generator saves the invoice to your dashboard with your business
+            details, ready to share or download. Prices stay in your currency.
+          </p>
           <Link
             href="/connect"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
-            See how to connect
+            See how to make invoices in ChatGPT
             <ArrowRightIcon />
           </Link>
         </div>

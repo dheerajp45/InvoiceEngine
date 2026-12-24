@@ -25,7 +25,7 @@ export const INVOICE_TEMPLATES: readonly InvoiceTemplate[] = [
     slug: "freelance",
     path: "/invoice-templates/freelance",
     name: "freelance",
-    title: "Freelance Invoice Template (Free PDF & Excel)",
+    title: "Freelance Invoice Template (PDF & Excel)",
     heading: "Freelance invoice template",
     metaDescription:
       "Free freelance invoice template for project work with milestones and extras. Fill it in online with no signup, or download it for Excel or as a PDF.",
@@ -97,7 +97,7 @@ export const INVOICE_TEMPLATES: readonly InvoiceTemplate[] = [
     title: "Hourly Invoice Template (Free PDF & Excel)",
     heading: "Hourly invoice template",
     metaDescription:
-      "Free hourly invoice template for consultants, tutors and contractors. Bill part hours at different rates, online with no signup, or download it for Excel or as a PDF.",
+      "Free hourly invoice template for consultants, tutors and contractors. Bill part hours at several rates online with no signup, or in Excel or PDF.",
     summary: "Time billed by the hour, with more than one rate and part hours.",
     intro:
       "Use this when you bill for time: consulting, tutoring, repairs or contract work. Each line is one kind of work at one rate, and part hours are written as decimals so the sums check out.",
@@ -164,7 +164,7 @@ export const INVOICE_TEMPLATES: readonly InvoiceTemplate[] = [
     slug: "product-sales",
     path: "/invoice-templates/product-sales",
     name: "product sales",
-    title: "Product Sales Invoice Template (Free PDF & Excel)",
+    title: "Product Sales Invoice Template, PDF & Excel",
     heading: "Product sales invoice template",
     metaDescription:
       "Free sales invoice template for shops and suppliers. Bill goods by weight, piece or box with tax and discount, online with no signup, or in Excel or PDF.",

@@ -1,8 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/app/components/BrandLogo";
+import { buildCanonical, siteConfig } from "../../lib/seo";
 
-export const metadata: Metadata = { title: "Page not found" };
+const NOT_FOUND_DESCRIPTION =
+  "This page doesn't exist on Invoice Engine or may have been moved.";
+
+// Own description and social preview, so a pasted broken link doesn't show
+// the homepage's title and URL. No og:url: a 404 has no canonical address.
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: NOT_FOUND_DESCRIPTION,
+  robots: { index: false, follow: false },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: `Page not found | ${siteConfig.name}`,
+    description: NOT_FOUND_DESCRIPTION,
+    images: [{ url: buildCanonical(siteConfig.ogImage), width: 1197, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Page not found | ${siteConfig.name}`,
+    description: NOT_FOUND_DESCRIPTION,
+  },
+};
 
 export default function NotFound() {
   return (

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuideSection, SourceLink, TextPage } from "@/components/landing/guide-parts";
+import { GuideSection, JsonLd, SourceLink, TextPage } from "@/components/landing/guide-parts";
 import { MarketingPageShell } from "@/components/landing/marketing-page-shell";
-import { buildPageMetadata, siteConfig } from "../../../lib/seo";
+import { buildPageMetadata, buildTrustPageJsonLd, siteConfig } from "../../../lib/seo";
+
+const DESCRIPTION =
+  "Invoice Engine is a free invoice generator built and run by one developer, Dheeraj Panyam. What it does, what it doesn’t do, and who is behind it.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
-  description:
-    "Invoice Engine is a free invoice generator built and run by one developer, Dheeraj Panyam. What it does, what it doesn’t do, and who is behind it.",
+  description: DESCRIPTION,
   path: "/about",
 });
 
@@ -54,6 +56,14 @@ export default function AboutPage() {
           </p>
         </GuideSection>
       </TextPage>
+      <JsonLd
+        data={buildTrustPageJsonLd({
+          type: "AboutPage",
+          name: "About Invoice Engine",
+          description: DESCRIPTION,
+          path: "/about",
+        })}
+      />
     </MarketingPageShell>
   );
 }

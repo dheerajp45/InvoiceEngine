@@ -24,6 +24,14 @@ export type RelatedGuideLink = {
   description: string;
 };
 
+/** Related-guide card pointing at /connect, shared by the generator, guide and template pages. */
+export const CONNECT_GUIDE_LINK: RelatedGuideLink = {
+  href: "/connect",
+  title: "AI invoice generator for ChatGPT and Claude",
+  description:
+    "Connect Invoice Engine to ChatGPT, Claude or Cursor and make invoices by chatting. Free with an account.",
+};
+
 export function RelatedGuides({ guides }: { guides: readonly RelatedGuideLink[] }) {
   return (
     <section

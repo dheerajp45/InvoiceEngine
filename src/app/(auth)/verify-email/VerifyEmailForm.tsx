@@ -47,7 +47,7 @@ export default function VerifyEmailForm() {
       return;
     }
 
-    setMessage("Verification email sent. Check your inbox.");
+    setMessage("Confirmation email sent. Check your inbox.");
     setLoading(false);
   }
 
@@ -57,12 +57,14 @@ export default function VerifyEmailForm() {
 
   return (
     <AuthPageShell
-      title="Verify your email"
+      title="Confirm your email"
       subtitle={
         <>
-          We sent a verification link to{" "}
-          <span className="font-medium text-gray-900">{email}</span>. Click the
-          link in that email to activate your account, then sign in.
+          Your account already works: you can make, save and share invoices now.
+          We sent a confirmation link to{" "}
+          <span className="font-medium text-gray-900">{email}</span>. Click it
+          when you’re ready. Confirming is only needed to email invoices to your
+          clients from Invoice Engine.
         </>
       }
       error={error}
@@ -84,10 +86,10 @@ export default function VerifyEmailForm() {
           disabled={loading}
           onClick={resendVerificationEmail}
         >
-          {loading ? "Sending..." : "Resend verification email"}
+          {loading ? "Sending..." : "Resend confirmation email"}
         </button>
-        <Link href="/signin" className={authSecondaryButtonClass}>
-          Go to sign in
+        <Link href="/dashboard" className={authSecondaryButtonClass}>
+          Go to my invoices
         </Link>
       </div>
     </AuthPageShell>

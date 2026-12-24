@@ -5,6 +5,7 @@ import { GuideSection, JsonLd } from "@/components/landing/guide-parts";
 import { LandingCta } from "@/components/landing/landing-cta";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import {
+  CONNECT_GUIDE_LINK,
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
@@ -127,6 +128,7 @@ export default async function InvoiceTemplatePage({ params }: PageProps) {
             title: "All invoice templates",
             description: "Compare the three and pick the one that matches how you charge.",
           },
+          CONNECT_GUIDE_LINK,
         ]}
       />
       <LandingCta
