@@ -8,15 +8,20 @@ import { useRouter } from "next/navigation";
 import { AuthPageShell } from "@/app/components/auth/AuthPageShell";
 import { withNext } from "../../../../lib/safe-next";
 import { useOAuthClientName } from "@/app/components/auth/OAuthClientName";
+import { ConnectingAppBanner } from "@/app/components/auth/ConnectingApp";
+import type { ClientOrigin } from "../../../../lib/oauth-client-trust";
 
 export default function SignUpForm({
   next = "/dashboard",
   oauthQuery = null,
+  origin = null,
   initialError = null,
 }: {
   next?: string;
   /** Set when an AI tool opened this page to connect (lib/oauth-flow.ts). */
   oauthQuery?: string | null;
+  /** Where the connecting app sends people back to (connect mode only). */
+  origin?: ClientOrigin | null;
   /** A message for ?error= after a failed Google login. */
   initialError?: string | null;
 }) {
@@ -60,9 +65,21 @@ export default function SignUpForm({
     <AuthPageShell
       title={oauthQuery ? `Create an account to connect ${clientName}` : "Create account"}
       subtitle={
-        oauthQuery
-          ? `It's free. After that, you'll choose whether ${clientName} can make invoices in your account.`
-          : "Your first invoice is about a minute away. Google is optional: email and a password work just as well."
+        oauthQuery ? (
+          <>
+            It&apos;s free. Next you&apos;ll review exactly what {clientName} can do.{" "}
+            <span className="font-medium text-gray-900">
+              Nothing is connected until you click Allow.
+            </span>
+          </>
+        ) : (
+          "Your first invoice is about a minute away. Google is optional: email and a password work just as well."
+        )
+      }
+      banner={
+        oauthQuery && origin ? (
+          <ConnectingAppBanner appName={clientName} origin={origin} step="login" />
+        ) : null
       }
       error={error}
       googleCallbackURL={next}
@@ -127,7 +144,11 @@ export default function SignUpForm({
         </div>
 
         <button type="submit" disabled={loading} className="btn-primary w-full">
-          {loading ? "Creating account..." : "Sign up with email"}
+          {loading
+            ? "Creating account..."
+            : oauthQuery
+              ? "Create account and review access"
+              : "Sign up with email"}
         </button>
 
         <p className="text-center text-xs leading-relaxed text-gray-500">
