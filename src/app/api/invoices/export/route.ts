@@ -67,7 +67,7 @@ export async function GET() {
         })),
       },
       business,
-      { shareUrl: shareUrlFor(invoice.publicId) }
+      { shareUrl: shareUrlFor(invoice.publicId), template: business.pdfTemplate }
     );
 
   const files: Record<string, Uint8Array> = {};

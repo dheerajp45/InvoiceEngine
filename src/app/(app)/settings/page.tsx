@@ -13,6 +13,8 @@ import { prisma } from "../../../../lib/prisma";
 import { listConnectedApps } from "../../../../lib/connected-apps";
 import { getSiteUrl } from "../../../../lib/seo";
 import ConnectedApps from "./components/connected-apps";
+import PdfTemplateForm from "./components/pdf-template-form";
+import { normalizePdfTemplate } from "../../../../lib/pdf-templates";
 import { StatusBanner } from "@/app/components/StatusBanner";
 
 export const metadata: Metadata = {
@@ -108,6 +110,15 @@ export default async function SettingsPage({
               numberLocale: business.numberLocale ?? "",
             }}
           />
+        </div>
+
+        <div id="pdf-style" className="card max-w-2xl scroll-mt-6">
+          <h2 className="section-title">Invoice PDF style</h2>
+          <p className="mb-6 text-sm text-gray-600">
+            How your invoices look as PDFs: downloads, share-page PDFs and the
+            PDF attached to emails. You can change it any time.
+          </p>
+          <PdfTemplateForm initial={normalizePdfTemplate(business.pdfTemplate)} />
         </div>
 
         <div className="card max-w-lg">

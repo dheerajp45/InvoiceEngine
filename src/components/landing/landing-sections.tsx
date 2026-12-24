@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "./landing-icons";
+import { ChatGptIcon, ClaudeIcon } from "./ai-brand-icons";
+import { ArrowRightIcon, DownloadIcon } from "./landing-icons";
 
 const STEPS = [
   {
@@ -269,67 +270,125 @@ export function WhoItsForSection() {
 }
 
 const AI_CHAT_REPLY = [
-  { label: "Logo design", detail: "10 hrs × $80", amount: "$800.00" },
+  { label: "Logo design", detail: "10 hours × $80.00", amount: "$800.00" },
   { label: "Tax (18%)", detail: "", amount: "$144.00" },
 ] as const;
 
-/** Homepage pointer to /connect: making invoices from ChatGPT, Claude and other AI tools. */
+const AI_TOOLS = [
+  { name: "ChatGPT", Icon: ChatGptIcon, iconClass: "text-gray-900" },
+  { name: "Claude", Icon: ClaudeIcon, iconClass: "" },
+] as const;
+
+/**
+ * Homepage pointer to /connect: making invoices from ChatGPT and Claude. A
+ * chat prompt and the invoice it makes, with the "Made in ChatGPT" mark that
+ * tells chat-made invoices apart from ones made by hand.
+ */
 export function AiToolsSection() {
   return (
     <section
       aria-labelledby="ai-tools-heading"
-      className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20"
+      className="border-y border-gray-200/80 bg-gray-50/80"
     >
-      <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:py-24">
         <div>
-          <SectionHeading
-            id="ai-tools-heading"
-            align="left"
-            title="AI invoice generator for ChatGPT and Claude"
-            description="Connect Invoice Engine to your AI chat and sign in once. Then ask for an invoice in plain words: it's saved to your account and you get the PDF link. Free with your account."
-          />
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-600">
-            Describe the work in ChatGPT, Claude or Cursor and the AI invoice
-            generator saves the invoice to your dashboard with your business
-            details, ready to share or download. Prices stay in your currency.
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand">
+            Use with your AI tools like ChatGPT, Claude
           </p>
-          <Link
-            href="/connect"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+          <h2
+            id="ai-tools-heading"
+            className="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
           >
-            See how to make invoices in ChatGPT
-            <ArrowRightIcon />
-          </Link>
+            AI invoice generator for ChatGPT and Claude
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
+            Connect Invoice Engine once, sign in, then ask for an invoice in
+            plain words: &ldquo;10 hours of logo design at $80 an hour, 18%
+            tax.&rdquo; It&apos;s saved to your account and you get the PDF link
+            back in the chat. Free with your account.
+          </p>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-600 sm:text-base">
+            As an AI invoice generator it puts your business details and the
+            next invoice number on every invoice, and keeps prices in the
+            currency you give. Nothing is ever converted.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              href="/connect"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
+            >
+              See how to connect
+              <ArrowRightIcon />
+            </Link>
+            <Link
+              href="/connect#permissions"
+              className="inline-flex min-h-11 items-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:border-gray-400 hover:bg-gray-50"
+            >
+              What the AI can and can&apos;t do
+            </Link>
+          </div>
+
+          <ul className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-gray-700" aria-label="Works with">
+            {AI_TOOLS.map(({ name, Icon, iconClass }) => (
+              <li key={name} className="inline-flex items-center gap-2">
+                <Icon className={`size-5 ${iconClass}`} />
+                {name}
+              </li>
+            ))}
+            <li className="text-gray-500">Sign in with email or Google</li>
+          </ul>
         </div>
-        <div aria-hidden="true" className="rounded-3xl bg-gray-50 p-4 sm:p-8">
-          <div className="mx-auto max-w-md space-y-3 text-sm">
-            <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-gray-900 px-4 py-2.5 text-white">
-              Make an invoice for Acme Corp, 10 hours of logo design at $80/hr, 18% tax
+
+        <figure className="w-full">
+          <div aria-hidden="true" className="mx-auto max-w-lg space-y-4">
+            <p className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-gray-900 px-4 py-3 text-sm leading-relaxed text-white shadow-sm">
+              Make an invoice for Harbour Coffee: 10 hours of logo design at $80
+              an hour, 18% tax.
             </p>
-            <div className="max-w-[90%] rounded-2xl rounded-bl-md border border-gray-200 bg-white p-4 shadow-sm">
-              <p className="font-medium text-gray-900">Invoice created for Acme Corp.</p>
-              <div className="mt-3 space-y-1.5 border-t border-gray-100 pt-3">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <p className="text-base font-semibold text-gray-900">
+                  Harbour Coffee, INV-2026-0012
+                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-line bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand-deep">
+                  <ChatGptIcon className="size-3.5" />
+                  Made in ChatGPT
+                </span>
+              </div>
+              <div className="mt-4 space-y-2 text-sm text-gray-600">
                 {AI_CHAT_REPLY.map((line) => (
-                  <div key={line.label} className="flex justify-between gap-3 text-gray-600">
+                  <div key={line.label} className="flex justify-between gap-3">
                     <span>
                       {line.label}
-                      {line.detail ? <span className="text-gray-500"> · {line.detail}</span> : null}
+                      {line.detail ? <span className="text-gray-500">, {line.detail}</span> : null}
                     </span>
                     <span className="tabular-nums">{line.amount}</span>
                   </div>
                 ))}
-                <div className="flex justify-between gap-3 font-semibold text-gray-900">
-                  <span>Total</span>
-                  <span className="tabular-nums">$944.00</span>
-                </div>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium">
-                <span className="rounded-full bg-gray-900 px-3 py-1.5 text-white">Download PDF</span>
-                <span className="rounded-full border border-gray-200 px-3 py-1.5 text-gray-900">Open in Invoice Engine</span>
+              <div className="mt-4 flex items-baseline justify-between border-t border-gray-900 pt-3">
+                <span className="text-sm font-semibold text-gray-900">Total</span>
+                <span className="text-2xl font-bold tracking-tight text-gray-900 tabular-nums">
+                  $944.00
+                </span>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium">
+                <span className="inline-flex items-center gap-1.5 rounded-lg bg-gray-900 px-3.5 py-2 text-white">
+                  <DownloadIcon className="size-3.5" />
+                  Download PDF
+                </span>
+                <span className="rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-gray-900">
+                  Open in Invoice Engine
+                </span>
               </div>
             </div>
           </div>
-        </div>
+          <figcaption className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-gray-500">
+            The mark shows which invoices an AI app made and which you made by
+            hand. Only you see it in your dashboard; your client doesn&apos;t.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -14,6 +14,10 @@ type AuthPageShellProps = {
   /** Where Google sends the person back to after signing in. */
   googleCallbackURL?: string;
   googleErrorCallbackURL?: string;
+  /** Connect mode: who is asking to connect (ConnectingAppBanner). */
+  banner?: ReactNode;
+  /** Shown inside the card, under the form. */
+  afterForm?: ReactNode;
 };
 
 const inputFocusClass = "focus:border-brand focus:ring-brand/20";
@@ -66,6 +70,8 @@ export function AuthPageShell({
   showGoogle = true,
   googleCallbackURL,
   googleErrorCallbackURL,
+  banner,
+  afterForm,
 }: AuthPageShellProps) {
   return (
     <div className="relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
@@ -78,12 +84,14 @@ export function AuthPageShell({
         aria-hidden
       />
 
-      <div className="relative w-full max-w-[420px]">
+      <div className="relative w-full max-w-[440px]">
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block">
             <BrandLogo className="text-xl" />
           </Link>
         </div>
+
+        {banner}
 
         <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="text-center sm:text-left">
@@ -129,6 +137,7 @@ export function AuthPageShell({
           ) : null}
 
           <div className={showGoogle ? undefined : "mt-6"}>{children}</div>
+          {afterForm}
         </div>
 
         <p className="mt-6 text-center text-sm text-gray-600">{footer}</p>

@@ -1,5 +1,6 @@
 import { headers } from "next/headers";
 import { currencyFromRequest, DEFAULT_CURRENCY } from "./money";
+import { DEFAULT_PDF_TEMPLATE } from "./pdf-templates";
 import { prisma } from "./prisma";
 
 export { DEFAULT_CURRENCY };
@@ -43,6 +44,7 @@ export async function getBusinessSettingsOrDefault(userId: string) {
     currency: DEFAULT_CURRENCY,
     numberLocale: null,
     logoUrl: null,
+    pdfTemplate: DEFAULT_PDF_TEMPLATE as string,
     userId,
     createdAt: now,
     updatedAt: now,

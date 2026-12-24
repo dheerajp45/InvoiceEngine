@@ -12,7 +12,7 @@ import ShareLinkNotice from "@/app/components/ShareLinkNotice";
 import ConfirmEmailNotice from "@/app/components/ConfirmEmailNotice";
 import BusinessNamePrompt from "@/app/components/BusinessNamePrompt";
 import { StatusBanner } from "@/app/components/StatusBanner";
-import { AiMadeBadge } from "@/app/components/AiMadeBadge";
+import { MadeVia } from "@/app/components/MadeVia";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { isBusinessProfileComplete } from "../../../../../lib/business";
@@ -58,7 +58,7 @@ export default async function InvoiceDetailPage({
 
   const invoice = await prisma.invoice.findFirst({
     where: { userId: session.user.id, id },
-    include: { items: true },
+    include: { items: { orderBy: { id: "asc" } } },
   });
 
   if (!invoice) {
@@ -165,7 +165,7 @@ export default async function InvoiceDetailPage({
             <span>
               {invoice.invoiceNumber} · {invoice.customerName}
             </span>
-            {invoice.createdVia === "ai_chat" ? <AiMadeBadge /> : null}
+            <MadeVia via={invoice.createdVia} aiClientName={invoice.aiClientName} />
           </p>
         </div>
         <InvoiceActionsMenu

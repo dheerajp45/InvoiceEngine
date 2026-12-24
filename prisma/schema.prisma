@@ -24,6 +24,8 @@ model Invoice {
   currency      String?
   /// Where the invoice was made: "web" (the site) or "ai_chat" (an AI tool over MCP).
   createdVia    String        @default("web")
+  /// Name of the AI app that made it (its OAuth client name), when createdVia = "ai_chat".
+  aiClientName  String?
   userId        String
   user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   items         InvoiceItem[]
@@ -90,6 +92,8 @@ model BusinessSettings {
   /// Number format override such as "de-DE"; null means automatic per currency.
   numberLocale String?
   logoUrl      String?
+  /// Invoice PDF layout: "classic", "modern" or "compact" (lib/pdf-templates.ts).
+  pdfTemplate  String   @default("classic")
   userId       String   @unique
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt    DateTime @default(now())

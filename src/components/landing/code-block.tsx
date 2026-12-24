@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { copyToClipboard } from "@/app/components/copy-to-clipboard";
+import { CheckIcon, CopyIcon } from "./copy-icons";
 
 /** A config snippet with a Copy button in its corner. */
 export function CodeBlock({ children }: { children: string }) {
@@ -16,15 +17,16 @@ export function CodeBlock({ children }: { children: string }) {
 
   return (
     <div className="relative">
-      <pre className="overflow-x-auto rounded-xl border border-gray-200 bg-gray-50 p-4 pr-24 font-mono text-sm text-gray-900">
+      <pre className="whitespace-pre-wrap break-all rounded-xl border border-gray-200 bg-gray-50 p-4 pr-28 font-mono text-sm leading-6 text-gray-900">
         {children}
       </pre>
       <button
         type="button"
         onClick={copy}
-        className="absolute right-2 top-2 min-h-11 rounded-lg border border-gray-200 bg-white px-3 text-sm font-medium text-gray-700 transition hover:bg-gray-100"
+        className="absolute right-2 top-2 inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-sm font-medium text-gray-800 shadow-sm transition hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
-        <span aria-live="polite">{copied ? "Copied!" : "Copy"}</span>
+        {copied ? <CheckIcon className="size-4 text-brand" /> : <CopyIcon className="size-4" />}
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
       </button>
     </div>
   );
