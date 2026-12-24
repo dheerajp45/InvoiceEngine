@@ -17,10 +17,19 @@ const menuItem =
  * In-app navigation: one row on every screen size. Invoices and New invoice
  * stay in view; Settings and Log out live in the account menu.
  */
-export default function Header() {
+type HeaderUser = { name?: string | null; email: string };
+
+/**
+ * `user` comes from the server layout, so the header never depends on a
+ * browser session request (which can fail or lag) to know you're logged in.
+ */
+export default function Header({ user }: { user?: HeaderUser | null }) {
   const router = useRouter();
   const pathname = usePathname();
-  const { data: session, isPending } = authClient.useSession();
+  const client = authClient.useSession();
+  const serverKnown = user !== undefined;
+  const session = serverKnown ? (user ? { user } : null) : client.data;
+  const isPending = serverKnown ? false : client.isPending;
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
