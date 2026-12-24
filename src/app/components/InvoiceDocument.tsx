@@ -99,25 +99,25 @@ export default function InvoiceDocument({
   invoice,
   business,
 }: InvoiceDocumentProps) {
-  const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
-    calculateInvoiceTotals(invoice);
   const currency = resolveInvoiceCurrency(invoice, business);
+  const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
+    calculateInvoiceTotals({ ...invoice, currency });
   const numberLocale = business?.numberLocale;
   const showBusiness = hasBusinessDetails(business);
 
   return (
-    <article className="card overflow-hidden p-0">
-      <div className="border-b border-gray-200 bg-gray-50 px-5 py-6 sm:px-10 sm:py-8">
-        <div className="flex flex-wrap items-start justify-between gap-4 sm:gap-6">
+    <article className="card @container overflow-hidden p-0">
+      <div className="border-b border-gray-200 bg-gray-50 px-5 py-6 @xl:px-10 @xl:py-8">
+        <div className="flex flex-wrap items-start justify-between gap-4 @xl:gap-6">
           <div className="min-w-0">
             <p className="text-sm font-medium uppercase tracking-widest text-gray-500">
               Invoice
             </p>
-            <h2 className="mt-1 break-words text-xl font-bold text-gray-900 sm:text-2xl">
+            <h2 className="mt-1 break-words text-xl font-bold text-gray-900 @xl:text-2xl">
               {invoice.invoiceName || "Untitled invoice"}
             </h2>
           </div>
-          <div className="text-sm text-gray-600 sm:text-right">
+          <div className="text-sm text-gray-600 @xl:text-right">
             <p>
               <span className="font-medium text-gray-900">Number:</span>{" "}
               {invoice.invoiceNumber}
@@ -130,7 +130,7 @@ export default function InvoiceDocument({
         </div>
       </div>
 
-      <div className="grid gap-6 px-5 py-6 sm:grid-cols-2 sm:gap-8 sm:px-10 sm:py-8">
+      <div className="grid gap-6 px-5 py-6 @xl:grid-cols-2 @xl:gap-8 @xl:px-10 @xl:py-8">
         {showBusiness && (
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
@@ -170,7 +170,7 @@ export default function InvoiceDocument({
       </div>
 
       {/* Phones: one card per line item, no sideways scrolling */}
-      <ul className="divide-y divide-gray-100 border-y border-gray-200 px-5 sm:hidden">
+      <ul className="tabular-nums divide-y divide-gray-100 border-y border-gray-200 px-5 @xl:hidden">
         {invoice.items.map((item, index) => (
           <li key={index} className="py-3">
             <div className="flex items-start justify-between gap-3">
@@ -178,7 +178,7 @@ export default function InvoiceDocument({
                 {item.name || "—"}
               </p>
               <p className="shrink-0 font-medium text-gray-900">
-                {formatCurrency(calculateLineTotal(item), currency, numberLocale)}
+                {formatCurrency(calculateLineTotal(item, currency), currency, numberLocale)}
               </p>
             </div>
             <p className="mt-1 text-xs text-gray-500">
@@ -189,15 +189,15 @@ export default function InvoiceDocument({
         ))}
       </ul>
 
-      <div className="hidden px-6 sm:block sm:px-10">
-        <table className="w-full text-left text-sm">
+      <div className="hidden px-6 @xl:block @xl:px-10">
+        <table className="w-full text-left text-sm tabular-nums">
           <thead>
             <tr className="border-b border-gray-200 text-xs uppercase tracking-wide text-gray-500">
-              <th className="pb-3 pr-4 font-medium">Item</th>
-              <th className="pb-3 pr-4 text-right font-medium">Qty</th>
-              <th className="pb-3 pr-4 text-right font-medium">Unit</th>
-              <th className="pb-3 pr-4 text-right font-medium">Price</th>
-              <th className="pb-3 text-right font-medium">Total</th>
+              <th scope="col" className="pb-3 pr-4 font-medium">Item</th>
+              <th scope="col" className="pb-3 pr-4 text-right font-medium">Qty</th>
+              <th scope="col" className="pb-3 pr-4 text-right font-medium">Unit</th>
+              <th scope="col" className="pb-3 pr-4 text-right font-medium">Price</th>
+              <th scope="col" className="pb-3 text-right font-medium">Total</th>
             </tr>
           </thead>
           <tbody>
@@ -216,7 +216,7 @@ export default function InvoiceDocument({
                   {formatCurrency(item.price, currency, numberLocale)}
                 </td>
                 <td className="whitespace-nowrap py-4 text-right font-medium text-gray-900">
-                  {formatCurrency(calculateLineTotal(item), currency, numberLocale)}
+                  {formatCurrency(calculateLineTotal(item, currency), currency, numberLocale)}
                 </td>
               </tr>
             ))}
@@ -224,20 +224,24 @@ export default function InvoiceDocument({
         </table>
       </div>
 
-      <div className="flex justify-end px-5 py-6 sm:px-10 sm:py-8">
-        <div className="w-full max-w-xs space-y-2 text-sm">
+      <div className="flex justify-end px-5 py-6 @xl:px-10 @xl:py-8">
+        <div className="w-full max-w-xs space-y-2 text-sm tabular-nums">
           <div className="flex justify-between text-gray-600">
             <span>Subtotal</span>
             <span>{formatCurrency(subtotal, currency, numberLocale)}</span>
           </div>
-          <div className="flex justify-between text-gray-600">
-            <span>Tax ({invoice.tax}%)</span>
-            <span>{formatCurrency(taxAmt, currency, numberLocale)}</span>
-          </div>
-          <div className="flex justify-between text-gray-600">
-            <span>Discount ({invoice.discount}%)</span>
-            <span>-{formatCurrency(discountAmt, currency, numberLocale)}</span>
-          </div>
+          {invoice.tax ? (
+            <div className="flex justify-between text-gray-600">
+              <span>Tax ({invoice.tax}%)</span>
+              <span>{formatCurrency(taxAmt, currency, numberLocale)}</span>
+            </div>
+          ) : null}
+          {invoice.discount ? (
+            <div className="flex justify-between text-gray-600">
+              <span>Discount ({invoice.discount}%)</span>
+              <span>-{formatCurrency(discountAmt, currency, numberLocale)}</span>
+            </div>
+          ) : null}
           <div className="flex justify-between border-t border-gray-200 pt-3 text-base font-bold text-gray-900">
             <span>Total</span>
             <span>{formatCurrency(total, currency, numberLocale)}</span>
@@ -246,7 +250,7 @@ export default function InvoiceDocument({
       </div>
 
       {invoice.note && (
-        <div className="border-t border-gray-200 bg-gray-50 px-5 py-6 sm:px-10">
+        <div className="border-t border-gray-200 bg-gray-50 px-5 py-6 @xl:px-10">
           <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-500">
             Note
           </h3>

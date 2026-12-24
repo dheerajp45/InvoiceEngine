@@ -30,6 +30,7 @@ model Invoice {
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
+  @@unique([userId, invoiceNumber])
   @@index([userId])
   @@index([userId, createdVia, createdAt])
 }
@@ -45,6 +46,7 @@ model User {
   sessions         Session[]
   accounts         Account[]
   invoices         Invoice[]
+  invoiceCounters  InvoiceCounter[]
   businessSettings BusinessSettings?
 
   oauthclients       OauthClient[]
@@ -54,6 +56,17 @@ model User {
 
   @@unique([email])
   @@map("user")
+}
+
+/// Last invoice number handed out per user and year (lib/invoice-number.ts).
+/// Only goes up, so deleted invoices never free a number for reuse.
+model InvoiceCounter {
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  year   Int
+  last   Int    @default(0)
+
+  @@id([userId, year])
 }
 
 model InvoiceItem {
@@ -120,6 +133,17 @@ model Account {
 
   @@index([userId])
   @@map("account")
+}
+
+/// Rate-limit counters shared by Better Auth (storage: "database") and
+/// lib/rate-limit.ts, so limits hold across serverless instances.
+model RateLimit {
+  id          String @id
+  key         String @unique
+  count       Int
+  lastRequest BigInt
+
+  @@map("rateLimit")
 }
 
 model Verification {

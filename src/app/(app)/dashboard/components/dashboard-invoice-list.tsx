@@ -6,6 +6,7 @@ import {
   formatDisplayDate,
 } from "@/app/components/InvoiceDocument";
 import { InvoiceRowMenu } from "./invoice-row-menu";
+import { AiMadeBadge } from "@/app/components/AiMadeBadge";
 
 export type DashboardInvoiceRow = {
   id: string;
@@ -17,6 +18,8 @@ export type DashboardInvoiceRow = {
   total: number;
   /** Resolved invoice currency (invoice override or business default). */
   currency: string;
+  /** Made by a connected AI app (createdVia "ai_chat"). */
+  madeInAiChat?: boolean;
 };
 
 type DashboardInvoiceListProps = {
@@ -48,7 +51,7 @@ async function deleteInvoiceAction(formData: FormData) {
   redirect("/dashboard");
 }
 
-const COLUMNS = "md:grid md:grid-cols-[minmax(0,1fr)_8.5rem_7.5rem_9rem_2.5rem] md:items-center md:gap-4";
+const COLUMNS = "md:grid md:grid-cols-[minmax(0,1fr)_8.5rem_7.5rem_9rem_2.75rem] md:items-center md:gap-4";
 
 /**
  * One list for every screen size. The whole row opens the invoice; other
@@ -96,6 +99,11 @@ export function DashboardInvoiceList({
                   </span>
                 </div>
                 <p className="mt-0.5 truncate text-sm text-gray-500">
+                  {inv.madeInAiChat ? (
+                    <span className="mr-1.5 align-middle">
+                      <AiMadeBadge />
+                    </span>
+                  ) : null}
                   {inv.invoiceName}
                   <span className="md:hidden">
                     {" · "}
@@ -104,10 +112,15 @@ export function DashboardInvoiceList({
                 </p>
               </div>
               <span className="hidden truncate text-sm text-gray-600 md:block">
+                <span className="sr-only">Number: </span>
                 {inv.invoiceNumber}
               </span>
-              <span className="hidden text-sm text-gray-600 md:block">{date}</span>
+              <span className="hidden text-sm text-gray-600 md:block">
+                <span className="sr-only">Date: </span>
+                {date}
+              </span>
               <span className="hidden text-right font-medium tabular-nums text-gray-900 md:block">
+                <span className="sr-only">Amount: </span>
                 {amount}
               </span>
               <InvoiceRowMenu

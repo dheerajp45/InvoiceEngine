@@ -6,19 +6,24 @@ import { GoogleIcon } from "./GoogleIcon";
 
 type GoogleButtonProps = {
   callbackURL?: string;
+  /** Where a failed or cancelled Google login lands, with ?error=<code>. */
+  errorCallbackURL?: string;
 };
 
 export default function GoogleButton({
   callbackURL = "/dashboard",
+  errorCallbackURL = "/signin",
 }: GoogleButtonProps) {
   const [loading, setLoading] = useState(false);
 
   async function handleGoogleSignIn() {
     setLoading(true);
-    await authClient.signIn.social({
-      provider: "google",
-      callbackURL,
-    });
+    const result = await authClient.signIn
+      .social({ provider: "google", callbackURL, errorCallbackURL })
+      .catch(() => null);
+    // On success the browser is already leaving for Google; otherwise let
+    // the person try again instead of leaving the button stuck.
+    if (!result || result.error) setLoading(false);
   }
 
   return (

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../../lib/auth";
 import { safeNextPath } from "../../../../lib/safe-next";
 import { oauthQueryFrom } from "../../../../lib/oauth-flow";
+import { googleLoginErrorMessage } from "../../../../lib/auth-errors";
 import SignInForm from "./SignInForm";
 
 export const metadata = privatePageMetadata("Log in", "/signin");
@@ -21,9 +22,18 @@ export default async function SignInPage({
     headers: await headers(),
   });
 
-  if (session?.user && !oauthQuery) {
-    redirect(next);
+  if (session?.user) {
+    // Already logged in (e.g. in another tab) while an AI tool is connecting:
+    // skip the form and go straight to "Allow access?" with the same signed
+    // request, which the consent step checks itself.
+    redirect(oauthQuery ? `/consent?${oauthQuery}` : next);
   }
 
-  return <SignInForm next={next} oauthQuery={oauthQuery} />;
+  return (
+    <SignInForm
+      next={next}
+      oauthQuery={oauthQuery}
+      initialError={googleLoginErrorMessage(params.error)}
+    />
+  );
 }

@@ -4,6 +4,7 @@ import { LandingCta } from "@/components/landing/landing-cta";
 import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon, CheckIcon } from "@/components/landing/landing-icons";
 import {
+  CONNECT_GUIDE_LINK,
   MarketingPageShell,
   RelatedGuides,
 } from "@/components/landing/marketing-page-shell";
@@ -11,13 +12,16 @@ import {
   GuideByline,
   GuideSection,
   GuideTable,
+  JsonLd,
 } from "@/components/landing/guide-parts";
 import { buildFaqJsonLd, buildPageMetadata, type FaqItem } from "../../../lib/seo";
 
+const DESCRIPTION =
+  "Bill hours, fixed prices, retainers and deposits with a free invoice generator for freelancers. Example lines to copy, and a PDF with no signup.";
+
 export const metadata: Metadata = buildPageMetadata({
   title: "Free Invoice Generator for Freelancers",
-  description:
-    "Bill hours, fixed prices, retainers and deposits with a free invoice generator for freelancers. Example lines to copy, and a PDF with no signup.",
+  description: DESCRIPTION,
   path: "/invoice-generator-for-freelancers",
 });
 
@@ -63,6 +67,7 @@ const RELATED_GUIDES = [
     description:
       "Freelance, hourly and product sales invoices to fill in online or in Excel.",
   },
+  CONNECT_GUIDE_LINK,
 ] as const;
 
 const FREELANCER_WORKFLOW = [
@@ -88,7 +93,7 @@ export default function InvoiceGeneratorForFreelancersPage() {
         <GuideByline
           path="/invoice-generator-for-freelancers"
           headline="Invoice Generator for Freelancers"
-          description="How freelancers can bill hourly, fixed-price, retainer and deposit work, with example lines and payment wording."
+          description={DESCRIPTION}
         />
 
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
@@ -227,12 +232,7 @@ export default function InvoiceGeneratorForFreelancersPage() {
         ctaLabel="Make an invoice"
         ctaHref="/free-invoice-generator#try-it"
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(buildFaqJsonLd(FAQ_ITEMS)),
-        }}
-      />
+      <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
     </MarketingPageShell>
   );
 }

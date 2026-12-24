@@ -1,12 +1,13 @@
 import { renderInvoicePDF } from "@/app/components/InvoicePDF";
-import { ensureBusinessSettings } from "../../../../../../lib/business";
+import { getBusinessSettingsOrDefault } from "../../../../../../lib/business";
 import { prisma } from "../../../../../../lib/prisma";
+import { shareUrlFor } from "../../../../../../lib/share-url";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ publicId : string }> }
 ) {
 
@@ -15,14 +16,26 @@ export async function GET(
 
   const invoice = await prisma.invoice.findFirst({
     where: { publicId  },
-    include: { items: true },
+    include: { items: { orderBy: { id: "asc" } } },
   });
 
   if (!invoice) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const business = await ensureBusinessSettings(invoice.userId);
+  const business = await getBusinessSettingsOrDefault(invoice.userId);
+
+  // Rendering a PDF is slow, so a repeat download of an unchanged invoice
+  // gets a 304 instead of a fresh render. Editing the invoice or the business
+  // details changes the tag.
+  const etag = `"${invoice.id}-${invoice.updatedAt.getTime()}-${business.updatedAt.getTime()}"`;
+  const cacheHeaders = {
+    ETag: etag,
+    "Cache-Control": "public, max-age=0, must-revalidate",
+  };
+  if (request.headers.get("if-none-match") === etag) {
+    return new NextResponse(null, { status: 304, headers: cacheHeaders });
+  }
 
   const buffer = await renderInvoicePDF(
     {
@@ -43,7 +56,8 @@ export async function GET(
         price: item.price,
       })),
     },
-    business
+    business,
+    { shareUrl: shareUrlFor(invoice.publicId) }
   );
 
   const filename = `invoice-${invoice.invoiceNumber.replace(/[^a-zA-Z0-9-_]/g, "-")}.pdf`;
@@ -52,6 +66,7 @@ export async function GET(
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `attachment; filename="${filename}"`,
+      ...cacheHeaders,
     },
   });
 }

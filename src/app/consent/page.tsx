@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "../../../lib/auth";
 import { oauthQueryFrom } from "../../../lib/oauth-flow";
+import { clientOrigin } from "../../../lib/oauth-client-trust";
 import { privatePageMetadata } from "../../../lib/seo";
 import ConsentForm from "./ConsentForm";
 
@@ -29,6 +30,7 @@ export default async function ConsentPage({
       clientId={typeof params.client_id === "string" ? params.client_id : null}
       email={session.user.email}
       hasRequest={Boolean(oauthQuery)}
+      origin={clientOrigin(params.redirect_uri)}
     />
   );
 }

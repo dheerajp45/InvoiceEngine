@@ -5,7 +5,10 @@ import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon, CheckIcon } from "@/components/landing/landing-icons";
 import { MarketingPageShell } from "@/components/landing/marketing-page-shell";
 import { CopyText } from "@/components/landing/copy-text";
+import { CodeBlock } from "@/components/landing/code-block";
+import { ConnectSignedInBanner } from "@/components/landing/connect-signed-in-banner";
 import { GuideByline, GuideSection, JsonLd } from "@/components/landing/guide-parts";
+import { RelatedGuides } from "@/components/landing/marketing-page-shell";
 import { MCP_DAILY_LIMIT } from "../../../lib/mcp-limits";
 import {
   buildFaqJsonLd,
@@ -14,12 +17,12 @@ import {
   type FaqItem,
 } from "../../../lib/seo";
 
-const TITLE = "Use Invoice Engine with your AI tools like ChatGPT and Claude";
+const TITLE = "AI invoice generator for ChatGPT and Claude";
 const DESCRIPTION =
-  "Connect Invoice Engine to ChatGPT, Claude, Claude Code or Cursor, sign in once, and make, find and copy invoices by chatting. Free with an Invoice Engine account.";
+  "Make invoices in ChatGPT, Claude or Cursor: connect Invoice Engine, sign in once, and create, find and copy invoices by chatting. Free with an account.";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Make Invoices in ChatGPT & Claude (AI Invoice Tool)",
+  title: "AI Invoice Generator for ChatGPT & Claude",
   description: DESCRIPTION,
   path: "/connect",
 });
@@ -59,12 +62,13 @@ const MORE_PROMPTS = [
   "What did I invoice this month?",
   "Make the same invoice as last month for Acme, dated today",
   "Give me the PDF link for INV-2026-0004",
+  "Change the due date on INV-2026-0004 to 30 January",
 ] as const;
 
 const GOOD_TO_KNOW = [
   {
     title: "Sign in once",
-    body: "The first time you use it, your AI tool opens Invoice Engine to log in (or create a free account) and asks you to allow access. After that it stays connected.",
+    body: "The first time you use it, your AI tool opens Invoice Engine to log in (or create a free account) and asks you to allow access. After that it usually stays connected. You may be asked to sign in again after you change your password, disconnect it, or the AI tool resets its connection.",
   },
   {
     title: "Everything is saved",
@@ -72,7 +76,7 @@ const GOOD_TO_KNOW = [
   },
   {
     title: "What it can and can’t do",
-    body: "It can create, list, open and copy your invoices. It can’t edit or delete them, email your clients or change your settings. Do those on the site.",
+    body: "It can create, list, open, copy and edit your invoices, and total them by currency. It can’t delete invoices, email your clients or change your settings. Do those on the site.",
   },
   {
     title: "Daily limit",
@@ -80,7 +84,7 @@ const GOOD_TO_KNOW = [
   },
   {
     title: "Your currency, as you say it",
-    body: "Prices stay in the currency you give. Invoice Engine never converts currencies. If you don’t name one, USD is used and the chat tells you.",
+    body: "Prices stay in the currency you give. Invoice Engine never converts currencies. If you don’t name one, your default currency from Settings is used and the chat tells you which.",
   },
   {
     title: "Your business details",
@@ -89,6 +93,16 @@ const GOOD_TO_KNOW = [
 ] as const;
 
 const FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    question: "How do I make a ChatGPT invoice?",
+    answer:
+      "Connect Invoice Engine to ChatGPT with the steps on this page and sign in once. Then ask in a chat, for example: “Make an invoice for Acme Corp, 10 hours of design at $80 an hour.” ChatGPT creates the invoice in your Invoice Engine account and gives you the links to open it, download the PDF and share it.",
+  },
+  {
+    question: "Can ChatGPT create an invoice on its own?",
+    answer:
+      "ChatGPT can write invoice text, but it doesn’t save invoices, number them or make a PDF your client can open. Connected to Invoice Engine, it works as an AI invoice generator: each invoice is saved to your account with your business details, the next invoice number and the totals worked out.",
+  },
   {
     question: "Is it free to make invoices from ChatGPT or Claude?",
     answer: `Yes. Using Invoice Engine from your AI tool is free with a free Invoice Engine account. To stop runaway requests, an account can make up to ${MCP_DAILY_LIMIT} invoices from AI chat per 24 hours. The website has no limit.`,
@@ -106,12 +120,12 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "What can my AI tool do in my account?",
     answer:
-      "It can create invoices, list and search them, open one, and copy one. It can't edit or delete invoices, email your clients, or change your settings, password or account.",
+      "It can create invoices, list and search them, open one, copy one, edit one, and total your invoices by currency. It can't delete invoices, email your clients, or change your settings, password or account.",
   },
   {
     question: "How do I disconnect it?",
     answer:
-      "Remove or disconnect Invoice Engine in your AI tool's connector settings. Your invoices stay in your Invoice Engine account.",
+      "Disconnect it in Invoice Engine under Settings → Connected AI apps, or remove Invoice Engine in your AI tool's connector settings. Changing your Invoice Engine password also disconnects every AI app. Your invoices stay in your account.",
   },
   {
     question: "Will the AI convert my prices to another currency?",
@@ -121,9 +135,30 @@ const FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: "What is an MCP server?",
     answer:
-      "MCP (Model Context Protocol) is an open standard that lets AI apps use outside tools. Invoice Engine’s MCP server gives your AI tool four tools: create_invoice, list_invoices, get_invoice and duplicate_invoice.",
+      "MCP (Model Context Protocol) is an open standard that lets AI apps use outside tools. Invoice Engine’s MCP server gives your AI tool six tools: create_invoice, list_invoices, get_invoice, duplicate_invoice, update_invoice and summarize_invoices.",
   },
 ];
+
+const RELATED_GUIDES = [
+  {
+    href: "/how-to-create-an-invoice",
+    title: "How to Create an Invoice",
+    description:
+      "Every field an invoice needs, with a worked example. Useful before you ask your AI tool for one.",
+  },
+  {
+    href: "/invoice-templates",
+    title: "Free invoice templates",
+    description:
+      "Freelance, hourly and product sales invoices to fill in online or in Excel.",
+  },
+  {
+    href: "/pdf-invoice-generator",
+    title: "PDF Invoice Generator",
+    description:
+      "Make an invoice on the site and download a print-ready PDF, with no signup.",
+  },
+] as const;
 
 function Steps({ steps }: { steps: readonly React.ReactNode[] }) {
   return (
@@ -139,18 +174,11 @@ function Strong({ children }: { children: React.ReactNode }) {
   return <strong className="font-semibold text-gray-900">{children}</strong>;
 }
 
-function CodeBlock({ children }: { children: string }) {
-  return (
-    <pre className="overflow-x-auto rounded-xl border border-gray-200 bg-gray-50 p-4 font-mono text-sm text-gray-900">
-      {children}
-    </pre>
-  );
-}
-
 export default function ConnectPage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+        <ConnectSignedInBanner mcpUrl={MCP_URL} />
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           AI tools
         </p>
@@ -161,9 +189,10 @@ export default function ConnectPage() {
         <GuideByline path="/connect" headline={TITLE} description={DESCRIPTION} />
 
         <p className="mt-5 text-lg leading-relaxed text-gray-600">
-          Connect Invoice Engine to your AI app and sign in once. Then ask for an
-          invoice in plain words: it is saved to your account and you get the
-          PDF link in the chat. Free with an Invoice Engine account.
+          Use Invoice Engine as an AI invoice generator: connect it to your AI
+          app and sign in once. Then ask for an invoice in plain words: it is
+          saved to your account and you get the PDF link in the chat. Free with
+          an Invoice Engine account.
         </p>
 
         <section aria-labelledby="connector-url" className="mt-8 space-y-3">
@@ -206,7 +235,7 @@ export default function ConnectPage() {
               <>Your AI tool shows a <Strong>Connect</Strong> or <Strong>Sign in</Strong> button. Click it.</>,
               <>Invoice Engine opens. <Strong>Log in</Strong>, or create a free account. Google works too.</>,
               <>Check what the tool will be allowed to do and click <Strong>Allow</Strong>.</>,
-              <>You’re sent back to your chat, connected. You won’t need to sign in again unless you disconnect.</>,
+              <>You’re sent back to your chat, connected. You usually won’t need to sign in again, unless you disconnect, change your password or the AI tool resets its connection.</>,
             ]}
           />
         </GuideSection>
@@ -224,6 +253,18 @@ export default function ConnectPage() {
             ChatGPT renames these menus from time to time, and custom connectors
             may depend on your plan. If the tool is missing or seems out of date,
             open the connector in Settings and click Refresh.
+          </p>
+          <p className="text-sm text-gray-500">
+            <Strong>If you don’t see Developer mode:</Strong> your ChatGPT plan
+            or workspace may not offer custom connectors yet, or an admin may
+            have turned them off. You can still{" "}
+            <Link
+              href="/free-invoice-generator#try-it"
+              className="font-medium text-brand underline underline-offset-2 hover:text-brand-strong"
+            >
+              make the invoice on the site
+            </Link>
+            , or use Claude or Cursor instead.
           </p>
         </GuideSection>
 
@@ -288,7 +329,7 @@ export default function ConnectPage() {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
-            href="/signup"
+            href="/signup?next=/connect"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
             Create a free account
@@ -303,6 +344,7 @@ export default function ConnectPage() {
         </div>
       </article>
 
+      <RelatedGuides guides={RELATED_GUIDES} />
       <LandingFaq
         items={FAQ_ITEMS}
         heading="Questions about using Invoice Engine with AI tools"
@@ -313,6 +355,7 @@ export default function ConnectPage() {
         heading="Create your free account to start"
         description="Sign up once, connect your AI tool, and every invoice you make in chat is saved to your dashboard."
         ctaLabel="Create a free account"
+        ctaHref="/signup?next=/connect"
       />
     </MarketingPageShell>
   );

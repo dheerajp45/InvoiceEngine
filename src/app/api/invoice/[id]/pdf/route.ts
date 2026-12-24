@@ -2,6 +2,7 @@ import { renderInvoicePDF } from "@/app/components/InvoicePDF";
 import { auth } from "../../../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../../../lib/business";
 import { prisma } from "../../../../../../lib/prisma";
+import { shareUrlFor } from "../../../../../../lib/share-url";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -23,7 +24,7 @@ export async function GET(
 
   const invoice = await prisma.invoice.findFirst({
     where: { id, userId: session.user.id },
-    include: { items: true },
+    include: { items: { orderBy: { id: "asc" } } },
   });
 
   if (!invoice) {
@@ -51,7 +52,8 @@ export async function GET(
         price: item.price,
       })),
     },
-    business
+    business,
+    { shareUrl: shareUrlFor(invoice.publicId) }
   );
 
   const filename = `invoice-${invoice.invoiceNumber.replace(/[^a-zA-Z0-9-_]/g, "-")}.pdf`;

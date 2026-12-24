@@ -1,18 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { copyToClipboard } from "@/app/components/copy-to-clipboard";
 
 /** A line of text (a URL, a command) with a button that copies it. */
 export function CopyText({ text, label = "Copy" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
+    if (await copyToClipboard(text)) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setCopied(false);
     }
   }
 
@@ -24,10 +22,9 @@ export function CopyText({ text, label = "Copy" }: { text: string; label?: strin
       <button
         type="button"
         onClick={copy}
-        className="shrink-0 rounded-lg bg-gray-900 px-4 text-sm font-medium text-white transition hover:bg-gray-800"
-        aria-live="polite"
+        className="min-h-11 shrink-0 rounded-lg bg-gray-900 px-4 text-sm font-medium text-white transition hover:bg-gray-800"
       >
-        {copied ? "Copied!" : label}
+        <span aria-live="polite">{copied ? "Copied!" : label}</span>
       </button>
     </div>
   );

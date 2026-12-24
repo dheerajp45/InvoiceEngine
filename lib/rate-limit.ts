@@ -1,34 +1,31 @@
-type Bucket = {
-  count: number;
-  resetAt: number;
-};
-
-const buckets = new Map<string, Bucket>();
+import { prisma } from "./prisma";
 
 /**
- * Simple in-memory rate limit (per server instance).
- * Good enough for V1; use Redis later for multi-instance.
+ * Fixed-window rate limit stored in Postgres (the "rateLimit" table Better
+ * Auth also uses), so it holds across Vercel's serverless instances and
+ * survives redeploys. One atomic statement per check.
+ *
+ * Keys are prefixed "app:" to stay apart from Better Auth's own keys.
+ * lastRequest holds the start of the current window (ms since epoch).
  */
-export function checkRateLimit(
+export async function checkRateLimit(
   key: string,
   limit: number,
   windowMs: number
-): { ok: true } | { ok: false; retryAfterSec: number } {
+): Promise<{ ok: true } | { ok: false; retryAfterSec: number }> {
   const now = Date.now();
-  const existing = buckets.get(key);
+  const id = `app:${key}`;
+  const [row] = await prisma.$queryRaw<{ count: number; windowStart: bigint }[]>`
+    INSERT INTO "rateLimit" ("id", "key", "count", "lastRequest")
+    VALUES (${id}, ${id}, 1, ${now})
+    ON CONFLICT ("key") DO UPDATE SET
+      "count" = CASE WHEN ${now} - "rateLimit"."lastRequest" >= ${windowMs}
+                     THEN 1 ELSE "rateLimit"."count" + 1 END,
+      "lastRequest" = CASE WHEN ${now} - "rateLimit"."lastRequest" >= ${windowMs}
+                     THEN ${now} ELSE "rateLimit"."lastRequest" END
+    RETURNING "count", "lastRequest" AS "windowStart"`;
 
-  if (!existing || existing.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
-    return { ok: true };
-  }
-
-  if (existing.count >= limit) {
-    return {
-      ok: false,
-      retryAfterSec: Math.ceil((existing.resetAt - now) / 1000),
-    };
-  }
-
-  existing.count += 1;
-  return { ok: true };
+  if (row.count <= limit) return { ok: true };
+  const resetAt = Number(row.windowStart) + windowMs;
+  return { ok: false, retryAfterSec: Math.max(1, Math.ceil((resetAt - now) / 1000)) };
 }

@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { useRouter } from 'next/navigation'
 
 import { setAccountpassword } from "@/app/actions/account"
+import { StatusBanner } from "@/app/components/StatusBanner";
 export default function SetPasswordForm(){
     const router = useRouter()
     const [loading ,setLoading] = useState(false);
@@ -42,23 +43,17 @@ try {
     return;
 }
       
-      setMessage("Password set. You can now log in with your email too.");
-    setLoading(false);
-    router.refresh()
+      // The page swaps this form for "Change password" after the refresh, so
+      // the confirmation travels in the URL and the page shows it.
+      setLoading(false);
+      router.replace("/settings?password=set");
+      router.refresh()
     }
     return(
         <>
     <form onSubmit={onSubmit} className="space-y-4">
-      {message && (
-        <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
+      {message && <StatusBanner variant="success">{message}</StatusBanner>}
+      {error && <StatusBanner variant="error">{error}</StatusBanner>}
 
 
       <div>
@@ -70,6 +65,7 @@ try {
           className="input"
           type="password"
           name="newPassword"
+          autoComplete="new-password"
           required
           minLength={8}
         />
@@ -84,6 +80,7 @@ try {
           className="input"
           type="password"
           name="confirmNewPassword"
+          autoComplete="new-password"
           required
           minLength={8}
         />

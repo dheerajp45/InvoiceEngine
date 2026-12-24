@@ -10,6 +10,10 @@ import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import { auth } from "../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../lib/business";
 import { prisma } from "../../../../lib/prisma";
+import { listConnectedApps } from "../../../../lib/connected-apps";
+import { getSiteUrl } from "../../../../lib/seo";
+import ConnectedApps from "./components/connected-apps";
+import { StatusBanner } from "@/app/components/StatusBanner";
 
 export const metadata: Metadata = {
   title: "Settings",
@@ -23,9 +27,9 @@ function signedInWithin15Minutes(createdAt: Date | string) {
 export default async function SettingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ google?: string; confirm?: string }>;
+  searchParams: Promise<{ google?: string; confirm?: string; password?: string }>;
 }) {
-  const { google, confirm } = await searchParams;
+  const { google, confirm, password } = await searchParams;
   const session = await auth.api.getSession({
     headers: await headers(),
   });
@@ -47,10 +51,26 @@ export default async function SettingsPage({
   const hasGoogle = Boolean(googleAccountId);
   const recentlySignedIn = signedInWithin15Minutes(session.session.createdAt);
 
-  const [business, invoiceCount] = await Promise.all([
+  const [business, invoiceCount, connectedApps] = await Promise.all([
     ensureBusinessSettings(session.user.id),
     prisma.invoice.count({ where: { userId: session.user.id } }),
+    listConnectedApps(session.user.id),
   ]);
+
+  const dateFormat = new Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const appViews = connectedApps.map((app) => ({
+    clientId: app.clientId,
+    name: app.name,
+    returnHost: app.returnHost,
+    unverified: app.trust === "unknown",
+    connectedOn: dateFormat.format(app.connectedAt),
+    lastUsed: app.lastUsedAt ? dateFormat.format(app.lastUsedAt) : null,
+  }));
 
   return (
     <div className="page-shell">
@@ -62,6 +82,12 @@ export default async function SettingsPage({
           Manage your business details and account security.
         </p>
       </div>
+
+      {password === "set" ? (
+        <StatusBanner variant="success" className="mb-6">
+          Password set. You can now log in with your email too.
+        </StatusBanner>
+      ) : null}
 
       <BusinessProfileBanner business={business} variant="settings" />
 
@@ -90,11 +116,37 @@ export default async function SettingsPage({
           </h2>
           <p className="mb-6 text-sm text-gray-600">
             {hasPassword
-              ? "Update your password. Other sessions will be signed out."
+              ? "Update your password. Your other devices and any connected AI apps will be logged out."
               : "Add a password so you can also sign in with email."}
           </p>
 
           {hasPassword ? <ChangePasswordForm /> : <SetPasswordForm />}
+        </div>
+
+        <div id="connected-apps" className="card max-w-lg scroll-mt-6">
+          <h2 className="section-title">Connected AI apps</h2>
+          <p className="mb-6 text-sm text-gray-600">
+            Apps you allowed to make, find, copy and edit your invoices. They
+            can&apos;t delete invoices or change these settings.
+          </p>
+          <ConnectedApps apps={appViews} mcpUrl={`${getSiteUrl()}/api/mcp`} />
+        </div>
+
+        <div className="card max-w-lg">
+          <h2 className="section-title">Your invoices</h2>
+          <p className="mb-4 text-sm text-gray-600">
+            Download every invoice as PDFs in one .zip file, for your records or
+            your accountant.
+          </p>
+          {invoiceCount > 0 ? (
+            <a href="/api/invoices/export" className="btn-secondary inline-flex" download>
+              {invoiceCount === 1
+                ? "Download my invoice (.zip)"
+                : `Download all ${invoiceCount} invoices (.zip)`}
+            </a>
+          ) : (
+            <p className="text-sm text-gray-600">No invoices yet.</p>
+          )}
         </div>
 
         <div className="card max-w-lg">
