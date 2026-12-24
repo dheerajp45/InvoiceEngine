@@ -90,6 +90,8 @@ model BusinessSettings {
   /// Number format override such as "de-DE"; null means automatic per currency.
   numberLocale String?
   logoUrl      String?
+  /// Invoice PDF layout: "classic", "modern" or "compact" (lib/pdf-templates.ts).
+  pdfTemplate  String   @default("classic")
   userId       String   @unique
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt    DateTime @default(now())
