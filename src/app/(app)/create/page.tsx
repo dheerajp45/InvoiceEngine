@@ -30,8 +30,8 @@ export default async function CreateInvoicePage() {
           Create invoice
         </h1>
         <p className="mt-2 text-gray-600">
-          Fill in customer and item details. Your business info is applied
-          automatically from Settings.
+          Totals and the preview update as you type. Your business details
+          come from Settings.
         </p>
       </div>
 

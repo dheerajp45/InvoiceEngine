@@ -6,11 +6,18 @@ import type {
   CreateInvoiceInput,
   InvoiceActionResult,
 } from "../../../lib/invoice-service";
-import InvoiceItemForm, { newRowKey, UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
+import InvoiceItemForm, {
+  itemNameInputId,
+  newRowKey,
+  UNIT_LIST_ID,
+} from "@/app/components/InvoiceItemForm";
+import Link from "next/link";
 import { rememberUnits, uniqueUnits, useRecentUnits } from "../../../lib/recent-units";
 import InvoiceDocument, {
+  formatCurrency,
   type BusinessDisplayData,
 } from "@/app/components/InvoiceDocument";
+import { calculateInvoiceTotals } from "../../../lib/invoice";
 import { UNIT_SUGGESTIONS, type Item } from "@/app/types/invoice";
 import CurrencySelect from "@/app/components/CurrencySelect";
 import { normalizeCurrency } from "../../../lib/money";
@@ -83,6 +90,17 @@ export default function InvoiceForm({
   const [itemKeys, setItemKeys] = useState<number[]>(() =>
     items.map(() => newRowKey())
   );
+  // Last removed row, so a slip of the finger can be undone.
+  const [removed, setRemoved] = useState<{
+    item: Item;
+    key: number;
+    index: number;
+  } | null>(null);
+  // Row whose name field should take focus after the next render.
+  const focusRowRef = useRef<number | null>(null);
+  const setFocusRow = (index: number) => {
+    focusRowRef.current = index;
+  };
   const previewButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closePreviewRef = useRef<HTMLButtonElement>(null);
@@ -135,15 +153,68 @@ export default function InvoiceForm({
     };
   }, [showMobilePreview]);
 
+  // Runs after every render; only acts when a row asked for focus.
+  useEffect(() => {
+    if (focusRowRef.current === null) return;
+    document.getElementById(itemNameInputId(focusRowRef.current))?.focus();
+    focusRowRef.current = null;
+  });
+
+  // The undo offer stays for 10 seconds.
+  useEffect(() => {
+    if (!removed) return;
+    const timer = setTimeout(() => setRemoved(null), 10_000);
+    return () => clearTimeout(timer);
+  }, [removed]);
+
+  function insertItem(at: number, item: Item, key = newRowKey()) {
+    setItems((prev) => [...prev.slice(0, at), item, ...prev.slice(at)]);
+    setItemKeys((prev) => [...prev.slice(0, at), key, ...prev.slice(at)]);
+  }
+
   function addItem() {
-    setItems((prev) => [...prev, { ...EMPTY_ITEM }]);
-    setItemKeys((prev) => [...prev, newRowKey()]);
+    insertItem(items.length, { ...EMPTY_ITEM });
+    setFocusRow(items.length);
+  }
+
+  function duplicateItem(index: number) {
+    insertItem(index + 1, { ...items[index] });
+    setFocusRow(index + 1);
+  }
+
+  function moveItem(index: number, direction: -1 | 1) {
+    const target = index + direction;
+    if (target < 0 || target >= items.length) return;
+    const swap = <T,>(list: T[]) => {
+      const next = [...list];
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    };
+    setItems(swap);
+    setItemKeys(swap);
   }
 
   function removeItem(index: number) {
     if (items.length <= 1) return;
+    setRemoved({ item: items[index], key: itemKeys[index] ?? newRowKey(), index });
     setItems((prev) => prev.filter((_, i) => i !== index));
     setItemKeys((prev) => prev.filter((_, i) => i !== index));
+  }
+
+  function undoRemove() {
+    if (!removed) return;
+    const at = Math.min(removed.index, items.length);
+    insertItem(at, removed.item, removed.key);
+    setRemoved(null);
+    setFocusRow(at);
+  }
+
+  function onItemEnter(index: number) {
+    if (index < items.length - 1) {
+      setFocusRow(index + 1);
+    } else {
+      addItem();
+    }
   }
 
   function handleItemChange(
@@ -158,41 +229,37 @@ export default function InvoiceForm({
 
   const taxValue = parsePercent(tax);
   const discountValue = parsePercent(discount);
+  const totals = calculateInvoiceTotals({
+    items: items.map((item) => ({
+      quantity: item.quantity || 0,
+      price: item.price || 0,
+    })),
+    tax: taxValue,
+    discount: discountValue,
+    currency,
+  });
+  const money = (amount: number) =>
+    formatCurrency(amount, currency, business.numberLocale);
 
-  const previewInvoice = useMemo(
-    () => ({
-      invoiceName: invoiceName || "Untitled invoice",
-      invoiceNumber: invoiceNumber || initialValues.invoiceNumber || "—",
-      invoiceDate,
-      customerName: customerName || "Customer name",
-      customerEmail,
-      customerPhone,
-      tax: taxValue,
-      discount: discountValue,
-      note,
-      currency,
-      items: items.map((item) => ({
-        name: item.name || "Item",
-        quantity: item.quantity || 0,
-        unit: item.unit ?? "",
-        price: item.price || 0,
-      })),
-    }),
-    [
-      invoiceName,
-      invoiceNumber,
-      initialValues.invoiceNumber,
-      invoiceDate,
-      customerName,
-      customerEmail,
-      customerPhone,
-      taxValue,
-      discountValue,
-      note,
-      currency,
-      items,
-    ]
-  );
+  // The React Compiler memoizes this; no useMemo needed.
+  const previewInvoice = {
+    invoiceName: invoiceName || "Untitled invoice",
+    invoiceNumber: invoiceNumber || initialValues.invoiceNumber || "—",
+    invoiceDate,
+    customerName: customerName || "Customer name",
+    customerEmail,
+    customerPhone,
+    tax: taxValue,
+    discount: discountValue,
+    note,
+    currency,
+    items: items.map((item) => ({
+      name: item.name || "Item",
+      quantity: item.quantity || 0,
+      unit: item.unit ?? "",
+      price: item.price || 0,
+    })),
+  };
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -240,8 +307,10 @@ export default function InvoiceForm({
     }
   }
 
+  const businessName = business.businessName?.trim();
+
   const formFields = (
-    <form onSubmit={onSubmit} className="space-y-6">
+    <form id="invoice-form" onSubmit={onSubmit} className="space-y-5">
       {error ? (
         <p
           role="alert"
@@ -251,12 +320,30 @@ export default function InvoiceForm({
         </p>
       ) : null}
 
-      <section className="card p-4 sm:p-6">
-        <h2 className="section-title">Invoice details</h2>
+      <section className="card p-4 sm:p-6" aria-labelledby="from-heading">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 id="from-heading" className="text-lg font-semibold tracking-tight text-gray-900">
+            From you
+          </h2>
+          <p className="text-sm text-gray-600">
+            {businessName ? (
+              <>
+                <span className="font-medium text-gray-900">{businessName}</span>
+                {" · "}
+              </>
+            ) : null}
+            <Link
+              href="/settings"
+              className="inline-flex min-h-11 items-center font-medium text-brand-strong underline-offset-4 hover:underline sm:min-h-0"
+            >
+              {businessName ? "Edit in Settings" : "Add your business name"}
+            </Link>
+          </p>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div>
+          <div className="sm:col-span-2">
             <label className="field-label" htmlFor="invoiceName">
-              Invoice name
+              Invoice title
             </label>
             <input
               id="invoiceName"
@@ -264,7 +351,7 @@ export default function InvoiceForm({
               type="text"
               value={invoiceName}
               onChange={(e) => setInvoiceName(e.target.value)}
-              placeholder="e.g. Website redesign"
+              placeholder="e.g. Website redesign, March"
               required
               disabled={saving}
             />
@@ -303,26 +390,17 @@ export default function InvoiceForm({
               disabled={saving}
             />
           </div>
-          <div>
-            <label className="field-label" htmlFor="invoiceCurrency">
-              Currency
-            </label>
-            <CurrencySelect
-              id="invoiceCurrency"
-              value={currency}
-              onChange={setCurrency}
-              disabled={saving}
-            />
-          </div>
         </div>
       </section>
 
-      <section className="card p-4 sm:p-6">
-        <h2 className="section-title">Customer details</h2>
+      <section className="card p-4 sm:p-6" aria-labelledby="billto-heading">
+        <h2 id="billto-heading" className="section-title">
+          Bill to
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label className="field-label" htmlFor="customerName">
-              Customer name
+              Client name
             </label>
             <input
               id="customerName"
@@ -331,13 +409,15 @@ export default function InvoiceForm({
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
               placeholder="Client or company name"
+              autoComplete="organization"
               required
               disabled={saving}
             />
           </div>
           <div>
             <label className="field-label" htmlFor="customerEmail">
-              Email <span className="font-normal text-gray-500">(optional)</span>
+              Client email{" "}
+              <span className="font-normal text-gray-500">(for sending)</span>
             </label>
             <input
               id="customerEmail"
@@ -345,7 +425,7 @@ export default function InvoiceForm({
               type="email"
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
-              placeholder="client@email.com"
+              placeholder="client@company.com"
               disabled={saving}
             />
           </div>
@@ -366,13 +446,27 @@ export default function InvoiceForm({
         </div>
       </section>
 
-      <section className="card p-4 sm:p-6">
-        <h2 className="section-title">Line items</h2>
-
-        <p className="mb-3 text-sm text-gray-600">
-          Enter the quantity and the price for{" "}
-          <span className="font-medium">one</span> unit, e.g. 3 hrs × 40 per
-          hour. Type any unit, or leave it blank for a flat fee.
+      <section className="card p-4 sm:p-6" aria-labelledby="items-heading">
+        <div className="mb-1 flex flex-wrap items-baseline justify-between gap-x-4">
+          <h2 id="items-heading" className="text-lg font-semibold tracking-tight text-gray-900">
+            Items
+          </h2>
+          <div className="w-40">
+            <label className="sr-only" htmlFor="invoiceCurrency">
+              Currency
+            </label>
+            <CurrencySelect
+              id="invoiceCurrency"
+              value={currency}
+              onChange={setCurrency}
+              disabled={saving}
+            />
+          </div>
+        </div>
+        <p className="mb-4 mt-2 text-sm text-gray-600">
+          Quantity × price for <span className="font-medium">one</span> unit,
+          e.g. 3 hrs × 40. Any unit works, or leave it blank for a flat fee.
+          Press Enter to go to the next item.
         </p>
 
         <datalist id={UNIT_LIST_ID}>
@@ -387,28 +481,74 @@ export default function InvoiceForm({
               key={itemKeys[index] ?? `extra-${index}`}
               item={item}
               index={index}
+              count={items.length}
               canRemove={items.length > 1}
               currency={currency}
               numberLocale={business.numberLocale}
               disabled={saving}
               handleItemChange={handleItemChange}
               onRemove={removeItem}
+              onDuplicate={duplicateItem}
+              onMove={moveItem}
+              onEnter={onItemEnter}
             />
           ))}
+        </div>
+
+        <div role="status" aria-live="polite">
+          {removed ? (
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm text-gray-700">
+              <span className="min-w-0 truncate">
+                Removed &ldquo;{removed.item.name.trim() || "item"}&rdquo;
+              </span>
+              <button
+                type="button"
+                onClick={undoRemove}
+                className="inline-flex min-h-11 shrink-0 items-center font-medium text-brand-strong underline-offset-4 hover:underline sm:min-h-9"
+              >
+                Undo
+              </button>
+            </div>
+          ) : null}
         </div>
 
         <button
           type="button"
           onClick={addItem}
-          className="btn-secondary mt-4 w-full sm:w-auto"
+          className="btn-secondary mt-4 min-h-11 w-full sm:w-auto"
           disabled={saving}
         >
           + Add item
         </button>
+
+        <dl className="mt-5 space-y-1.5 border-t border-gray-200 pt-4 text-sm">
+          <div className="flex justify-between gap-4 text-gray-600">
+            <dt>Subtotal</dt>
+            <dd className="tabular-nums">{money(totals.subtotal)}</dd>
+          </div>
+          {taxValue ? (
+            <div className="flex justify-between gap-4 text-gray-600">
+              <dt>Tax ({taxValue}%)</dt>
+              <dd className="tabular-nums">{money(totals.taxAmount)}</dd>
+            </div>
+          ) : null}
+          {discountValue ? (
+            <div className="flex justify-between gap-4 text-gray-600">
+              <dt>Discount ({discountValue}%)</dt>
+              <dd className="tabular-nums">-{money(totals.discountAmount)}</dd>
+            </div>
+          ) : null}
+          <div className="flex justify-between gap-4 pt-1 text-base font-semibold text-gray-900">
+            <dt>Total due</dt>
+            <dd className="tabular-nums">{money(totals.total)}</dd>
+          </div>
+        </dl>
       </section>
 
-      <section className="card p-4 sm:p-6">
-        <h2 className="section-title">Charges & notes</h2>
+      <section className="card p-4 sm:p-6" aria-labelledby="charges-heading">
+        <h2 id="charges-heading" className="section-title">
+          Tax, discount &amp; note
+        </h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label className="field-label" htmlFor="tax">
@@ -447,7 +587,8 @@ export default function InvoiceForm({
           </div>
           <div className="sm:col-span-2">
             <label className="field-label" htmlFor="note">
-              Note <span className="font-normal text-gray-500">(optional)</span>
+              Note for your client{" "}
+              <span className="font-normal text-gray-500">(optional)</span>
             </label>
             <textarea
               id="note"
@@ -455,19 +596,24 @@ export default function InvoiceForm({
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="Payment terms, thank you message, etc."
+              placeholder="Payment terms, bank details, thank-you message"
+              aria-describedby="noteHint"
               disabled={saving}
             />
+            <p id="noteHint" className="mt-1 text-xs text-gray-500">
+              Shown on the invoice and the PDF.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Sticky on phones so Save and Preview are always reachable */}
-      <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-gray-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:justify-end lg:border-0 lg:bg-transparent lg:p-0 lg:pb-0 lg:backdrop-blur-none">
+      {/* Phones and tablets: sticky so Save and Preview are always reachable.
+          Desktop uses the buttons under the live preview instead. */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-gray-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6 lg:hidden">
         {cancelHref ? (
           <button
             type="button"
-            className="btn-secondary flex-1 lg:flex-none whitespace-nowrap px-3 sm:px-5"
+            className="btn-secondary min-h-11 flex-1 whitespace-nowrap px-3 sm:px-5"
             onClick={() => router.push(cancelHref)}
             disabled={saving}
           >
@@ -477,14 +623,14 @@ export default function InvoiceForm({
         <button
           ref={previewButtonRef}
           type="button"
-          className="btn-secondary flex-1 lg:hidden whitespace-nowrap px-3 sm:px-5"
+          className="btn-secondary min-h-11 flex-1 whitespace-nowrap px-3 sm:px-5"
           onClick={() => setShowMobilePreview(true)}
         >
           Preview
         </button>
         <button
           type="submit"
-          className="btn-primary flex-1 lg:flex-none whitespace-nowrap px-3 sm:px-5"
+          className="btn-primary min-h-11 flex-1 whitespace-nowrap px-3 sm:px-5"
           disabled={saving}
         >
           {saving ? "Saving..." : submitLabel}
@@ -498,10 +644,38 @@ export default function InvoiceForm({
       <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
         <div className="min-w-0">{formFields}</div>
         <div className="sticky top-6 hidden min-w-0 lg:block">
-          <p className="mb-3 text-sm font-medium text-gray-600">Live preview</p>
-          <div className="max-h-[calc(100vh-6rem)] overflow-auto rounded-xl border border-gray-200 bg-gray-50 p-2">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-500">
+            Live preview{" "}
+            <span className="font-normal normal-case tracking-normal">
+              · exactly what your client gets
+            </span>
+          </p>
+          <div className="max-h-[calc(100vh-11rem)] overflow-auto rounded-xl border border-gray-200 bg-gray-50 p-2">
             <InvoiceDocument invoice={previewInvoice} business={business} />
           </div>
+          <div className="mt-4 flex items-center justify-end gap-2">
+            {cancelHref ? (
+              <button
+                type="button"
+                className="btn-secondary min-h-11"
+                onClick={() => router.push(cancelHref)}
+                disabled={saving}
+              >
+                Cancel
+              </button>
+            ) : null}
+            <button
+              type="submit"
+              form="invoice-form"
+              className="btn-primary min-h-11"
+              disabled={saving}
+            >
+              {saving ? "Saving..." : submitLabel}
+            </button>
+          </div>
+          <p className="mt-2 text-right text-xs text-gray-500">
+            Private until you share the link or email it.
+          </p>
         </div>
       </div>
 
