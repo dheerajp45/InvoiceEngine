@@ -26,7 +26,7 @@ const KNOWN_HOSTS = [
   "cursor.sh",
 ];
 
-function isKnownHost(host: string) {
+export function isKnownHost(host: string) {
   return KNOWN_HOSTS.some((known) => host === known || host.endsWith(`.${known}`));
 }
 

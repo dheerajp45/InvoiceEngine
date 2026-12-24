@@ -1,5 +1,5 @@
 import { renderInvoicePDF } from "@/app/components/InvoicePDF";
-import { ensureBusinessSettings } from "../../../../../../lib/business";
+import { getBusinessSettingsOrDefault } from "../../../../../../lib/business";
 import { prisma } from "../../../../../../lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -15,14 +15,14 @@ export async function GET(
 
   const invoice = await prisma.invoice.findFirst({
     where: { publicId  },
-    include: { items: true },
+    include: { items: { orderBy: { id: "asc" } } },
   });
 
   if (!invoice) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  const business = await ensureBusinessSettings(invoice.userId);
+  const business = await getBusinessSettingsOrDefault(invoice.userId);
 
   // Rendering a PDF is slow, so a repeat download of an unchanged invoice
   // gets a 304 instead of a fresh render. Editing the invoice or the business

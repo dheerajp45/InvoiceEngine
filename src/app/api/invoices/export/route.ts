@@ -8,7 +8,11 @@ import { prisma } from "../../../../../lib/prisma";
 import { checkRateLimit } from "../../../../../lib/rate-limit";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+// Large accounts take a while: each PDF is rendered on the server.
+export const maxDuration = 300;
+
+/** PDFs rendered at once. Overlaps font loading and I/O without starving the CPU. */
+const BATCH = 4;
 
 function safeName(value: string) {
   return value
@@ -35,15 +39,14 @@ export async function GET() {
   const [invoices, business] = await Promise.all([
     prisma.invoice.findMany({
       where: { userId: session.user.id },
-      include: { items: true },
+      include: { items: { orderBy: { id: "asc" } } },
       orderBy: { invoiceDate: "asc" },
     }),
     ensureBusinessSettings(session.user.id),
   ]);
 
-  const files: Record<string, Uint8Array> = {};
-  for (const invoice of invoices) {
-    const pdf = await renderInvoicePDF(
+  const render = (invoice: (typeof invoices)[number]) =>
+    renderInvoicePDF(
       {
         invoiceName: invoice.invoiceName,
         invoiceNumber: invoice.invoiceNumber,
@@ -65,14 +68,20 @@ export async function GET() {
       business
     );
 
-    const base =
-      [safeName(invoice.invoiceNumber), safeName(invoice.customerName)]
-        .filter(Boolean)
-        .join("_") || "invoice";
-    let name = `${base}.pdf`;
-    for (let n = 2; files[name]; n++) name = `${base}-${n}.pdf`;
-    // PDFs are already compressed; store them as they are.
-    files[name] = new Uint8Array(pdf);
+  const files: Record<string, Uint8Array> = {};
+  for (let start = 0; start < invoices.length; start += BATCH) {
+    const batch = invoices.slice(start, start + BATCH);
+    const pdfs = await Promise.all(batch.map(render));
+    batch.forEach((invoice, i) => {
+      const base =
+        [safeName(invoice.invoiceNumber), safeName(invoice.customerName)]
+          .filter(Boolean)
+          .join("_") || "invoice";
+      let name = `${base}.pdf`;
+      for (let n = 2; files[name]; n++) name = `${base}-${n}.pdf`;
+      // PDFs are already compressed; store them as they are.
+      files[name] = new Uint8Array(pdfs[i]);
+    });
   }
 
   const zip = zipSync(files, { level: 0 });

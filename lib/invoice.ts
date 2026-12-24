@@ -7,17 +7,35 @@ export type InvoiceTotalsInput = {
   items: InvoiceLineItem[];
   tax: number;
   discount: number;
+  /** ISO 4217 code; decides how many decimals amounts keep (2 when missing). */
+  currency?: string | null;
 };
 
-export function roundMoney(amount: number): number {
-  if (!Number.isFinite(amount)) return 0;
-  return Math.round((amount + Number.EPSILON) * 100) / 100;
+/**
+ * Currencies whose smallest unit is a thousandth (fils, baisa, dirham).
+ * Fixed in code, not read from Intl, so server and browser always agree.
+ */
+const THREE_DECIMAL_CURRENCIES = new Set(["BHD", "IQD", "JOD", "KWD", "LYD", "OMR", "TND"]);
+
+/**
+ * Decimals stored and calculated for a currency: 3 for dinar-style currencies,
+ * otherwise 2. Zero-decimal currencies (JPY) keep 2 here; formatting hides them.
+ */
+export function moneyDecimals(currency?: string | null): number {
+  const code = currency?.trim().toUpperCase();
+  return code && THREE_DECIMAL_CURRENCIES.has(code) ? 3 : 2;
 }
 
-/** Line total as shown on the invoice: quantity × unit price, rounded to cents. */
-export function calculateLineTotal(item: InvoiceLineItem): number {
+export function roundMoney(amount: number, currency?: string | null): number {
+  if (!Number.isFinite(amount)) return 0;
+  const factor = 10 ** moneyDecimals(currency);
+  return Math.round((amount + Number.EPSILON) * factor) / factor;
+}
+
+/** Line total as shown on the invoice: quantity × unit price, rounded to the currency's minor unit. */
+export function calculateLineTotal(item: InvoiceLineItem, currency?: string | null): number {
   const quantity = Number.isFinite(item.quantity) ? item.quantity : 0;
-  return roundMoney(quantity * roundMoney(item.price));
+  return roundMoney(quantity * roundMoney(item.price, currency), currency);
 }
 
 /**
@@ -26,12 +44,14 @@ export function calculateLineTotal(item: InvoiceLineItem): number {
  * subtotal.
  */
 export function calculateInvoiceTotals(invoice: InvoiceTotalsInput) {
+  const c = invoice.currency;
   const subtotal = roundMoney(
-    invoice.items.reduce((sum, item) => sum + calculateLineTotal(item), 0)
+    invoice.items.reduce((sum, item) => sum + calculateLineTotal(item, c), 0),
+    c
   );
-  const taxAmount = roundMoney(subtotal * ((invoice.tax || 0) / 100));
-  const discountAmount = roundMoney(subtotal * ((invoice.discount || 0) / 100));
-  const total = roundMoney(subtotal + taxAmount - discountAmount);
+  const taxAmount = roundMoney(subtotal * ((invoice.tax || 0) / 100), c);
+  const discountAmount = roundMoney(subtotal * ((invoice.discount || 0) / 100), c);
+  const total = roundMoney(subtotal + taxAmount - discountAmount, c);
 
   return { subtotal, taxAmount, discountAmount, total };
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { prisma } from "../../../../lib/prisma";
-import { ensureBusinessSettings } from "../../../../lib/business";
+import { getBusinessSettingsOrDefault } from "../../../../lib/business";
 import InvoiceDocument from "@/app/components/InvoiceDocument";
 import {
   buildCanonical,
@@ -64,7 +64,7 @@ export default async function PublicInvoicePage({ params }: PageProps) {
     notFound();
   }
 
-  const business = await ensureBusinessSettings(invoice.userId);
+  const business = await getBusinessSettingsOrDefault(invoice.userId);
 
   return (
     <main className="page-shell">
