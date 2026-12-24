@@ -142,6 +142,7 @@ export default async function DashboardPage({
     total: calculateInvoiceTotal(inv),
     currency: resolveInvoiceCurrency(inv, business),
     createdVia: inv.createdVia,
+    aiClientName: inv.aiClientName,
     itemSummary: summarizeItems(inv.items, resolveInvoiceCurrency(inv, business), business.numberLocale),
   }));
 
@@ -215,8 +216,9 @@ export default async function DashboardPage({
                 numberLocale={business.numberLocale}
               />
               <p className="mt-3 text-xs text-gray-500">
-                &ldquo;Made in chat&rdquo; marks invoices an AI app created for
-                you. Editing an invoice later doesn&apos;t change it.
+                &ldquo;Made in ChatGPT&rdquo; or &ldquo;Made in Claude&rdquo; marks
+                invoices an AI app created for you; the rest you made by hand.
+                Editing an invoice later doesn&apos;t change it.
               </p>
 
               {totalPages > 1 ? (
@@ -274,19 +276,19 @@ function Stat({
   accent?: boolean;
 }) {
   return (
-    <div className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm">
-      <dt className="text-xs font-medium text-gray-600">
+    <div className="min-w-0 rounded-xl border border-gray-200 bg-white px-4 py-3.5 shadow-sm">
+      <dt className="text-sm font-medium text-gray-600">
         <span
           className={`border-b-2 pb-px ${accent ? "border-brand" : "border-transparent"}`}
         >
           {label}
         </span>
       </dt>
-      <dd className="mt-1.5 truncate text-xl font-semibold tabular-nums tracking-tight text-gray-900">
+      <dd className="mt-1.5 break-words text-2xl font-semibold tabular-nums tracking-tight text-gray-900">
         {value}
       </dd>
       {extra ? (
-        <dd className="mt-0.5 truncate text-xs text-gray-500">{extra}</dd>
+        <dd className="mt-1 break-words text-sm text-gray-500">{extra}</dd>
       ) : null}
     </div>
   );

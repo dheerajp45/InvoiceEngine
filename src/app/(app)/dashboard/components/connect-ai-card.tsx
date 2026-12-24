@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CopyText } from "@/components/landing/copy-text";
 import type { ConnectedApp } from "../../../../../lib/connected-apps";
 import { formatDisplayDate } from "@/app/components/InvoiceDocument";
+import { ArrowRightIcon, DownloadIcon, PlusIcon, SettingsIcon, rowButton } from "./row-icons";
 
 function lastUsedText(app: ConnectedApp) {
   if (!app.lastUsedAt) return `Connected ${formatDisplayDate(app.connectedAt)}`;
@@ -33,10 +34,8 @@ export function ConnectAiCard({
             Connected AI apps
           </h2>
           {apps.length > 0 ? (
-            <Link
-              href="/settings#connected-apps"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-brand-strong underline-offset-4 hover:underline"
-            >
+            <Link href="/settings#connected-apps" className={rowButton}>
+              <SettingsIcon className="size-4 text-gray-500" />
               Manage
             </Link>
           ) : null}
@@ -59,14 +58,14 @@ export function ConnectAiCard({
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-x-2 text-sm font-medium text-gray-900">
-                      <span className="truncate">{app.name}</span>
+                      <span className="break-words">{app.name}</span>
                       {app.trust === "unknown" ? (
                         <span className="text-xs font-medium text-amber-800">
                           Unverified
                         </span>
                       ) : null}
                     </p>
-                    <p className="truncate text-xs text-gray-500">
+                    <p className="break-words text-sm text-gray-500">
                       {app.returnHost ? `${app.returnHost} · ` : ""}
                       {lastUsedText(app)}
                     </p>
@@ -74,11 +73,9 @@ export function ConnectAiCard({
                 </li>
               ))}
             </ul>
-            <Link
-              href="/connect"
-              className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-gray-900 underline-offset-4 hover:underline"
-            >
-              + Connect another AI tool
+            <Link href="/connect" className={`${rowButton} mt-3 w-full`}>
+              <PlusIcon className="size-4 text-gray-500" />
+              Connect another AI tool
             </Link>
           </>
         ) : (
@@ -90,11 +87,9 @@ export function ConnectAiCard({
             <div className="mt-4">
               <CopyText text={mcpUrl} label="Copy URL" />
             </div>
-            <Link
-              href="/connect"
-              className="mt-2 inline-flex min-h-11 items-center text-sm font-medium text-gray-900 underline-offset-4 hover:underline"
-            >
+            <Link href="/connect" className={`${rowButton} mt-3 w-full`}>
               See setup steps
+              <ArrowRightIcon className="size-4 text-gray-500" />
             </Link>
           </>
         )}
@@ -103,12 +98,13 @@ export function ConnectAiCard({
       <div className="border-t border-gray-100 px-5 py-4">
         <a
           href="/api/invoices/export"
-          className="btn-secondary min-h-11 w-full"
+          className={`${rowButton} w-full`}
           download
         >
+          <DownloadIcon className="size-4 text-gray-500" />
           Download all invoices (.zip)
         </a>
-        <p className="mt-2 text-xs text-gray-500">
+        <p className="mt-2 text-sm text-gray-500">
           Your invoices are yours. Download a full copy of the PDFs any time.
         </p>
       </div>

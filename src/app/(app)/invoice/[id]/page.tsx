@@ -165,7 +165,7 @@ export default async function InvoiceDetailPage({
             <span>
               {invoice.invoiceNumber} · {invoice.customerName}
             </span>
-            <MadeVia via={invoice.createdVia} />
+            <MadeVia via={invoice.createdVia} aiClientName={invoice.aiClientName} />
           </p>
         </div>
         <InvoiceActionsMenu
