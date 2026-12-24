@@ -12,10 +12,11 @@ const CAN = [
   `Create invoices in your account (up to ${MCP_DAILY_LIMIT} a day from AI chat)`,
   "See and search your invoices",
   "Copy (duplicate) your invoices",
+  "Edit your invoices",
 ] as const;
 
 const CANNOT = [
-  "Edit or delete your invoices",
+  "Delete your invoices",
   "Email your clients",
   "Change your settings, password or account",
 ] as const;
@@ -50,7 +51,7 @@ export default function ConsentForm({
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
+    <main className="relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6">
       <div className="relative w-full max-w-[460px]">
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block">
@@ -112,7 +113,7 @@ export default function ConsentForm({
               <ul className="mt-2 space-y-1.5 text-sm text-gray-700">
                 {CANNOT.map((item) => (
                   <li key={item} className="flex gap-2">
-                    <span aria-hidden className="text-gray-400">✕</span>
+                    <span aria-hidden className="text-gray-500">✕</span>
                     {item}
                   </li>
                 ))}
@@ -120,8 +121,9 @@ export default function ConsentForm({
 
               <p className="mt-5 text-xs leading-relaxed text-gray-500">
                 {clientName} will also see your name and email address. It keeps this
-                access while you&apos;re logged out of Invoice Engine, until you remove it in
-                your AI tool&apos;s settings or change your Invoice Engine password.
+                access while you&apos;re logged out of Invoice Engine. Disconnect anytime in
+                Settings → Connected AI apps, or in your AI tool. Changing your Invoice
+                Engine password disconnects it too.
               </p>
 
               {error ? (
@@ -152,6 +154,6 @@ export default function ConsentForm({
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import InvoiceItemForm, { UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
+import { useSignedIn } from "./auth-aware-cta";
+import InvoiceItemForm, { newRowKey, UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
 import InvoiceDocument from "@/app/components/InvoiceDocument";
 import CurrencySelect from "@/app/components/CurrencySelect";
 import { UNIT_SUGGESTIONS, type Item } from "@/app/types/invoice";
@@ -177,10 +178,14 @@ export function TryItSection({
         {hydrated ? (
           <TryItEditor template={template} />
         ) : (
+          // Same height as the editor it is replaced by (about 2,800px on
+          // phones, 1,570px on desktop), so the page doesn't jump on load.
           <div
-            aria-hidden
-            className="mt-10 min-h-[56rem] rounded-xl border border-dashed border-gray-200 lg:min-h-[44rem]"
-          />
+            role="status"
+            className="mt-10 flex min-h-[175rem] items-start justify-center rounded-xl border border-dashed border-gray-200 pt-16 text-sm text-gray-500 lg:min-h-[98rem]"
+          >
+            Loading invoice editor…
+          </div>
         )}
       </div>
     </section>
@@ -189,6 +194,7 @@ export function TryItSection({
 
 function TryItEditor({ template }: { template?: TryTemplate }) {
   const router = useRouter();
+  const signedIn = useSignedIn();
   const [initial] = useState(() => initialState(template));
   const [draft, setDraft] = useState<TryDraft>(initial.draft);
   const [tax, setTax] = useState(initial.tax);
@@ -196,6 +202,10 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
   const [busy, setBusy] = useState<"pdf" | DraftAction | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const recentUnits = useRecentUnits();
+  // Stable React keys for item rows (removing a middle row keeps focus right).
+  const [itemKeys, setItemKeys] = useState<number[]>(() =>
+    initial.draft.invoice.items.map(() => newRowKey())
+  );
 
   const current: TryDraft = useMemo(
     () => ({
@@ -249,6 +259,7 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
 
   function addItem() {
     setInvoice("items", [...draft.invoice.items, { ...EMPTY_ITEM }]);
+    setItemKeys((prev) => [...prev, newRowKey()]);
   }
 
   function removeItem(index: number) {
@@ -257,6 +268,7 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
       "items",
       draft.invoice.items.filter((_, i) => i !== index)
     );
+    setItemKeys((prev) => prev.filter((_, i) => i !== index));
   }
 
   function loadTemplate() {
@@ -268,7 +280,9 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
     ) {
       return;
     }
-    setDraft(withTemplate(draft, template));
+    const next = withTemplate(draft, template);
+    setDraft(next);
+    setItemKeys(next.invoice.items.map(() => newRowKey()));
     setTax(percentText(template.tax));
     setDiscount(percentText(template.discount));
     setProblem(null);
@@ -280,6 +294,7 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
     fresh.invoice.invoiceDate = todayInputDate();
     fresh.invoice.currency = invoice.currency;
     setDraft(fresh);
+    setItemKeys(fresh.invoice.items.map(() => newRowKey()));
     setTax("");
     setDiscount("");
     setProblem(null);
@@ -367,7 +382,9 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
     if (issue) return;
     setBusy(action);
     saveDraft({ ...current, pendingAction: action });
-    router.push("/signup?next=/claim");
+    // Logged in already: save straight away. Otherwise log in (most people
+    // who click this have an account); the page links to sign up too.
+    router.push(signedIn ? "/claim" : "/signin?next=/claim");
   }
 
   const disabled = busy !== null;
@@ -499,7 +516,7 @@ function TryItEditor({ template }: { template?: TryTemplate }) {
           <div className="space-y-3">
             {invoice.items.map((item, index) => (
               <InvoiceItemForm
-                key={index}
+                key={itemKeys[index] ?? `extra-${index}`}
                 item={item}
                 index={index}
                 canRemove={invoice.items.length > 1}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AuthAwareLink } from "./auth-aware-cta";
 import { HeroIllustration } from "./hero-illustration";
 import { ArrowRightIcon, CheckIcon } from "./landing-icons";
 
@@ -38,12 +39,11 @@ export function HeroSection() {
               Make an invoice, no signup
               <ArrowRightIcon />
             </Link>
-            <Link
-              href="/signup"
+            <AuthAwareLink
+              signedOut={{ href: "/signup", label: "Create a free account" }}
+              signedIn={{ href: "/dashboard", label: "Go to dashboard" }}
               className="inline-flex min-h-11 items-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-medium text-gray-900 transition hover:border-gray-400 hover:bg-gray-50"
-            >
-              Create a free account
-            </Link>
+            />
           </div>
           <p className="mt-3 text-sm text-gray-500">
             The PDF needs no account. Saving, share links and email do, and

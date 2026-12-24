@@ -1,12 +1,12 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type {
   CreateInvoiceInput,
   InvoiceActionResult,
 } from "../../../lib/invoice-service";
-import InvoiceItemForm, { UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
+import InvoiceItemForm, { newRowKey, UNIT_LIST_ID } from "@/app/components/InvoiceItemForm";
 import { rememberUnits, uniqueUnits, useRecentUnits } from "../../../lib/recent-units";
 import InvoiceDocument, {
   type BusinessDisplayData,
@@ -79,6 +79,13 @@ export default function InvoiceForm({
   const [items, setItems] = useState<Item[]>(
     initialValues.items.length > 0 ? initialValues.items : [{ ...EMPTY_ITEM }]
   );
+  // Stable React keys, so removing a middle row keeps focus on the right inputs.
+  const [itemKeys, setItemKeys] = useState<number[]>(() =>
+    items.map(() => newRowKey())
+  );
+  const previewButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closePreviewRef = useRef<HTMLButtonElement>(null);
 
   // Units this person used before come first in the suggestions (browser only).
   const recentUnits = useRecentUnits();
@@ -92,29 +99,51 @@ export default function InvoiceForm({
     [recentUnits, items]
   );
 
-  // Lock page scroll and allow Escape while the full-screen mobile preview is open.
+  // Full-screen mobile preview: lock page scroll, move focus in, keep Tab
+  // inside, close on Escape, and hand focus back to the Preview button.
   useEffect(() => {
     if (!showMobilePreview) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const returnTo = previewButtonRef.current;
+    closePreviewRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowMobilePreview(false);
+      if (e.key === "Escape") {
+        setShowMobilePreview(false);
+        return;
+      }
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKey);
+      returnTo?.focus();
     };
   }, [showMobilePreview]);
 
   function addItem() {
     setItems((prev) => [...prev, { ...EMPTY_ITEM }]);
+    setItemKeys((prev) => [...prev, newRowKey()]);
   }
 
   function removeItem(index: number) {
-    setItems((prev) =>
-      prev.length <= 1 ? prev : prev.filter((_, i) => i !== index)
-    );
+    if (items.length <= 1) return;
+    setItems((prev) => prev.filter((_, i) => i !== index));
+    setItemKeys((prev) => prev.filter((_, i) => i !== index));
   }
 
   function handleItemChange(
@@ -193,7 +222,10 @@ export default function InvoiceForm({
       if (!result.ok) {
         setError(result.error);
         setSaving(false);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
         return;
       }
 
@@ -248,10 +280,13 @@ export default function InvoiceForm({
               value={invoiceNumber}
               onChange={(e) => setInvoiceNumber(e.target.value)}
               placeholder="Auto-generated"
+              aria-describedby={numberHint ? "invoiceIdHint" : undefined}
               disabled={saving}
             />
             {numberHint ? (
-              <p className="mt-1 text-xs text-gray-500">{numberHint}</p>
+              <p id="invoiceIdHint" className="mt-1 text-xs text-gray-500">
+                {numberHint}
+              </p>
             ) : null}
           </div>
           <div>
@@ -302,7 +337,7 @@ export default function InvoiceForm({
           </div>
           <div>
             <label className="field-label" htmlFor="customerEmail">
-              Email
+              Email <span className="font-normal text-gray-500">(optional)</span>
             </label>
             <input
               id="customerEmail"
@@ -316,7 +351,7 @@ export default function InvoiceForm({
           </div>
           <div>
             <label className="field-label" htmlFor="customerPhone">
-              Phone
+              Phone <span className="font-normal text-gray-500">(optional)</span>
             </label>
             <input
               id="customerPhone"
@@ -349,7 +384,7 @@ export default function InvoiceForm({
         <div className="space-y-3">
           {items.map((item, index) => (
             <InvoiceItemForm
-              key={index}
+              key={itemKeys[index] ?? `extra-${index}`}
               item={item}
               index={index}
               canRemove={items.length > 1}
@@ -412,7 +447,7 @@ export default function InvoiceForm({
           </div>
           <div className="sm:col-span-2">
             <label className="field-label" htmlFor="note">
-              Note
+              Note <span className="font-normal text-gray-500">(optional)</span>
             </label>
             <textarea
               id="note"
@@ -428,7 +463,7 @@ export default function InvoiceForm({
       </section>
 
       {/* Sticky on phones so Save and Preview are always reachable */}
-      <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-gray-200 bg-white/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:justify-end lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+      <div className="sticky bottom-0 z-10 -mx-4 flex gap-2 border-t border-gray-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:justify-end lg:border-0 lg:bg-transparent lg:p-0 lg:pb-0 lg:backdrop-blur-none">
         {cancelHref ? (
           <button
             type="button"
@@ -440,6 +475,7 @@ export default function InvoiceForm({
           </button>
         ) : null}
         <button
+          ref={previewButtonRef}
           type="button"
           className="btn-secondary flex-1 lg:hidden whitespace-nowrap px-3 sm:px-5"
           onClick={() => setShowMobilePreview(true)}
@@ -471,6 +507,7 @@ export default function InvoiceForm({
 
       {showMobilePreview ? (
         <div
+          ref={dialogRef}
           className="fixed inset-0 z-50 overflow-y-auto bg-gray-50 lg:hidden"
           role="dialog"
           aria-modal="true"
@@ -479,6 +516,7 @@ export default function InvoiceForm({
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3">
             <h2 className="text-lg font-semibold text-gray-900">Preview</h2>
             <button
+              ref={closePreviewRef}
               type="button"
               className="btn-secondary"
               onClick={() => setShowMobilePreview(false)}

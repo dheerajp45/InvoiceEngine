@@ -5,6 +5,8 @@ import { LandingFaq } from "@/components/landing/landing-faq";
 import { ArrowRightIcon, CheckIcon } from "@/components/landing/landing-icons";
 import { MarketingPageShell } from "@/components/landing/marketing-page-shell";
 import { CopyText } from "@/components/landing/copy-text";
+import { CodeBlock } from "@/components/landing/code-block";
+import { ConnectSignedInBanner } from "@/components/landing/connect-signed-in-banner";
 import { GuideByline, GuideSection, JsonLd } from "@/components/landing/guide-parts";
 import { MCP_DAILY_LIMIT } from "../../../lib/mcp-limits";
 import {
@@ -139,18 +141,11 @@ function Strong({ children }: { children: React.ReactNode }) {
   return <strong className="font-semibold text-gray-900">{children}</strong>;
 }
 
-function CodeBlock({ children }: { children: string }) {
-  return (
-    <pre className="overflow-x-auto rounded-xl border border-gray-200 bg-gray-50 p-4 font-mono text-sm text-gray-900">
-      {children}
-    </pre>
-  );
-}
-
 export default function ConnectPage() {
   return (
     <MarketingPageShell>
       <article className="mx-auto w-full max-w-4xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
+        <ConnectSignedInBanner mcpUrl={MCP_URL} />
         <p className="text-xs font-semibold uppercase tracking-wider text-brand">
           AI tools
         </p>
@@ -288,7 +283,7 @@ export default function ConnectPage() {
 
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
-            href="/signup"
+            href="/signup?next=/connect"
             className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-gray-800"
           >
             Create a free account
@@ -313,6 +308,7 @@ export default function ConnectPage() {
         heading="Create your free account to start"
         description="Sign up once, connect your AI tool, and every invoice you make in chat is saved to your dashboard."
         ctaLabel="Create a free account"
+        ctaHref="/signup?next=/connect"
       />
     </MarketingPageShell>
   );

@@ -30,12 +30,24 @@ const SAMPLES: readonly { code: string; locale: string; amount: number }[] = [
   { code: "SAR", locale: "ar-SA", amount: 1200 },
 ];
 
+/**
+ * The amount as that country writes it. When the "symbol" is just the code
+ * (CHF, AED), it is left out, because the chip already shows the code.
+ */
 function formatSample(code: string, locale: string, amount: number) {
-  return new Intl.NumberFormat(locale, {
+  const parts = new Intl.NumberFormat(locale, {
     style: "currency",
     currency: code,
     numberingSystem: "latn",
-  }).format(amount);
+  }).formatToParts(amount);
+  if (!parts.some((p) => p.type === "currency" && p.value === code)) {
+    return parts.map((p) => p.value).join("");
+  }
+  return parts
+    .filter((p) => p.type !== "currency")
+    .map((p) => p.value)
+    .join("")
+    .trim();
 }
 
 function Chip({

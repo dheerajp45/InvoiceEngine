@@ -6,19 +6,28 @@ import { ensureBusinessSettings } from "../../../lib/business";
 import { normalizeCurrency } from "../../../lib/money";
 import { prisma } from "../../../lib/prisma";
 import type { TryDraft } from "../../../lib/try-draft";
+import { duplicateNumberMessage } from "../../../lib/invoice-service";
 import { createInvoice } from "./invoice";
 
 export type ClaimDraftResult =
-  | { ok: true; id: string; publicId: string }
+  | {
+      ok: true;
+      id: string;
+      publicId: string;
+      /** Set when the draft's number was taken, so the invoice got another. */
+      renumberedFrom?: string;
+    }
   | { ok: false; error: string };
 
 const clip = (value: unknown, max: number) =>
   String(value ?? "").trim().slice(0, max);
 
 /**
- * Saves a no-signup draft into the signed-in account. The invoice gets the
- * account's next number; the draft's business details fill Settings only when
- * the account has none yet, so an existing profile is never overwritten.
+ * Saves a no-signup draft into the signed-in account. The invoice keeps the
+ * draft's number (it may already be on a PDF the client has) unless that
+ * number is taken, then it gets the account's next one. The draft's business
+ * details fill Settings only when the account has none yet, so an existing
+ * profile is never overwritten.
  */
 export async function claimDraft(draft: TryDraft): Promise<ClaimDraftResult> {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -47,12 +56,11 @@ export async function claimDraft(draft: TryDraft): Promise<ClaimDraftResult> {
   }
 
   const customerName = clip(draft.invoice.customerName, 200);
-  const result = await createInvoice({
+  const draftNumber = clip(draft.invoice.invoiceNumber, 50);
+  const input = {
     invoiceName:
       clip(draft.invoice.invoiceName, 200) ||
       (customerName ? `Invoice for ${customerName}` : "Invoice"),
-    // Blank: the account's next number, not the draft's placeholder.
-    invoiceNumber: undefined,
     invoiceDate:
       clip(draft.invoice.invoiceDate, 10) || new Date().toISOString().slice(0, 10),
     customerName,
@@ -67,7 +75,15 @@ export async function claimDraft(draft: TryDraft): Promise<ClaimDraftResult> {
       unit: item.unit ?? "",
       price: Number(item.price),
     })),
-  });
+  };
+
+  let renumberedFrom: string | undefined;
+  let result = await createInvoice({ ...input, invoiceNumber: draftNumber || undefined });
+  if (!result.ok && draftNumber && result.error === duplicateNumberMessage(draftNumber)) {
+    // Taken in this account: use the next free number and say so.
+    renumberedFrom = draftNumber;
+    result = await createInvoice({ ...input, invoiceNumber: undefined });
+  }
 
   if (!result.ok) return result;
 
@@ -75,5 +91,5 @@ export async function claimDraft(draft: TryDraft): Promise<ClaimDraftResult> {
     where: { id: result.id },
     select: { publicId: true },
   });
-  return { ok: true, id: result.id, publicId: invoice.publicId };
+  return { ok: true, id: result.id, publicId: invoice.publicId, renumberedFrom };
 }

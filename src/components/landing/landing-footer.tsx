@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountFooterLink, AuthAwareLink } from "./auth-aware-cta";
 import BrandLogoLink from "@/app/components/BrandLogoLink";
 import { siteConfig } from "../../../lib/seo";
 
@@ -17,8 +18,6 @@ const GUIDE_LINKS = [
 const PRODUCT_LINKS = [
   { href: "/connect", label: "Use with your AI tools like ChatGPT, Claude" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/signin", label: "Log in" },
-  { href: "/signup", label: "Create an account" },
 ] as const;
 
 const COMPANY_LINKS = [
@@ -29,7 +28,7 @@ const COMPANY_LINKS = [
 ] as const;
 
 const linkClass =
-  "inline-flex min-h-8 items-center text-gray-600 transition-colors hover:text-brand";
+  "inline-flex min-h-11 items-center md:min-h-8 text-gray-600 transition-colors hover:text-brand";
 
 const groupLabelClass =
   "text-xs font-semibold uppercase tracking-wider text-gray-900";
@@ -74,6 +73,14 @@ export function LandingFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <AuthAwareLink
+                  signedOut={{ href: "/signin", label: "Log in" }}
+                  signedIn={{ href: "/dashboard", label: "Dashboard" }}
+                  className={linkClass}
+                />
+              </li>
+              <AccountFooterLink className={linkClass} />
             </ul>
           </nav>
 

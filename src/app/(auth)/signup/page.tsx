@@ -22,8 +22,9 @@ export default async function SignUpPage({
     headers: await headers(),
   });
 
-  if (session?.user && !oauthQuery) {
-    redirect(next);
+  if (session?.user) {
+    // Logged in already while an AI tool connects: go to "Allow access?".
+    redirect(oauthQuery ? `/consent?${oauthQuery}` : next);
   }
 
   return (

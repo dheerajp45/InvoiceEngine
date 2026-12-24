@@ -34,7 +34,7 @@ export default function CreateInvoiceForm({
       }}
       business={business}
       save={createInvoice}
-      redirectTo={() => "/dashboard"}
+      redirectTo={(id) => `/invoice/${id}`}
       submitLabel="Save invoice"
       numberHint="Auto-filled. You can edit if needed."
     />

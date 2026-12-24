@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { StatusBanner } from "@/app/components/StatusBanner";
 import { upsertBusinessSettings } from "@/app/actions/business";
 import CurrencySelect from "@/app/components/CurrencySelect";
 import {
@@ -56,20 +57,12 @@ export default function BusinessSettingsForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      {message && (
-        <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
+      {message && <StatusBanner variant="success">{message}</StatusBanner>}
+      {error && <StatusBanner variant="error">{error}</StatusBanner>}
 
       <div>
         <label className="field-label" htmlFor="businessName">
-          Business name <span className="text-red-600">*</span>
+          Business name
         </label>
         <input
           id="businessName"
@@ -84,7 +77,7 @@ export default function BusinessSettingsForm({
 
       <div>
         <label className="field-label" htmlFor="address">
-          Address
+          Address <span className="font-normal text-gray-500">(optional)</span>
         </label>
         <textarea
           id="address"
@@ -98,7 +91,7 @@ export default function BusinessSettingsForm({
 
       <div>
         <label className="field-label" htmlFor="taxInfo">
-          Tax ID
+          Tax ID <span className="font-normal text-gray-500">(optional)</span>
         </label>
         <input
           id="taxInfo"

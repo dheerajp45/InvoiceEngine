@@ -40,6 +40,11 @@ export default function ConfirmEmailNotice({ email, returnTo }: ConfirmEmailNoti
         signed up. Open it, then come back here. This keeps invoices from being
         sent from an address that isn&apos;t yours.
       </p>
+      <p className="mt-1">
+        Need it sooner? Use <span className="font-medium">Download PDF</span> or{" "}
+        <span className="font-medium">Copy share link</span> above and send it
+        yourself.
+      </p>
       {error ? (
         <p role="alert" className="mt-2 text-red-700">
           {error}

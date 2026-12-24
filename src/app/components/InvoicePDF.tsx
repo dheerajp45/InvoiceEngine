@@ -240,14 +240,18 @@ export function InvoicePDF({
             <Text>Subtotal</Text>
             <Text>{formatPdfCurrency(subtotal, currency, numberLocale)}</Text>
           </View>
-          <View style={styles.totalRow}>
-            <Text>Tax ({invoice.tax}%)</Text>
-            <Text>{formatPdfCurrency(taxAmt, currency, numberLocale)}</Text>
-          </View>
-          <View style={styles.totalRow}>
-            <Text>Discount ({invoice.discount}%)</Text>
-            <Text>-{formatPdfCurrency(discountAmt, currency, numberLocale)}</Text>
-          </View>
+          {invoice.tax ? (
+            <View style={styles.totalRow}>
+              <Text>Tax ({invoice.tax}%)</Text>
+              <Text>{formatPdfCurrency(taxAmt, currency, numberLocale)}</Text>
+            </View>
+          ) : null}
+          {invoice.discount ? (
+            <View style={styles.totalRow}>
+              <Text>Discount ({invoice.discount}%)</Text>
+              <Text>-{formatPdfCurrency(discountAmt, currency, numberLocale)}</Text>
+            </View>
+          ) : null}
           <View style={styles.grandTotal}>
             <Text>Total</Text>
             <Text>{formatPdfCurrency(total, currency, numberLocale)}</Text>

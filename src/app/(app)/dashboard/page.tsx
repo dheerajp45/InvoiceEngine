@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { getSiteUrl } from "../../../../lib/seo";
+import { listConnectedApps } from "../../../../lib/connected-apps";
+import { ConnectAiCard } from "./components/connect-ai-card";
 import { auth } from "../../../../lib/auth";
 import { prisma } from "../../../../lib/prisma";
 import { ensureBusinessSettings } from "../../../../lib/business";
@@ -41,7 +44,9 @@ export default async function DashboardPage({
 }) {
   const { q, page: pageParam } = await searchParams;
   const searchQuery = q?.trim() ?? "";
-  const page = Math.max(1, Number(pageParam) || 1);
+  // Whole pages only: "abc", "0", "-3", "1.5" and "Infinity" all count as page 1.
+  const parsedPage = Number.parseInt(pageParam ?? "", 10);
+  const page = Number.isSafeInteger(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -70,7 +75,15 @@ export default async function DashboardPage({
       : {}),
   };
 
-  const [invoices, filteredCount, totalCount, monthInvoices] =
+  const filteredCount = await prisma.invoice.count({ where });
+  const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
+  if (page > totalPages) {
+    // e.g. ?page=99, or the last page after deleting its only invoice.
+    redirect(pageHref(totalPages));
+  }
+  const safePage = page;
+
+  const [invoices, totalCount, monthInvoices, connectedApps] =
     await Promise.all([
       prisma.invoice.findMany({
         where,
@@ -79,7 +92,6 @@ export default async function DashboardPage({
         skip: (page - 1) * PAGE_SIZE,
         take: PAGE_SIZE,
       }),
-      prisma.invoice.count({ where }),
       prisma.invoice.count({ where: { userId } }),
       prisma.invoice.findMany({
         where: { userId, invoiceDate: { gte: startOfThisMonthUtc() } },
@@ -90,6 +102,7 @@ export default async function DashboardPage({
           items: { select: { quantity: true, price: true } },
         },
       }),
+      listConnectedApps(userId),
     ]);
 
   // Billed this month, one total per currency (never added across currencies).
@@ -103,9 +116,6 @@ export default async function DashboardPage({
     .map(([code, sum]) => formatCurrency(sum, code, business.numberLocale))
     .join(" · ");
 
-  const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-
   const rows: DashboardInvoiceRow[] = invoices.map((inv) => ({
     id: inv.id,
     publicId: inv.publicId,
@@ -115,6 +125,7 @@ export default async function DashboardPage({
     invoiceDate: inv.invoiceDate,
     total: calculateInvoiceTotal(inv),
     currency: resolveInvoiceCurrency(inv, business),
+    madeInAiChat: inv.createdVia === "ai_chat",
   }));
 
   function pageHref(targetPage: number) {
@@ -154,6 +165,13 @@ export default async function DashboardPage({
         {totalCount > 0 ? <InvoiceSearch defaultValue={searchQuery} /> : null}
       </div>
 
+      {searchQuery ? null : (
+        <ConnectAiCard
+          mcpUrl={`${getSiteUrl()}/api/mcp`}
+          connectedNames={connectedApps.map((app) => app.name)}
+        />
+      )}
+
       {rows.length === 0 ? (
         <DashboardEmptyState searchQuery={searchQuery || undefined} />
       ) : (
@@ -164,7 +182,10 @@ export default async function DashboardPage({
           />
 
           {totalPages > 1 ? (
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <nav
+              aria-label="Pagination"
+              className="mt-6 flex flex-wrap items-center justify-between gap-3"
+            >
               <p className="text-sm text-gray-600">
                 Page {safePage} of {totalPages} · {filteredCount} invoices
               </p>
@@ -186,7 +207,7 @@ export default async function DashboardPage({
                   </Link>
                 ) : null}
               </div>
-            </div>
+            </nav>
           ) : null}
         </>
       )}

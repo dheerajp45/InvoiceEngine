@@ -61,8 +61,9 @@ export default function VerifyEmailForm() {
       subtitle={
         <>
           We sent a verification link to{" "}
-          <span className="font-medium text-gray-900">{email}</span>. Click the
-          link in that email to activate your account, then sign in.
+          <span className="font-medium text-gray-900">{email}</span>. Your
+          account already works. Confirming is only needed before you email
+          invoices to clients.
         </>
       }
       error={error}
