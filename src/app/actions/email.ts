@@ -8,12 +8,14 @@ import { ensureBusinessSettings } from "../../../lib/business";
 import { checkRateLimit } from "../../../lib/rate-limit";
 import { renderInvoicePDF } from "@/app/components/InvoicePDF";
 import {
+  emailAmountBlock,
   emailDetailsTable,
   emailParagraph,
   renderEmail,
   renderEmailText,
 } from "../../../lib/email-layout";
 import { shareUrlFor } from "../../../lib/share-url";
+import { getSiteUrl } from "../../../lib/seo";
 import { calculateInvoiceTotals } from "../../../lib/invoice";
 import {
   formatCurrency,
@@ -89,34 +91,49 @@ export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
 
   const pdfBuffer = await renderInvoicePDF(display, business, {
     shareUrl: invoiceLink,
+    template: business.pdfTemplate,
   });
 
-  const fromName = business.businessName || "Invoice Engine";
+  const fromName = business.businessName?.trim() || "Invoice Engine";
   const currency = resolveInvoiceCurrency(invoice, business);
-  const { total } = calculateInvoiceTotals(display);
+  const { total } = calculateInvoiceTotals({ ...display, currency });
   const totalText = formatCurrency(total, currency, business.numberLocale);
+  const dateText = formatDisplayDate(invoice.invoiceDate);
+  const pdfLink = `${getSiteUrl()}/api/share/${invoice.publicId}/pdf`;
   const summaryRows = [
-    { label: "Invoice", value: invoice.invoiceNumber },
+    { label: "Invoice no.", value: invoice.invoiceNumber },
+    { label: "Invoice date", value: dateText },
     { label: "Billed to", value: invoice.customerName },
-    { label: "Date", value: formatDisplayDate(invoice.invoiceDate) },
-    { label: "Amount due", value: totalText, strong: true },
+    ...(invoice.invoiceName ? [{ label: "For", value: invoice.invoiceName }] : []),
   ];
+  const viewButton = { label: "View invoice", url: invoiceLink };
+  const pdfButton = { label: "Download PDF", url: pdfLink };
+  const reason = `You received this email because ${fromName} sent you an invoice. Questions about it? Just reply to this email to reach ${fromName}.`;
 
   const result = await resend.emails.send({
     from: process.env.EMAIL_FROM!,
     to: toEmail,
+    // Replies go to the business owner, not to Invoice Engine.
+    replyTo: session.user.email,
     subject: `Invoice ${invoice.invoiceNumber} from ${fromName}`,
     html: renderEmail({
       preheader: `Invoice ${invoice.invoiceNumber} for ${totalText}. PDF attached.`,
-      heading: `Invoice ${invoice.invoiceNumber} from ${fromName}`,
+      sender: business.businessName?.trim() || undefined,
+      heading: `Invoice ${invoice.invoiceNumber}`,
       bodyHtml:
         emailParagraph(`Hi ${invoice.customerName},`) +
         emailParagraph(
-          `${fromName} sent you an invoice. The PDF is attached, and you can also view it online.`
+          `${fromName} sent you an invoice. The PDF is attached to this email, and you can also view or download it online.`
         ) +
+        emailAmountBlock({
+          label: "Amount due",
+          amount: totalText,
+          caption: `Invoice ${invoice.invoiceNumber} · ${dateText}`,
+        }) +
         emailDetailsTable(summaryRows),
-      button: { label: "View invoice", url: invoiceLink },
-      footerNote: `Questions about this invoice? Contact ${fromName}.`,
+      button: viewButton,
+      secondaryButton: pdfButton,
+      footerNote: reason,
     }),
     text: renderEmailText({
       heading: `Invoice ${invoice.invoiceNumber} from ${fromName}`,
@@ -125,9 +142,12 @@ export async function sendInvoiceEmail(invoiceId: string, toEmail: string) {
         "",
         `${fromName} sent you an invoice. The PDF is attached.`,
         "",
+        `Amount due: ${totalText}`,
         ...summaryRows.map((row) => `${row.label}: ${row.value}`),
       ],
-      button: { label: "View invoice", url: invoiceLink },
+      button: viewButton,
+      secondaryButton: pdfButton,
+      footerNote: reason,
     }),
     attachments: [
       {

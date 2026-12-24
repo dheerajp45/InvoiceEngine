@@ -57,7 +57,7 @@ export async function GET(
       })),
     },
     business,
-    { shareUrl: shareUrlFor(invoice.publicId) }
+    { shareUrl: shareUrlFor(invoice.publicId), template: business.pdfTemplate }
   );
 
   const filename = `invoice-${invoice.invoiceNumber.replace(/[^a-zA-Z0-9-_]/g, "-")}.pdf`;
