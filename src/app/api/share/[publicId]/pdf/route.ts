@@ -1,6 +1,7 @@
 import { renderInvoicePDF } from "@/app/components/InvoicePDF";
 import { getBusinessSettingsOrDefault } from "../../../../../../lib/business";
 import { prisma } from "../../../../../../lib/prisma";
+import { shareUrlFor } from "../../../../../../lib/share-url";
 import { NextRequest, NextResponse } from "next/server";
 
 export const runtime = "nodejs";
@@ -55,7 +56,8 @@ export async function GET(
         price: item.price,
       })),
     },
-    business
+    business,
+    { shareUrl: shareUrlFor(invoice.publicId) }
   );
 
   const filename = `invoice-${invoice.invoiceNumber.replace(/[^a-zA-Z0-9-_]/g, "-")}.pdf`;

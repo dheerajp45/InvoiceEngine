@@ -7,7 +7,12 @@ import { fetchClientMetadataResource } from "@better-auth/cimd/node";
 // import { PrismaClient } from "@/generated/prisma/client";
 import { prisma } from "./prisma"
 import { resend } from "./resend";
-import { escapeHtml } from "./escape-html";
+import {
+  resetEmailHtml,
+  resetEmailText,
+  verifyEmailHtml,
+  verifyEmailText,
+} from "./auth-emails";
 import { revokeAiAccess } from "./oauth-revoke";
 import { createAuthMiddleware } from "better-auth/api";
 import { after } from "next/server";
@@ -18,7 +23,7 @@ import { after } from "next/server";
  * advanced.backgroundTasks), so "send reset link" answers just as fast for an
  * unknown address as for a real one.
  */
-async function sendAuthEmail(kind: string, email: { to: string; subject: string; html: string }) {
+async function sendAuthEmail(kind: string, email: { to: string; subject: string; html: string; text?: string }) {
   const { error } = await resend.emails.send({ from: process.env.EMAIL_FROM!, ...email });
   if (error) console.error(`Auth email (${kind}) failed`, error);
 }
@@ -85,13 +90,8 @@ export const auth = betterAuth({
         await sendAuthEmail("verify", {
           to: user.email,
           subject: "Confirm your email — Invoice Engine",
-          html: `
-            <p>Hi ${escapeHtml(user.name || "there")},</p>
-            <p>Please confirm your email address. You need this before you can email invoices to clients:</p>
-            <p><a href="${url}">Confirm my email</a></p>
-            <p>If you didn't create an account, you can ignore this email.</p>
-            <p>Thanks,<br/>Invoice Engine</p>
-          `,
+          html: verifyEmailHtml(user.name, url),
+          text: verifyEmailText(user.name, url),
         });
       },
     },
@@ -109,13 +109,8 @@ export const auth = betterAuth({
           await sendAuthEmail("reset", {
             to: user.email,
             subject: "Reset your password — Invoice Engine",
-            html: `
-              <p>Hi ${escapeHtml(user.name || "there")},</p>
-              <p>Click the link below to reset your password:</p>
-              <p><a href="${url}">Reset my password</a></p>
-              <p>If you didn't request this, you can ignore this email.</p>
-              <p>Thanks,<br/>Invoice Engine</p>
-            `,
+            html: resetEmailHtml(user.name, url),
+            text: resetEmailText(user.name, url),
           });
         }
     },

@@ -5,6 +5,7 @@ import { renderInvoicePDF } from "@/app/components/InvoicePDF";
 import { auth } from "../../../../../lib/auth";
 import { ensureBusinessSettings } from "../../../../../lib/business";
 import { prisma } from "../../../../../lib/prisma";
+import { shareUrlFor } from "../../../../../lib/share-url";
 import { checkRateLimit } from "../../../../../lib/rate-limit";
 
 export const runtime = "nodejs";
@@ -65,7 +66,8 @@ export async function GET() {
           price: item.price,
         })),
       },
-      business
+      business,
+      { shareUrl: shareUrlFor(invoice.publicId) }
     );
 
   const files: Record<string, Uint8Array> = {};
