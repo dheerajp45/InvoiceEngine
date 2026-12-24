@@ -146,7 +146,9 @@ export type InvoiceSource = "web" | "ai_chat";
 export async function createInvoiceForUser(
   userId: string,
   input: CreateInvoiceInput,
-  createdVia: InvoiceSource = "web"
+  createdVia: InvoiceSource = "web",
+  /** The AI app's name when createdVia is "ai_chat" (shown as "Made in ChatGPT"). */
+  aiClientName: string | null = null
 ): Promise<InvoiceActionResult> {
   const fallbackCurrency = input.currency
     ? undefined
@@ -176,6 +178,7 @@ export async function createInvoiceForUser(
       note: data.note || null,
       currency: data.currency ?? null,
       createdVia,
+      aiClientName: createdVia === "ai_chat" ? aiClientName : null,
       userId,
       items: {
         create: data.items.map((item) => ({
