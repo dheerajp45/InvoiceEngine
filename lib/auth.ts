@@ -10,6 +10,28 @@ import { resend } from "./resend";
 import { escapeHtml } from "./escape-html";
 import { revokeAiAccess } from "./oauth-revoke";
 import { createAuthMiddleware } from "better-auth/api";
+import { after } from "next/server";
+
+/**
+ * Sends an auth email and reports failures in the logs (Resend returns
+ * errors instead of throwing). Runs as a background task (see
+ * advanced.backgroundTasks), so "send reset link" answers just as fast for an
+ * unknown address as for a real one.
+ */
+async function sendAuthEmail(kind: string, email: { to: string; subject: string; html: string }) {
+  const { error } = await resend.emails.send({ from: process.env.EMAIL_FROM!, ...email });
+  if (error) console.error(`Auth email (${kind}) failed`, error);
+}
+
+/** Keeps a background task alive after the response on Vercel (Next's after()). */
+function runAfterResponse(task: Promise<unknown>) {
+  const logged = task.catch((e) => console.error("Auth background task failed", e));
+  try {
+    after(logged);
+  } catch {
+    // Outside a request (scripts): the promise still runs, errors are logged.
+  }
+}
 
 
 const APP_URL = (process.env.BETTER_AUTH_URL ?? "http://localhost:3000").replace(/\/$/, "");
@@ -60,8 +82,7 @@ export const auth = betterAuth({
       sendOnSignIn: false,
       autoSignInAfterVerification: true,
       sendVerificationEmail: async ({ user, url }) => {
-        void resend.emails.send({
-          from: process.env.EMAIL_FROM!,
+        await sendAuthEmail("verify", {
           to: user.email,
           subject: "Confirm your email — Invoice Engine",
           html: `
@@ -85,8 +106,7 @@ export const auth = betterAuth({
           await revokeAiAccess(user.id);
         },
         sendResetPassword: async ({ user, url }) => {
-          await resend.emails.send({
-            from: process.env.EMAIL_FROM!,
+          await sendAuthEmail("reset", {
             to: user.email,
             subject: "Reset your password — Invoice Engine",
             html: `
@@ -116,6 +136,9 @@ export const auth = betterAuth({
     // Stored in Postgres (RateLimit model) so limits hold across Vercel's
     // serverless instances and redeploys. Password-reset responses stay generic, so a 429 never reveals whether
     // an account exists.
+    advanced: {
+      backgroundTasks: { handler: runAfterResponse },
+    },
     rateLimit: {
       enabled: true,
       storage: "database",

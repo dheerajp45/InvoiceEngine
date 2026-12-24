@@ -99,9 +99,9 @@ export default function InvoiceDocument({
   invoice,
   business,
 }: InvoiceDocumentProps) {
-  const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
-    calculateInvoiceTotals(invoice);
   const currency = resolveInvoiceCurrency(invoice, business);
+  const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
+    calculateInvoiceTotals({ ...invoice, currency });
   const numberLocale = business?.numberLocale;
   const showBusiness = hasBusinessDetails(business);
 
@@ -178,7 +178,7 @@ export default function InvoiceDocument({
                 {item.name || "—"}
               </p>
               <p className="shrink-0 font-medium text-gray-900">
-                {formatCurrency(calculateLineTotal(item), currency, numberLocale)}
+                {formatCurrency(calculateLineTotal(item, currency), currency, numberLocale)}
               </p>
             </div>
             <p className="mt-1 text-xs text-gray-500">
@@ -216,7 +216,7 @@ export default function InvoiceDocument({
                   {formatCurrency(item.price, currency, numberLocale)}
                 </td>
                 <td className="whitespace-nowrap py-4 text-right font-medium text-gray-900">
-                  {formatCurrency(calculateLineTotal(item), currency, numberLocale)}
+                  {formatCurrency(calculateLineTotal(item, currency), currency, numberLocale)}
                 </td>
               </tr>
             ))}

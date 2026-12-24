@@ -40,7 +40,7 @@ function formatDateForInput(date: Date | string): string {
   return d.toISOString().slice(0, 10);
 }
 
-function mapItemsToState(items: InvoiceItem[]): Item[] {
+function mapItemsToState(items: InvoiceItem[], currency?: string | null): Item[] {
   if (items.length === 0) {
     return [{ ...EMPTY_ITEM }];
   }
@@ -48,7 +48,7 @@ function mapItemsToState(items: InvoiceItem[]): Item[] {
     name: item.name,
     quantity: item.quantity,
     unit: item.unit ?? "",
-    price: roundMoney(item.price),
+    price: roundMoney(item.price, currency),
   }));
 }
 
@@ -70,7 +70,7 @@ export default function EditInvoiceForm({
         discount: invoice.discount,
         note: invoice.note ?? "",
         currency: invoice.currency || business.currency,
-        items: mapItemsToState(invoice.items),
+        items: mapItemsToState(invoice.items, invoice.currency || business.currency),
       }}
       business={business}
       save={(data: CreateInvoiceInput) => updateInvoice(id, data)}

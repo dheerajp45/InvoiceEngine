@@ -21,15 +21,19 @@ import {
   formatQuantity,
 } from "../../../lib/invoice";
 
+// Pinned to one noto-fonts commit (same files as @main on 2026-12-24), so an
+// upstream change can never alter or break invoice PDFs.
+const NOTO = "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoSans";
+
 Font.register({
   family: "NotoSans",
   fonts: [
     {
-      src: "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSans/NotoSans-Regular.ttf",
+      src: `${NOTO}/NotoSans-Regular.ttf`,
       fontWeight: "normal",
     },
     {
-      src: "https://cdn.jsdelivr.net/gh/googlefonts/noto-fonts@main/hinted/ttf/NotoSans/NotoSans-Bold.ttf",
+      src: `${NOTO}/NotoSans-Bold.ttf`,
       fontWeight: "bold",
     },
   ],
@@ -157,9 +161,9 @@ export function InvoicePDF({
   invoice: InvoiceDisplayData;
   business?: BusinessDisplayData | null;
 }) {
-  const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
-    calculateInvoiceTotals(invoice);
   const currency = resolveInvoiceCurrency(invoice, business);
+  const { subtotal, taxAmount: taxAmt, discountAmount: discountAmt, total } =
+    calculateInvoiceTotals({ ...invoice, currency });
   const numberLocale = business?.numberLocale;
   const showBusiness = hasBusinessDetails(business);
 
@@ -229,7 +233,7 @@ export function InvoicePDF({
                 {formatPdfCurrency(item.price, currency, numberLocale)}
               </Text>
               <Text style={styles.colTotal}>
-                {formatPdfCurrency(calculateLineTotal(item), currency, numberLocale)}
+                {formatPdfCurrency(calculateLineTotal(item, currency), currency, numberLocale)}
               </Text>
             </View>
           ))}

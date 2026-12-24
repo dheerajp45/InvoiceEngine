@@ -23,7 +23,7 @@ export async function GET(
 
   const invoice = await prisma.invoice.findFirst({
     where: { id, userId: session.user.id },
-    include: { items: true },
+    include: { items: { orderBy: { id: "asc" } } },
   });
 
   if (!invoice) {

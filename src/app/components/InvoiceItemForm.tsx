@@ -40,7 +40,7 @@ export default function InvoiceItemForm({
   onRemove,
 }: InvoiceItemFormProps) {
   const unit = item.unit?.trim() ?? "";
-  const lineTotal = calculateLineTotal(item);
+  const lineTotal = calculateLineTotal(item, currency);
   const idPrefix = `item-${index}`;
 
   return (
@@ -118,7 +118,7 @@ export default function InvoiceItemForm({
             }
             onBlur={() => {
               if (Number.isFinite(item.price)) {
-                handleItemChange(index, "price", roundMoney(item.price));
+                handleItemChange(index, "price", roundMoney(item.price, currency));
               }
             }}
           />
