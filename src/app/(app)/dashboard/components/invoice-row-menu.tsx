@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useRef, useState, useTransition } from "react";
+import { useCallback, useId, useRef, useState, useTransition } from "react";
 import { useDismiss } from "@/app/components/use-dismiss";
 
 type InvoiceRowMenuProps = {
@@ -14,7 +14,7 @@ type InvoiceRowMenuProps = {
 };
 
 const item =
-  "flex min-h-10 w-full items-center rounded-lg px-3 text-left text-sm text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:opacity-60";
+  "flex min-h-11 w-full items-center rounded-lg px-3 text-left text-sm text-gray-700 transition-colors hover:bg-gray-100 hover:text-gray-900 disabled:opacity-60";
 
 /** Per-invoice actions behind a "⋯" button, so rows stay quiet and scannable. */
 export function InvoiceRowMenu({
@@ -28,6 +28,8 @@ export function InvoiceRowMenu({
   const [open, setOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const menuId = useId();
   const [pending, startTransition] = useTransition();
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -36,14 +38,21 @@ export function InvoiceRowMenu({
     setOpen(false);
     setConfirmDelete(false);
     setCopied(false);
+    setError(null);
   }, []);
   useDismiss(open, close, containerRef, buttonRef);
 
   function run(action: (formData: FormData) => void | Promise<void>) {
     const formData = new FormData();
     formData.set("id", id);
-    startTransition(() => {
-      void action(formData);
+    setError(null);
+    startTransition(async () => {
+      try {
+        // A successful action redirects; only failures come back here.
+        await action(formData);
+      } catch {
+        setError("That didn't work. Check your connection and try again.");
+      }
     });
   }
 
@@ -65,8 +74,9 @@ export function InvoiceRowMenu({
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
         aria-expanded={open}
+        aria-controls={menuId}
         aria-label={`Actions for ${label}`}
-        className="flex size-10 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
+        className="flex size-11 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-900"
       >
         <svg viewBox="0 0 20 20" className="size-5" fill="currentColor" aria-hidden="true">
           <circle cx="4.5" cy="10" r="1.6" />
@@ -76,7 +86,15 @@ export function InvoiceRowMenu({
       </button>
 
       {open ? (
-        <div className="absolute right-0 top-full z-30 mt-1 w-52 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg">
+        <div
+          id={menuId}
+          className="absolute right-0 top-full z-30 mt-1 w-52 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg"
+        >
+          {error ? (
+            <p role="alert" className="px-3 py-2 text-sm text-red-700">
+              {error}
+            </p>
+          ) : null}
           <Link href={`/invoice/${id}/edit`} className={item}>
             Edit
           </Link>

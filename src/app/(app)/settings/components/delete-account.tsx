@@ -27,7 +27,7 @@ export default function DeleteAccount({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const typedConfirm = confirmText.trim() === CONFIRM_WORD;
+  const typedConfirm = confirmText.trim().toUpperCase() === CONFIRM_WORD;
   const needsGoogle = !hasPassword && !recentlySignedIn;
   const canDelete = typedConfirm && (hasPassword ? password.length > 0 : !needsGoogle);
 

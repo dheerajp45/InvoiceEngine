@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { StatusBanner } from "@/app/components/StatusBanner";
 import { authClient } from "../../../../../lib/auth-client";
 
 export default function ChangePasswordForm() {
@@ -44,23 +45,15 @@ export default function ChangePasswordForm() {
       return;
     }
 
-    setMessage("Password changed successfully.");
+    setMessage("Password changed. Your other devices and any connected AI apps were logged out.");
     setLoading(false);
     form.reset();
   }
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      {message && (
-        <p className="rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-800">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm text-red-800">
-          {error}
-        </p>
-      )}
+      {message && <StatusBanner variant="success">{message}</StatusBanner>}
+      {error && <StatusBanner variant="error">{error}</StatusBanner>}
 
       <div>
         <label className="field-label" htmlFor="currentPassword">
@@ -71,6 +64,7 @@ export default function ChangePasswordForm() {
           className="input"
           type="password"
           name="currentPassword"
+          autoComplete="current-password"
           required
         />
       </div>
@@ -84,6 +78,7 @@ export default function ChangePasswordForm() {
           className="input"
           type="password"
           name="newPassword"
+          autoComplete="new-password"
           required
           minLength={8}
         />
@@ -98,6 +93,7 @@ export default function ChangePasswordForm() {
           className="input"
           type="password"
           name="confirmNewPassword"
+          autoComplete="new-password"
           required
           minLength={8}
         />

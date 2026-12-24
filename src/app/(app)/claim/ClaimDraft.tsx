@@ -15,6 +15,7 @@ export default function ClaimDraft() {
   const router = useRouter();
   const started = useRef(false);
   const [error, setError] = useState<string | null>(null);
+  const [noDraft, setNoDraft] = useState(false);
 
   useEffect(() => {
     if (started.current) return;
@@ -22,7 +23,9 @@ export default function ClaimDraft() {
 
     const draft = loadDraft();
     if (!draft) {
-      router.replace("/dashboard");
+      // Drafts live in the browser they were made in (see lib/try-draft.ts).
+      // Deferred so the state update isn't synchronous inside the effect.
+      queueMicrotask(() => setNoDraft(true));
       return;
     }
 
@@ -35,10 +38,13 @@ export default function ClaimDraft() {
         clearDraft();
         rememberUnits(draft.invoice.items.map((item) => item.unit));
         const action = draft.pendingAction ?? "save";
+        const renumbered = result.renumberedFrom
+          ? `&renumbered=${encodeURIComponent(result.renumberedFrom)}`
+          : "";
         router.replace(
           action === "email"
-            ? `/invoice/${result.id}?claimed=email#send`
-            : `/invoice/${result.id}?claimed=${action}`
+            ? `/invoice/${result.id}?claimed=email${renumbered}#send`
+            : `/invoice/${result.id}?claimed=${action}${renumbered}`
         );
       })
       .catch(() => {
@@ -48,7 +54,26 @@ export default function ClaimDraft() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-24 text-center">
-      {error ? (
+      {noDraft ? (
+        <>
+          <h1 className="text-xl font-semibold text-gray-900">
+            No draft to save here
+          </h1>
+          <p role="status" className="mt-2 text-sm text-gray-600">
+            A draft made without an account stays in the browser it was made
+            in. If you started on another device, open Invoice Engine there to
+            save it, or make a new invoice now.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link href="/create" className="btn-primary">
+              Create invoice
+            </Link>
+            <Link href="/dashboard" className="btn-secondary">
+              Go to dashboard
+            </Link>
+          </div>
+        </>
+      ) : error ? (
         <>
           <h1 className="text-xl font-semibold text-gray-900">
             Your invoice wasn&apos;t saved

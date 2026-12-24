@@ -38,7 +38,7 @@ export default function SignInForm({
     const password = formData.get("password") as string;
 
     await authClient.signIn.email(
-      { email, password, rememberMe: false },
+      { email, password, rememberMe: true },
       {
         onSuccess: () => {
           // Connecting an AI tool: Better Auth sends the browser on to the
@@ -112,7 +112,7 @@ export default function SignInForm({
             </label>
             <Link
               href={oauthQuery ? `/password-reset-request?${oauthQuery}` : "/password-reset-request"}
-              className="text-xs font-medium text-brand hover:text-brand-strong"
+              className="-my-3 inline-flex min-h-11 items-center text-xs font-medium text-brand hover:text-brand-strong"
             >
               Forgot password?
             </Link>

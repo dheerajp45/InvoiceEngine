@@ -22,8 +22,11 @@ export default async function SignInPage({
     headers: await headers(),
   });
 
-  if (session?.user && !oauthQuery) {
-    redirect(next);
+  if (session?.user) {
+    // Already logged in (e.g. in another tab) while an AI tool is connecting:
+    // skip the form and go straight to "Allow access?" with the same signed
+    // request, which the consent step checks itself.
+    redirect(oauthQuery ? `/consent?${oauthQuery}` : next);
   }
 
   return (

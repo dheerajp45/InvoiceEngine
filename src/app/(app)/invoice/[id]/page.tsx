@@ -6,18 +6,43 @@ import { notFound, redirect } from "next/navigation";
 import { deleteInvoice, duplicateInvoice } from "@/app/actions/invoice";
 import InvoiceDocument from "@/app/components/InvoiceDocument";
 import InvoiceActionsMenu from "@/app/components/InvoiceActionsMenu";
-import BusinessProfileBanner from "@/app/components/BusinessProfileBanner";
 import SendInvoiceEmailForm from "@/app/components/SendInvoiceEmailForm";
 import { sendInvoiceEmail } from "@/app/actions/email";
 import ShareLinkNotice from "@/app/components/ShareLinkNotice";
 import ConfirmEmailNotice from "@/app/components/ConfirmEmailNotice";
+import BusinessNamePrompt from "@/app/components/BusinessNamePrompt";
+import { StatusBanner } from "@/app/components/StatusBanner";
+import { AiMadeBadge } from "@/app/components/AiMadeBadge";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { isBusinessProfileComplete } from "../../../../../lib/business";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) return { title: "Invoice" };
+  const { id } = await params;
+  const invoice = await prisma.invoice.findFirst({
+    where: { userId: session.user.id, id },
+    select: { invoiceNumber: true },
+  });
+  return { title: invoice ? `Invoice ${invoice.invoiceNumber}` : "Invoice" };
+}
 
 export default async function InvoiceDetailPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ email?: string; claimed?: string; confirmed?: string }>;
+  searchParams: Promise<{
+    email?: string;
+    claimed?: string;
+    confirmed?: string;
+    renumbered?: string;
+  }>;
 }) {
   const session = await auth.api.getSession({
     headers: await headers(),
@@ -28,7 +53,7 @@ export default async function InvoiceDetailPage({
   }
 
   const { id } = await params;
-  const { email: emailStatus, claimed, confirmed } = await searchParams;
+  const { email: emailStatus, claimed, confirmed, renumbered } = await searchParams;
   const emailConfirmed = Boolean(session.user.emailVerified);
 
   const invoice = await prisma.invoice.findFirst({
@@ -75,15 +100,29 @@ export default async function InvoiceDetailPage({
 
   return (
     <div className="page-shell">
+      <Link
+        href="/dashboard"
+        className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-gray-600 hover:text-gray-900"
+      >
+        <span aria-hidden="true">←</span> Invoices
+      </Link>
+
       {emailStatus === "sent" && (
-        <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
-          Email sent successfully with PDF attached!
-        </div>
+        <StatusBanner variant="success" className="mb-4 py-3">
+          Email sent with the PDF attached.
+        </StatusBanner>
       )}
       {emailStatus === "error" && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <StatusBanner variant="error" className="mb-4 py-3">
           Failed to send email. Please try again.
-        </div>
+        </StatusBanner>
+      )}
+      {renumbered && renumbered !== invoice.invoiceNumber && (
+        <StatusBanner variant="warning" className="mb-4 py-3">
+          {renumbered} was already used in your account, so this invoice was
+          saved as {invoice.invoiceNumber}. If you already sent a PDF, send the
+          new one.
+        </StatusBanner>
       )}
 
       {confirmed === "email" && emailConfirmed && (
@@ -115,15 +154,18 @@ export default async function InvoiceDetailPage({
         </div>
       )}
 
-      <BusinessProfileBanner business={business} />
+      {isBusinessProfileComplete(business) ? null : <BusinessNamePrompt />}
 
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">
             Invoice
           </h1>
-          <p className="mt-1 text-sm text-gray-600">
-            {invoice.invoiceNumber} · {invoice.customerName}
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-600">
+            <span>
+              {invoice.invoiceNumber} · {invoice.customerName}
+            </span>
+            {invoice.createdVia === "ai_chat" ? <AiMadeBadge /> : null}
           </p>
         </div>
         <InvoiceActionsMenu

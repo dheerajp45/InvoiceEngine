@@ -230,7 +230,7 @@ export function WhoItsForSection() {
                     <p className="text-sm font-semibold text-brand-deep">{ex.total}</p>
                   </div>
                   <p className="mt-1.5 whitespace-nowrap text-xl font-semibold tracking-tight text-gray-900 tabular-nums">
-                    {ex.qty} <span className="text-gray-400">×</span> {ex.price}
+                    {ex.qty} <span className="text-gray-500">×</span> {ex.price}
                   </p>
                 </div>
               ) : null}
@@ -313,7 +313,7 @@ export function AiToolsSection() {
                   <div key={line.label} className="flex justify-between gap-3 text-gray-600">
                     <span>
                       {line.label}
-                      {line.detail ? <span className="text-gray-400"> · {line.detail}</span> : null}
+                      {line.detail ? <span className="text-gray-500"> · {line.detail}</span> : null}
                     </span>
                     <span className="tabular-nums">{line.amount}</span>
                   </div>

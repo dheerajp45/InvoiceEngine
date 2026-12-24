@@ -7,5 +7,6 @@ export default function BrandLogoLink() {
   const { data: session } = authClient.useSession();
   const href = session?.user ? "/dashboard" : "/";
 
-  return <BrandLogo asLink href={href} />;
+  // Slightly smaller on phones so headers fit at 320px.
+  return <BrandLogo asLink href={href} className="text-base sm:text-lg" />;
 }

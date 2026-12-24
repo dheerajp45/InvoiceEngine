@@ -37,7 +37,7 @@ export function AuthPageLoading() {
         }}
         aria-hidden
       />
-      <div className="relative w-full max-w-[420px] rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-600 shadow-sm">
+      <div className="relative w-full max-w-[420px] rounded-xl border border-gray-200 bg-white p-8 text-center text-sm text-gray-600 shadow-sm" role="status">
         Loading...
       </div>
     </div>
@@ -48,7 +48,7 @@ export function AuthDivider() {
   return (
     <div className="flex items-center gap-3">
       <div className="h-px flex-1 bg-gray-200" />
-      <span className="text-xs font-medium uppercase tracking-wide text-gray-400">
+      <span className="text-xs font-medium uppercase tracking-wide text-gray-500">
         or
       </span>
       <div className="h-px flex-1 bg-gray-200" />
@@ -96,13 +96,19 @@ export function AuthPageShell({
           </div>
 
           {error ? (
-            <p className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800">
+            <p
+              role="alert"
+              className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-800"
+            >
               {error}
             </p>
           ) : null}
 
           {message ? (
-            <p className="mt-5 rounded-lg border border-green-200 bg-green-50 px-4 py-2.5 text-sm text-green-800">
+            <p
+              role="status"
+              className="mt-5 rounded-lg border border-green-200 bg-green-50 px-4 py-2.5 text-sm text-green-800"
+            >
               {message}
             </p>
           ) : null}

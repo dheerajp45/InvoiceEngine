@@ -12,6 +12,13 @@ function searchHref(value: string) {
 export function InvoiceSearch({ defaultValue }: { defaultValue: string }) {
   const router = useRouter();
   const [value, setValue] = useState(defaultValue);
+  // "Clear search" links to /dashboard with a soft navigation, which keeps
+  // this component; empty the box when the URL's query is cleared.
+  const [lastDefault, setLastDefault] = useState(defaultValue);
+  if (defaultValue !== lastDefault) {
+    setLastDefault(defaultValue);
+    if (defaultValue === "") setValue("");
+  }
   const [pending, startTransition] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -39,7 +46,7 @@ export function InvoiceSearch({ defaultValue }: { defaultValue: string }) {
     >
       <svg
         viewBox="0 0 20 20"
-        className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400"
+        className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-500"
         fill="none"
         aria-hidden="true"
       >
@@ -54,8 +61,14 @@ export function InvoiceSearch({ defaultValue }: { defaultValue: string }) {
         placeholder="Search client, name or number"
         aria-label="Search invoices"
         aria-busy={pending}
-        className="input pl-9"
+        className="input pl-9 pr-9"
       />
+      {pending ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 animate-spin rounded-full border-2 border-gray-200 border-t-gray-500 motion-reduce:animate-none"
+        />
+      ) : null}
     </form>
   );
 }
